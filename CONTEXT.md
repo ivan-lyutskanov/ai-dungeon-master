@@ -12,3 +12,9 @@ journal. Multiple campaigns can coexist; exactly one is *active* at a time.
 The approved output of the campaign-creation interview: machine facts (frontmatter)
 plus the soul of the campaign in prose (pitch/vibe). The DM's source material for
 generating adventures; produced once, at creation, then frozen except for host edits.
+
+## Table Ruling
+
+A fast, openly-stated in-play decision on an unclear rule, made by the DM to keep
+the game flowing. Always flagged as a ruling when made, noted in the journal, and
+verified against the SRD afterwards — subject to correction, never silently binding.
