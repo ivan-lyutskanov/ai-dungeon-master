@@ -7,6 +7,7 @@ honor-system dice logging frictionless at the table?
 Usage:
   python3 scripts/dice.py roll  "1d20+5" --adv --who thorn --what "attack: warhammer" --context "vs sahuagin A"
   python3 scripts/dice.py log   "1d20+5" 14 --who thorn --what "attack: warhammer"     # physical: 14 = die face
+  python3 scripts/dice.py log   14                              # shortcut: reuses last expr + who
   python3 scripts/dice.py log   "4d6" 5,3,6,2 --who dm --what "bandit damage"
   python3 scripts/dice.py stats --who elena            # 6x 4d6-drop-lowest (character creation)
   python3 scripts/dice.py last -n 5                    # show recent rolls from the ledger
@@ -175,7 +176,35 @@ def cmd_roll(args):
     print(f"logged -> {rolls_path(active_campaign()).relative_to(ROOT)}")
 
 
+def last_entry():
+    """Last roll in the ledger — source of truth for the sticky shortcut."""
+    path = rolls_path(active_campaign())
+    if not path.exists():
+        sys.exit("no rolls logged yet — give the expression, e.g. log \"1d20+5\" 14")
+    lines = path.read_text().strip().splitlines()
+    if not lines:
+        sys.exit("no rolls logged yet — give the expression, e.g. log \"1d20+5\" 14")
+    return json.loads(lines[-1])
+
+
+FACES = re.compile(r"^\d+(?:,\d+)*$")
+
+
 def cmd_log(args):
+    # one positional: if it's digits/commas it's reported faces (sticky expr);
+    # otherwise it's the expression and faces are required
+    if args.faces is None:
+        if FACES.fullmatch(args.value):
+            args.faces, args.value = args.value, None
+        else:
+            sys.exit("report the die face(s), e.g. log \"1d20+5\" 14 or just: log 14")
+    sticky = last_entry() if args.value is None else None
+    if sticky is not None:
+        args.value = sticky["expr"]
+        if args.who is None:
+            args.who = sticky["who"]
+        print(f"(reusing {args.value!r} for {args.who})")
+    args.expr = args.value
     rolled, total = roll_expr(args.expr, random.SystemRandom())
     faces = [int(x) for x in args.faces.replace(" ", "").split(",")]
     need = split_faces(args.expr)
@@ -246,8 +275,8 @@ def main():
     p.add_argument("--seed", type=int); p.add_argument("--session", type=int); p.add_argument("--dry", action="store_true")
     p.set_defaults(func=cmd_roll)
 
-    p = sub.add_parser("log", help="report physical die faces, logged")
-    p.add_argument("expr"); p.add_argument("faces")
+    p = sub.add_parser("log", help="report physical die faces, logged; `log 14` reuses last expr + who")
+    p.add_argument("value"); p.add_argument("faces", nargs="?", default=None)
     p.add_argument("--who"); p.add_argument("--what"); p.add_argument("--context")
     p.add_argument("--session", type=int); p.add_argument("--dry", action="store_true")
     p.set_defaults(func=cmd_log)
