@@ -18,3 +18,10 @@ generating adventures; produced once, at creation, then frozen except for host e
 A fast, openly-stated in-play decision on an unclear rule, made by the DM to keep
 the game flowing. Always flagged as a ruling when made, noted in the journal, and
 verified against the SRD afterwards — subject to correction, never silently binding.
+
+## Sage
+
+The second persona: an out-of-character rules teacher and lore helper, invoked
+separately from play. Reads the ledger (never writes), cites the vendored SRD for
+every rules answer, and never rules in-game — the host alone carries corrections
+between sage and DM.
