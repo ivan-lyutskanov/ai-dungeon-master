@@ -1,0 +1,17 @@
+{
+  "_generated": "DO NOT EDIT \u2014 regenerate with scripts/build-rules-index.py",
+  "generated_at": "2026-12-01T09:18:42Z",
+  "provenance": "PROVENANCE.json",
+  "attribution": "NOTICE.md",
+  "trees": {
+    "srd-5.1": {
+      "files": 994,
+      "attribution": "SRD 5.1, Wizards of the Coast, CC-BY-4.0 \u2014 see NOTICE.md"
+    },
+    "srd-5.2.1-backfill": {
+      "files": 10,
+      "attribution": "SRD 5.2.1, Wizards of the Coast, CC-BY-4.0 \u2014 separate attribution, see NOTICE.md"
+    }
+  },
+  "aliases": 17
+}
