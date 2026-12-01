@@ -1,0 +1,5 @@
+{"ts": "2026-11-22T20:58:04Z", "session": 2, "who": "thorn-ironheart", "what": "initiative", "mode": "physical", "expr": "1d20+1", "rolls": [11], "total": 12, "context": "beach ambush"}
+{"ts": "2026-11-22T21:01:12Z", "session": 2, "who": "mirael-dawnwhisper", "what": "attack: guiding bolt vs sahuagin B", "mode": "digital", "expr": "1d20+5", "rolls": [19], "total": 24, "context": "beach ambush; hit; 2d8 radiant = 11"}
+{"ts": "2026-11-22T21:02:40Z", "session": 2, "who": "thorn-ironheart", "what": "attack: warhammer vs sahuagin A", "mode": "physical", "expr": "1d20+5", "rolls": [19], "total": 24, "context": "beach ambush; CRIT (champion 19-20); 2d8+3 = 14; A downed"}
+{"ts": "2026-11-22T21:04:19Z", "session": 2, "who": "mirael-dawnwhisper", "what": "concentration save (bless)", "mode": "physical", "expr": "1d20+1", "rolls": [4], "total": 5, "context": "took 6 damage; DC 10 — FAILED, bless dropped; noted in combat.md"}
+{"ts": "2026-11-22T21:10:55Z", "session": 2, "who": "thorn-ironheart", "what": "athletics: drag Mirael from surf", "mode": "physical", "expr": "1d20+3", "rolls": [13], "total": 16, "context": "success — no drowning check needed"}
