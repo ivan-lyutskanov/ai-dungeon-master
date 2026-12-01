@@ -12,6 +12,7 @@ alignment: neutral good
 background: acolyte
 status: active
 abilities: { str: 8, dex: 13, con: 12, int: 11, wis: 16, cha: 14 }
+abilities_method: point-buy   # array | point-buy | 4d6-drop-lowest (decision #7)
 hp: { max: 16, current: 16, temp: 0 }
 hit_dice: { total: 2, remaining: 2, die: d8 }
 ac: 16

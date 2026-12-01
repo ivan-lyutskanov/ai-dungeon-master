@@ -12,6 +12,7 @@ alignment: lawful good
 background: soldier
 status: active            # active | dead | retired
 abilities: { str: 16, dex: 12, con: 15, int: 10, wis: 11, cha: 8 }
+abilities_method: point-buy   # array | point-buy | 4d6-drop-lowest (decision #7)
 hp: { max: 20, current: 14, temp: 0 }
 hit_dice: { total: 2, remaining: 1, die: d10 }
 ac: 18
