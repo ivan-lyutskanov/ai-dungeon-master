@@ -282,7 +282,7 @@ def main():
     p.set_defaults(func=cmd_log)
 
     p = sub.add_parser("stats", help="6x 4d6-drop-lowest array")
-    p.add_argument("--who"); p.add_argument("--seed", type=int); p.add_argument("--session", type=int); p.add_argument("--dry", action="store_true")
+    p.add_argument("--who"); p.add_argument("--what"); p.add_argument("--context"); p.add_argument("--seed", type=int); p.add_argument("--session", type=int); p.add_argument("--dry", action="store_true")
     p.set_defaults(func=cmd_stats)
 
     p = sub.add_parser("last", help="show recent rolls")
