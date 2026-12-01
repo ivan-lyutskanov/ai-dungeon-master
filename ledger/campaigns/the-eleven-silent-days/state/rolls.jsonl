@@ -1,0 +1,28 @@
+{"ts": "2026-12-01T20:14:02Z", "session": 1, "who": "dm", "what": "", "mode": "digital", "expr": "3d20", "rolls": [17, 16, 11], "total": 44, "context": ""}
+{"ts": "2026-12-01T20:22:10Z", "session": 2, "who": "vaco", "what": "initiative", "mode": "physical", "expr": "1d20+1", "rolls": [14], "total": 15, "context": "wolves ambush, session 2"}
+{"ts": "2026-12-01T20:22:10Z", "session": 2, "who": "mari", "what": "initiative", "mode": "physical", "expr": "1d20+2", "rolls": [18], "total": 20, "context": "wolves ambush, session 2"}
+{"ts": "2026-12-01T20:22:36Z", "session": 2, "who": "dm", "what": "W1 bite attack vs Mari", "mode": "digital", "expr": "1d20+4", "rolls": [20], "total": 24, "context": ""}
+{"ts": "2026-12-01T20:22:38Z", "session": 2, "who": "dm", "what": "W1 bite damage vs Mari (crit)", "mode": "digital", "expr": "2d4+2", "rolls": [4, 3], "total": 9, "context": ""}
+{"ts": "2026-12-01T20:22:42Z", "session": 2, "who": "dm", "what": "STR save, doubled dice on crit (SRD crit rule)", "mode": "digital", "expr": "1", "rolls": [], "total": 1, "context": ""}
+{"ts": "2026-12-01T20:22:49Z", "session": 2, "who": "dm", "what": "W1 bite crit extra dice (4d4+2 total)", "mode": "digital", "expr": "2d4+2", "rolls": [4, 2], "total": 8, "context": ""}
+{"ts": "2026-12-01T20:22:52Z", "session": 2, "who": "dm", "what": "W2 bite attack vs Vaco", "mode": "digital", "expr": "1d20+4", "rolls": [6], "total": 10, "context": ""}
+{"ts": "2026-12-01T20:30:04Z", "session": 2, "who": "mari", "what": "death save 1", "mode": "physical", "expr": "1d20", "rolls": [3], "total": 3, "context": "wolf bite crit, session 2"}
+{"ts": "2026-12-01T20:30:04Z", "session": 2, "who": "vaco", "what": "longsword attack vs W2", "mode": "physical", "expr": "1d20+5", "rolls": [15], "total": 20, "context": "wolves ambush, session 2"}
+{"ts": "2026-12-01T20:30:51Z", "session": 2, "who": "vaco", "what": "longsword damage vs W2", "mode": "physical", "expr": "1d8+4", "rolls": [11], "total": 15, "context": "wolves ambush, session 2"}
+{"ts": "2026-12-01T20:30:51Z", "session": 2, "who": "dm", "what": "W3 bite attack vs Vaco", "mode": "digital", "expr": "1d20+4", "rolls": [4], "total": 8, "context": ""}
+{"ts": "2026-12-01T20:31:04Z", "session": 2, "who": "dm", "what": "W1 bite attack vs Vaco (round 2)", "mode": "digital", "expr": "1d20+4", "rolls": [15], "total": 19, "context": ""}
+{"ts": "2026-12-01T20:31:07Z", "session": 2, "who": "dm", "what": "W1 bite damage vs Vaco", "mode": "digital", "expr": "2d4+2", "rolls": [4, 1], "total": 7, "context": ""}
+{"ts": "2026-12-01T20:33:42Z", "session": 2, "who": "vaco", "what": "STR save vs knockdown (W1 bite)", "mode": "physical", "expr": "1d20", "rolls": [6], "total": 6, "context": "wolves ambush, session 2"}
+{"ts": "2026-12-01T20:36:08Z", "session": 2, "who": "vaco", "what": "longsword attack vs W1 (prone, disadvantage; faces 4,4)", "mode": "physical", "expr": "1d20+5", "rolls": [4], "total": 9, "context": "wolves ambush, session 2"}
+{"ts": "2026-12-01T20:36:11Z", "session": 2, "who": "dm", "what": "W1 bite attack vs prone Vaco (round 3, no pack tactics)", "mode": "digital", "expr": "1d20+4", "rolls": [17], "total": 21, "context": ""}
+{"ts": "2026-12-01T20:36:14Z", "session": 2, "who": "dm", "what": "W1 bite damage vs prone Vaco", "mode": "digital", "expr": "2d4+2", "rolls": [2, 2], "total": 6, "context": ""}
+{"ts": "2026-12-01T20:36:17Z", "session": 2, "who": "dm", "what": "W3 bite attack vs prone Vaco (pack tactics advantage? no ally within 5ft of Vaco \u2014 W1 IS within 5ft)", "mode": "digital", "expr": "1d20+4", "rolls": [13], "total": 17, "context": ""}
+{"ts": "2026-12-01T20:36:22Z", "session": 2, "who": "dm", "what": "W3 second advantage die (pack tactics: W1 within 5ft of Vaco; keep higher of 13, X)", "mode": "digital", "expr": "1d20", "rolls": [4], "total": 4, "context": ""}
+{"ts": "2026-12-01T20:36:24Z", "session": 2, "who": "dm", "what": "W3 bite damage vs prone Vaco (keep-higher total 17)", "mode": "digital", "expr": "2d4+2", "rolls": [3, 2], "total": 7, "context": ""}
+{"ts": "2026-12-01T20:37:47Z", "session": 2, "who": "mari", "what": "death save 2", "mode": "physical", "expr": "1d20", "rolls": [14], "total": 14, "context": "wolf bite crit, session 2"}
+{"ts": "2026-12-01T20:39:05Z", "session": 2, "who": "vaco", "what": "longsword attack vs W1 (stood up first)", "mode": "physical", "expr": "1d20+5", "rolls": [18], "total": 23, "context": "wolves ambush, session 2"}
+{"ts": "2026-12-01T20:39:29Z", "session": 2, "who": "vaco", "what": "longsword damage vs W1", "mode": "physical", "expr": "1d8+4", "rolls": [6], "total": 10, "context": "wolves ambush, session 2"}
+{"ts": "2026-12-01T20:39:53Z", "session": 2, "who": "dm", "what": "W3 held attack resolves: advantage keep 17 (locked last round), damage 7", "mode": "digital", "expr": "1d20", "rolls": [1], "total": 1, "context": ""}
+{"ts": "2026-12-01T21:30:14Z", "session": 2, "who": "vaco", "what": "stealth (gear retrieval)", "mode": "physical", "expr": "1d20+1", "rolls": [13], "total": 14, "context": "sorter's larder"}
+{"ts": "2026-12-01T21:30:14Z", "session": 2, "who": "mari", "what": "stealth (gear retrieval)", "mode": "physical", "expr": "1d20+2", "rolls": [3], "total": 5, "context": "sorter's larder"}
+{"ts": "2026-12-01T21:30:22Z", "session": 2, "who": "dm", "what": "sorter perception/listen vs Mari's noise (passive base 13 vs disturbance)", "mode": "physical", "expr": "1d20+3", "rolls": [10], "total": 13, "context": "sorter's larder"}
