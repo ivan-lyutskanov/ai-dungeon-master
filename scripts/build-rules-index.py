@@ -12,7 +12,6 @@ Python 3 stdlib only. No install step.
 import json
 import sys
 from collections import defaultdict
-from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -91,7 +90,6 @@ def main() -> int:
 
     manifest = {
         "_generated": "DO NOT EDIT — regenerate with scripts/build-rules-index.py",
-        "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "provenance": "PROVENANCE.json",
         "attribution": "NOTICE.md",
         "trees": {
