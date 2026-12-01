@@ -1,0 +1,3026 @@
+{
+  "aboleth": [
+    "srd-5.1/Monsters/Aboleth.md"
+  ],
+  "acid arrow": [
+    "srd-5.1/Spells/2nd Level/Acid Arrow.md"
+  ],
+  "acid splash": [
+    "srd-5.1/Spells/Cantrip/Acid Splash.md"
+  ],
+  "acolyte": [
+    "srd-5.1/Backgrounds/Acolyte.md",
+    "srd-5.1/Monsters/Acolyte.md"
+  ],
+  "acolyte (background)": [
+    "srd-5.1/Backgrounds/Acolyte.md"
+  ],
+  "acolyte (monster)": [
+    "srd-5.1/Monsters/Acolyte.md"
+  ],
+  "actions in combat": [
+    "srd-5.1/Combat/Actions in Combat.md"
+  ],
+  "adamantine armor": [
+    "srd-5.1/Magic Items/Uncommon/Adamantine Armor.md"
+  ],
+  "adult black dragon": [
+    "srd-5.1/Monsters/Adult Black Dragon.md"
+  ],
+  "adult blue dragon": [
+    "srd-5.1/Monsters/Adult Blue Dragon.md"
+  ],
+  "adult brass dragon": [
+    "srd-5.1/Monsters/Adult Brass Dragon.md"
+  ],
+  "adult bronze dragon": [
+    "srd-5.1/Monsters/Adult Bronze Dragon.md"
+  ],
+  "adult copper dragon": [
+    "srd-5.1/Monsters/Adult Copper Dragon.md"
+  ],
+  "adult gold dragon": [
+    "srd-5.1/Monsters/Adult Gold Dragon.md"
+  ],
+  "adult green dragon": [
+    "srd-5.1/Monsters/Adult Green Dragon.md"
+  ],
+  "adult red dragon": [
+    "srd-5.1/Monsters/Adult Red Dragon.md"
+  ],
+  "adult silver dragon": [
+    "srd-5.1/Monsters/Adult Silver Dragon.md"
+  ],
+  "adult white dragon": [
+    "srd-5.1/Monsters/Adult White Dragon.md"
+  ],
+  "adventuring gear": [
+    "srd-5.1/Equipment/Adventuring Gear.md"
+  ],
+  "aid": [
+    "srd-5.1/Spells/2nd Level/Aid.md"
+  ],
+  "air elemental": [
+    "srd-5.1/Monsters/Air Elemental.md"
+  ],
+  "alarm": [
+    "srd-5.1/Spells/1st Level/Alarm.md"
+  ],
+  "alignment": [
+    "srd-5.1/Character/Alignment.md"
+  ],
+  "alter self": [
+    "srd-5.1/Spells/2nd Level/Alter Self.md"
+  ],
+  "ammunition, +1, +2, or +3": [
+    "srd-5.1/Magic Items/Varies/Ammunition, +1, +2, or +3.md"
+  ],
+  "amulet of health": [
+    "srd-5.1/Magic Items/Rare/Amulet of Health.md"
+  ],
+  "amulet of proof against detection and location": [
+    "srd-5.1/Magic Items/Uncommon/Amulet of Proof against Detection and Location.md"
+  ],
+  "amulet of the planes": [
+    "srd-5.1/Magic Items/Very Rare/Amulet of the Planes.md"
+  ],
+  "ancient black dragon": [
+    "srd-5.1/Monsters/Ancient Black Dragon.md"
+  ],
+  "ancient blue dragon": [
+    "srd-5.1/Monsters/Ancient Blue Dragon.md"
+  ],
+  "ancient brass dragon": [
+    "srd-5.1/Monsters/Ancient Brass Dragon.md"
+  ],
+  "ancient bronze dragon": [
+    "srd-5.1/Monsters/Ancient Bronze Dragon.md"
+  ],
+  "ancient copper dragon": [
+    "srd-5.1/Monsters/Ancient Copper Dragon.md"
+  ],
+  "ancient gold dragon": [
+    "srd-5.1/Monsters/Ancient Gold Dragon.md"
+  ],
+  "ancient green dragon": [
+    "srd-5.1/Monsters/Ancient Green Dragon.md"
+  ],
+  "ancient red dragon": [
+    "srd-5.1/Monsters/Ancient Red Dragon.md"
+  ],
+  "ancient silver dragon": [
+    "srd-5.1/Monsters/Ancient Silver Dragon.md"
+  ],
+  "ancient white dragon": [
+    "srd-5.1/Monsters/Ancient White Dragon.md"
+  ],
+  "androsphinx": [
+    "srd-5.1/Monsters/Androsphinx.md"
+  ],
+  "animal friendship": [
+    "srd-5.1/Spells/1st Level/Animal Friendship.md"
+  ],
+  "animal messenger": [
+    "srd-5.1/Spells/2nd Level/Animal Messenger.md"
+  ],
+  "animal shapes": [
+    "srd-5.1/Spells/8th Level/Animal Shapes.md"
+  ],
+  "animate dead": [
+    "srd-5.1/Spells/3rd Level/Animate Dead.md"
+  ],
+  "animate objects": [
+    "srd-5.1/Spells/5th Level/Animate Objects.md"
+  ],
+  "animated armor": [
+    "srd-5.1/Monsters/Animated Armor.md"
+  ],
+  "animated shield": [
+    "srd-5.1/Magic Items/Very Rare/Animated Shield.md"
+  ],
+  "ankheg": [
+    "srd-5.1/Monsters/Ankheg.md"
+  ],
+  "antilife shell": [
+    "srd-5.1/Spells/5th Level/Antilife Shell.md"
+  ],
+  "antimagic field": [
+    "srd-5.1/Spells/8th Level/Antimagic Field.md"
+  ],
+  "antipathy sympathy": [
+    "srd-5.1/Spells/8th Level/Antipathy Sympathy.md"
+  ],
+  "ape": [
+    "srd-5.1/Monsters/Ape.md"
+  ],
+  "apparatus of the crab": [
+    "srd-5.1/Magic Items/Legendary/Apparatus of the Crab.md"
+  ],
+  "arcane eye": [
+    "srd-5.1/Spells/4th Level/Arcane Eye.md"
+  ],
+  "arcane hand": [
+    "srd-5.1/Spells/5th Level/Arcane Hand.md"
+  ],
+  "arcane lock": [
+    "srd-5.1/Spells/2nd Level/Arcane Lock.md"
+  ],
+  "arcane sword": [
+    "srd-5.1/Spells/7th Level/Arcane Sword.md"
+  ],
+  "arcanist's magic aura": [
+    "srd-5.1/Spells/2nd Level/Arcanist's Magic Aura.md"
+  ],
+  "archmage": [
+    "srd-5.1/Monsters/Archmage.md"
+  ],
+  "armor": [
+    "srd-5.1/Equipment/Armor.md"
+  ],
+  "armor of invulnerability": [
+    "srd-5.1/Magic Items/Legendary/Armor of Invulnerability.md"
+  ],
+  "armor of resistance": [
+    "srd-5.1/Magic Items/Rare/Armor of Resistance.md"
+  ],
+  "armor of vulnerability": [
+    "srd-5.1/Magic Items/Rare/Armor of Vulnerability.md"
+  ],
+  "armor, +1, +2, or +3": [
+    "srd-5.1/Magic Items/Varies/Armor, +1, +2, or +3.md"
+  ],
+  "arrow of slaying": [
+    "srd-5.1/Magic Items/Very Rare/Arrow of Slaying.md"
+  ],
+  "arrow-catching shield": [
+    "srd-5.1/Magic Items/Rare/Arrow-Catching Shield.md"
+  ],
+  "assassin": [
+    "srd-5.1/Monsters/Assassin.md"
+  ],
+  "astral projection": [
+    "srd-5.1/Spells/9th Level/Astral Projection.md"
+  ],
+  "augury": [
+    "srd-5.1/Spells/2nd Level/Augury.md"
+  ],
+  "aura of life": [
+    "srd-5.2.1-backfill/Aura of Life.md"
+  ],
+  "awaken": [
+    "srd-5.1/Spells/5th Level/Awaken.md"
+  ],
+  "awakened shrub": [
+    "srd-5.1/Monsters/Awakened Shrub.md"
+  ],
+  "awakened tree": [
+    "srd-5.1/Monsters/Awakened Tree.md"
+  ],
+  "axe beak": [
+    "srd-5.1/Monsters/Axe Beak.md"
+  ],
+  "azer": [
+    "srd-5.1/Monsters/Azer.md"
+  ],
+  "baboon": [
+    "srd-5.1/Monsters/Baboon.md"
+  ],
+  "backgrounds": [
+    "srd-5.1/Character/Backgrounds.md"
+  ],
+  "badger": [
+    "srd-5.1/Monsters/Badger.md"
+  ],
+  "bag of beans": [
+    "srd-5.1/Magic Items/Rare/Bag of Beans.md"
+  ],
+  "bag of devouring": [
+    "srd-5.1/Magic Items/Very Rare/Bag of Devouring.md"
+  ],
+  "bag of holding": [
+    "srd-5.1/Magic Items/Uncommon/Bag of Holding.md"
+  ],
+  "bag of tricks": [
+    "srd-5.1/Magic Items/Uncommon/Bag of Tricks.md"
+  ],
+  "balor": [
+    "srd-5.1/Monsters/Balor.md"
+  ],
+  "bandit": [
+    "srd-5.1/Monsters/Bandit.md"
+  ],
+  "bandit captain": [
+    "srd-5.1/Monsters/Bandit Captain.md"
+  ],
+  "bane": [
+    "srd-5.1/Spells/1st Level/Bane.md"
+  ],
+  "banishment": [
+    "srd-5.1/Spells/4th Level/Banishment.md"
+  ],
+  "barbarian": [
+    "srd-5.1/Classes/Barbarian/Barbarian.md"
+  ],
+  "barbed devil": [
+    "srd-5.1/Monsters/Barbed Devil.md"
+  ],
+  "bard": [
+    "srd-5.1/Classes/Bard/Bard.md"
+  ],
+  "bard spells": [
+    "srd-5.1/Classes/Bard/Bard Spells.md"
+  ],
+  "barkskin": [
+    "srd-5.1/Spells/2nd Level/Barkskin.md"
+  ],
+  "basilisk": [
+    "srd-5.1/Monsters/Basilisk.md"
+  ],
+  "bat": [
+    "srd-5.1/Monsters/Bat.md"
+  ],
+  "beacon of hope": [
+    "srd-5.1/Spells/3rd Level/Beacon of Hope.md"
+  ],
+  "bead of force": [
+    "srd-5.1/Magic Items/Rare/Bead of Force.md"
+  ],
+  "bearded devil": [
+    "srd-5.1/Monsters/Bearded Devil.md"
+  ],
+  "behir": [
+    "srd-5.1/Monsters/Behir.md"
+  ],
+  "belt of dwarvenkind": [
+    "srd-5.1/Magic Items/Rare/Belt of Dwarvenkind.md"
+  ],
+  "belt of giant strength": [
+    "srd-5.1/Magic Items/Varies/Belt of Giant Strength.md"
+  ],
+  "berserker": [
+    "srd-5.1/Monsters/Berserker.md"
+  ],
+  "berserker axe": [
+    "srd-5.1/Magic Items/Rare/Berserker Axe.md"
+  ],
+  "bestow curse": [
+    "srd-5.1/Spells/3rd Level/Bestow Curse.md"
+  ],
+  "between adventures": [
+    "srd-5.1/Between Adventures/Between Adventures.md"
+  ],
+  "beyond 1st level": [
+    "srd-5.1/Character/Beyond 1st Level.md"
+  ],
+  "black bear": [
+    "srd-5.1/Monsters/Black Bear.md"
+  ],
+  "black dragon wyrmling": [
+    "srd-5.1/Monsters/Black Dragon Wyrmling.md"
+  ],
+  "black pudding": [
+    "srd-5.1/Monsters/Black Pudding.md"
+  ],
+  "black tentacles": [
+    "srd-5.1/Spells/4th Level/Black Tentacles.md"
+  ],
+  "blade barrier": [
+    "srd-5.1/Spells/6th Level/Blade Barrier.md"
+  ],
+  "bless": [
+    "srd-5.1/Spells/1st Level/Bless.md"
+  ],
+  "blight": [
+    "srd-5.1/Spells/4th Level/Blight.md"
+  ],
+  "blinded": [
+    "srd-5.1/Conditions/Blinded.md"
+  ],
+  "blindness deafness": [
+    "srd-5.1/Spells/2nd Level/Blindness Deafness.md"
+  ],
+  "blink": [
+    "srd-5.1/Spells/3rd Level/Blink.md"
+  ],
+  "blink dog": [
+    "srd-5.1/Monsters/Blink Dog.md"
+  ],
+  "blood hawk": [
+    "srd-5.1/Monsters/Blood Hawk.md"
+  ],
+  "blue dragon wyrmling": [
+    "srd-5.1/Monsters/Blue Dragon Wyrmling.md"
+  ],
+  "blur": [
+    "srd-5.1/Spells/2nd Level/Blur.md"
+  ],
+  "boar": [
+    "srd-5.1/Monsters/Boar.md"
+  ],
+  "bone devil": [
+    "srd-5.1/Monsters/Bone Devil.md"
+  ],
+  "boots of elvenkind": [
+    "srd-5.1/Magic Items/Uncommon/Boots of Elvenkind.md"
+  ],
+  "boots of levitation": [
+    "srd-5.1/Magic Items/Rare/Boots of Levitation.md"
+  ],
+  "boots of speed": [
+    "srd-5.1/Magic Items/Rare/Boots of Speed.md"
+  ],
+  "boots of striding and springing": [
+    "srd-5.1/Magic Items/Uncommon/Boots of Striding and Springing.md"
+  ],
+  "boots of the winterlands": [
+    "srd-5.1/Magic Items/Uncommon/Boots of the Winterlands.md"
+  ],
+  "bowl of commanding water elementals": [
+    "srd-5.1/Magic Items/Rare/Bowl of Commanding Water Elementals.md"
+  ],
+  "bracers of archery": [
+    "srd-5.1/Magic Items/Uncommon/Bracers of Archery.md"
+  ],
+  "bracers of defense": [
+    "srd-5.1/Magic Items/Rare/Bracers of Defense.md"
+  ],
+  "branding smite": [
+    "srd-5.1/Spells/2nd Level/Branding Smite.md"
+  ],
+  "brass dragon wyrmling": [
+    "srd-5.1/Monsters/Brass Dragon Wyrmling.md"
+  ],
+  "brazier of commanding fire elementals": [
+    "srd-5.1/Magic Items/Rare/Brazier of Commanding Fire Elementals.md"
+  ],
+  "bronze dragon wyrmling": [
+    "srd-5.1/Monsters/Bronze Dragon Wyrmling.md"
+  ],
+  "brooch of shielding": [
+    "srd-5.1/Magic Items/Uncommon/Brooch of Shielding.md"
+  ],
+  "broom of flying": [
+    "srd-5.1/Magic Items/Uncommon/Broom of Flying.md"
+  ],
+  "brown bear": [
+    "srd-5.1/Monsters/Brown Bear.md"
+  ],
+  "bugbear": [
+    "srd-5.1/Monsters/Bugbear.md"
+  ],
+  "bulette": [
+    "srd-5.1/Monsters/Bulette.md"
+  ],
+  "burning hands": [
+    "srd-5.1/Spells/1st Level/Burning Hands.md"
+  ],
+  "cackle fever": [
+    "srd-5.1/Diseases/Cackle Fever.md"
+  ],
+  "call lightning": [
+    "srd-5.1/Spells/3rd Level/Call Lightning.md"
+  ],
+  "calm emotions": [
+    "srd-5.1/Spells/2nd Level/Calm Emotions.md"
+  ],
+  "camel": [
+    "srd-5.1/Monsters/Camel.md"
+  ],
+  "candle of invocation": [
+    "srd-5.1/Magic Items/Very Rare/Candle of Invocation.md"
+  ],
+  "cape of the mountebank": [
+    "srd-5.1/Magic Items/Rare/Cape of the Mountebank.md"
+  ],
+  "carpet of flying": [
+    "srd-5.1/Magic Items/Very Rare/Carpet of Flying.md"
+  ],
+  "casting a spell": [
+    "srd-5.1/Spellcasting/Casting a Spell.md"
+  ],
+  "cat": [
+    "srd-5.1/Monsters/Cat.md"
+  ],
+  "censer of controlling air elementals": [
+    "srd-5.1/Magic Items/Rare/Censer of Controlling Air Elementals.md"
+  ],
+  "centaur": [
+    "srd-5.1/Monsters/Centaur.md"
+  ],
+  "chain devil": [
+    "srd-5.1/Monsters/Chain Devil.md"
+  ],
+  "chain lightning": [
+    "srd-5.1/Spells/6th Level/Chain Lightning.md"
+  ],
+  "charisma": [
+    "srd-5.1/Abilities/Charisma.md"
+  ],
+  "charm person": [
+    "srd-5.1/Spells/1st Level/Charm Person.md"
+  ],
+  "charmed": [
+    "srd-5.1/Conditions/Charmed.md"
+  ],
+  "chill touch": [
+    "srd-5.1/Spells/Cantrip/Chill Touch.md"
+  ],
+  "chime of opening": [
+    "srd-5.1/Magic Items/Rare/Chime of Opening.md"
+  ],
+  "chimera": [
+    "srd-5.1/Monsters/Chimera.md"
+  ],
+  "chromatic orb": [
+    "srd-5.2.1-backfill/Chromatic Orb.md"
+  ],
+  "chuul": [
+    "srd-5.1/Monsters/Chuul.md"
+  ],
+  "circle of death": [
+    "srd-5.1/Spells/6th Level/Circle of Death.md"
+  ],
+  "circlet of blasting": [
+    "srd-5.1/Magic Items/Uncommon/Circlet of Blasting.md"
+  ],
+  "clairvoyance": [
+    "srd-5.1/Spells/3rd Level/Clairvoyance.md"
+  ],
+  "clay golem": [
+    "srd-5.1/Monsters/Clay Golem.md"
+  ],
+  "cleric": [
+    "srd-5.1/Classes/Cleric/Cleric.md"
+  ],
+  "cleric spells": [
+    "srd-5.1/Classes/Cleric/Cleric Spells.md"
+  ],
+  "cloak of arachnida": [
+    "srd-5.1/Magic Items/Very Rare/Cloak of Arachnida.md"
+  ],
+  "cloak of displacement": [
+    "srd-5.1/Magic Items/Rare/Cloak of Displacement.md"
+  ],
+  "cloak of elvenkind": [
+    "srd-5.1/Magic Items/Uncommon/Cloak of Elvenkind.md"
+  ],
+  "cloak of protection": [
+    "srd-5.1/Magic Items/Uncommon/Cloak of Protection.md"
+  ],
+  "cloak of the bat": [
+    "srd-5.1/Magic Items/Rare/Cloak of the Bat.md"
+  ],
+  "cloak of the manta ray": [
+    "srd-5.1/Magic Items/Uncommon/Cloak of the Manta Ray.md"
+  ],
+  "cloaker": [
+    "srd-5.1/Monsters/Cloaker.md"
+  ],
+  "clone": [
+    "srd-5.1/Spells/8th Level/Clone.md"
+  ],
+  "cloud giant": [
+    "srd-5.1/Monsters/Cloud Giant.md"
+  ],
+  "cloudkill": [
+    "srd-5.1/Spells/5th Level/Cloudkill.md"
+  ],
+  "cockatrice": [
+    "srd-5.1/Monsters/Cockatrice.md"
+  ],
+  "collapsing roof": [
+    "srd-5.1/Traps/Collapsing Roof.md"
+  ],
+  "color spray": [
+    "srd-5.1/Spells/1st Level/Color Spray.md"
+  ],
+  "combining magical effects": [
+    "srd-5.1/Spellcasting/Combining Magical Effects.md"
+  ],
+  "command": [
+    "srd-5.1/Spells/1st Level/Command.md"
+  ],
+  "commoner": [
+    "srd-5.1/Monsters/Commoner.md"
+  ],
+  "commune": [
+    "srd-5.1/Spells/5th Level/Commune.md"
+  ],
+  "commune with nature": [
+    "srd-5.1/Spells/5th Level/Commune with Nature.md"
+  ],
+  "comprehend languages": [
+    "srd-5.1/Spells/1st Level/Comprehend Languages.md"
+  ],
+  "compulsion": [
+    "srd-5.1/Spells/4th Level/Compulsion.md"
+  ],
+  "conditions": [
+    "srd-5.1/Conditions/Conditions.md"
+  ],
+  "cone of cold": [
+    "srd-5.1/Spells/5th Level/Cone of Cold.md"
+  ],
+  "confusion": [
+    "srd-5.1/Spells/4th Level/Confusion.md"
+  ],
+  "conjure animals": [
+    "srd-5.1/Spells/3rd Level/Conjure Animals.md"
+  ],
+  "conjure celestial": [
+    "srd-5.1/Spells/7th Level/Conjure Celestial.md"
+  ],
+  "conjure elemental": [
+    "srd-5.1/Spells/5th Level/Conjure Elemental.md"
+  ],
+  "conjure fey": [
+    "srd-5.1/Spells/6th Level/Conjure Fey.md"
+  ],
+  "conjure minor elementals": [
+    "srd-5.1/Spells/4th Level/Conjure Minor Elementals.md"
+  ],
+  "conjure woodland beings": [
+    "srd-5.1/Spells/4th Level/Conjure Woodland Beings.md"
+  ],
+  "constitution": [
+    "srd-5.1/Abilities/Constitution.md"
+  ],
+  "constrictor snake": [
+    "srd-5.1/Monsters/Constrictor Snake.md"
+  ],
+  "contact other plane": [
+    "srd-5.1/Spells/5th Level/Contact Other Plane.md"
+  ],
+  "contagion": [
+    "srd-5.1/Spells/5th Level/Contagion.md"
+  ],
+  "contingency": [
+    "srd-5.1/Spells/6th Level/Contingency.md"
+  ],
+  "continual flame": [
+    "srd-5.1/Spells/2nd Level/Continual Flame.md"
+  ],
+  "control water": [
+    "srd-5.1/Spells/4th Level/Control Water.md"
+  ],
+  "control weather": [
+    "srd-5.1/Spells/8th Level/Control Weather.md"
+  ],
+  "copper dragon wyrmling": [
+    "srd-5.1/Monsters/Copper Dragon Wyrmling.md"
+  ],
+  "couatl": [
+    "srd-5.1/Monsters/Couatl.md"
+  ],
+  "counterspell": [
+    "srd-5.1/Spells/3rd Level/Counterspell.md"
+  ],
+  "cover": [
+    "srd-5.1/Combat/Cover.md"
+  ],
+  "crab": [
+    "srd-5.1/Monsters/Crab.md"
+  ],
+  "create food and water": [
+    "srd-5.1/Spells/3rd Level/Create Food and Water.md"
+  ],
+  "create or destroy water": [
+    "srd-5.1/Spells/1st Level/Create or Destroy Water.md"
+  ],
+  "create undead": [
+    "srd-5.1/Spells/6th Level/Create Undead.md"
+  ],
+  "creation": [
+    "srd-5.1/Spells/5th Level/Creation.md"
+  ],
+  "crocodile": [
+    "srd-5.1/Monsters/Crocodile.md"
+  ],
+  "crystal ball": [
+    "srd-5.1/Magic Items/Varies/Crystal Ball.md"
+  ],
+  "cube of force": [
+    "srd-5.1/Magic Items/Rare/Cube of Force.md"
+  ],
+  "cubic gate": [
+    "srd-5.1/Magic Items/Legendary/Cubic Gate.md"
+  ],
+  "cult fanatic": [
+    "srd-5.1/Monsters/Cult Fanatic.md"
+  ],
+  "cultist": [
+    "srd-5.1/Monsters/Cultist.md"
+  ],
+  "cure wounds": [
+    "srd-5.1/Spells/1st Level/Cure Wounds.md"
+  ],
+  "customizing npcs": [
+    "srd-5.1/NPCs/Customizing NPCs.md"
+  ],
+  "dagger of venom": [
+    "srd-5.1/Magic Items/Rare/Dagger of Venom.md"
+  ],
+  "damage and healing": [
+    "srd-5.1/Combat/Damage and Healing.md"
+  ],
+  "dancing lights": [
+    "srd-5.1/Spells/Cantrip/Dancing Lights.md"
+  ],
+  "dancing sword": [
+    "srd-5.1/Magic Items/Very Rare/Dancing Sword.md"
+  ],
+  "darkmantle": [
+    "srd-5.1/Monsters/Darkmantle.md"
+  ],
+  "darkness": [
+    "srd-5.1/Spells/2nd Level/Darkness.md"
+  ],
+  "darkvision": [
+    "srd-5.1/Spells/2nd Level/Darkvision.md"
+  ],
+  "daylight": [
+    "srd-5.1/Spells/3rd Level/Daylight.md"
+  ],
+  "deafened": [
+    "srd-5.1/Conditions/Deafened.md"
+  ],
+  "death dog": [
+    "srd-5.1/Monsters/Death Dog.md"
+  ],
+  "death ward": [
+    "srd-5.1/Spells/4th Level/Death Ward.md"
+  ],
+  "decanter of endless water": [
+    "srd-5.1/Magic Items/Uncommon/Decanter of Endless Water.md"
+  ],
+  "deck of illusions": [
+    "srd-5.1/Magic Items/Uncommon/Deck of Illusions.md"
+  ],
+  "deck of many things": [
+    "srd-5.1/Magic Items/Legendary/Deck of Many Things.md"
+  ],
+  "deer": [
+    "srd-5.1/Monsters/Deer.md"
+  ],
+  "defender": [
+    "srd-5.1/Magic Items/Legendary/Defender.md"
+  ],
+  "delayed blast fireball": [
+    "srd-5.1/Spells/7th Level/Delayed Blast Fireball.md"
+  ],
+  "demiplane": [
+    "srd-5.1/Spells/8th Level/Demiplane.md"
+  ],
+  "demon armor": [
+    "srd-5.1/Magic Items/Very Rare/Demon Armor.md"
+  ],
+  "detect evil and good": [
+    "srd-5.1/Spells/1st Level/Detect Evil and Good.md"
+  ],
+  "detect magic": [
+    "srd-5.1/Spells/1st Level/Detect Magic.md"
+  ],
+  "detect poison and disease": [
+    "srd-5.1/Spells/1st Level/Detect Poison and Disease.md"
+  ],
+  "detect thoughts": [
+    "srd-5.1/Spells/2nd Level/Detect Thoughts.md"
+  ],
+  "deva": [
+    "srd-5.1/Monsters/Deva.md"
+  ],
+  "dexterity": [
+    "srd-5.1/Abilities/Dexterity.md"
+  ],
+  "dimension door": [
+    "srd-5.1/Spells/4th Level/Dimension Door.md"
+  ],
+  "dimensional shackles": [
+    "srd-5.1/Magic Items/Rare/Dimensional Shackles.md"
+  ],
+  "dire wolf": [
+    "srd-5.1/Monsters/Dire Wolf.md"
+  ],
+  "diseases": [
+    "srd-5.1/Diseases/Diseases.md"
+  ],
+  "disguise self": [
+    "srd-5.1/Spells/1st Level/Disguise Self.md"
+  ],
+  "disintegrate": [
+    "srd-5.1/Spells/6th Level/Disintegrate.md"
+  ],
+  "dispel evil and good": [
+    "srd-5.1/Spells/5th Level/Dispel Evil and Good.md"
+  ],
+  "dispel magic": [
+    "srd-5.1/Spells/3rd Level/Dispel Magic.md"
+  ],
+  "dissonant whispers": [
+    "srd-5.2.1-backfill/Dissonant Whispers.md"
+  ],
+  "divination": [
+    "srd-5.1/Spells/4th Level/Divination.md"
+  ],
+  "divine favor": [
+    "srd-5.1/Spells/1st Level/Divine Favor.md"
+  ],
+  "divine word": [
+    "srd-5.1/Spells/7th Level/Divine Word.md"
+  ],
+  "djinni": [
+    "srd-5.1/Monsters/Djinni.md"
+  ],
+  "dominate beast": [
+    "srd-5.1/Spells/4th Level/Dominate Beast.md"
+  ],
+  "dominate monster": [
+    "srd-5.1/Spells/8th Level/Dominate Monster.md"
+  ],
+  "dominate person": [
+    "srd-5.1/Spells/5th Level/Dominate Person.md"
+  ],
+  "doppelganger": [
+    "srd-5.1/Monsters/Doppelganger.md"
+  ],
+  "draft horse": [
+    "srd-5.1/Monsters/Draft Horse.md"
+  ],
+  "dragon scale mail": [
+    "srd-5.1/Magic Items/Very Rare/Dragon Scale Mail.md"
+  ],
+  "dragon slayer": [
+    "srd-5.1/Magic Items/Rare/Dragon Slayer.md"
+  ],
+  "dragon turtle": [
+    "srd-5.1/Monsters/Dragon Turtle.md"
+  ],
+  "dragonborn": [
+    "srd-5.1/Races/Dragonborn.md"
+  ],
+  "dream": [
+    "srd-5.1/Spells/5th Level/Dream.md"
+  ],
+  "dretch": [
+    "srd-5.1/Monsters/Dretch.md"
+  ],
+  "drider": [
+    "srd-5.1/Monsters/Drider.md"
+  ],
+  "druid": [
+    "srd-5.1/Classes/Druid/Druid.md",
+    "srd-5.1/Monsters/Druid.md"
+  ],
+  "druid (class)": [
+    "srd-5.1/Classes/Druid/Druid.md"
+  ],
+  "druid (monster)": [
+    "srd-5.1/Monsters/Druid.md"
+  ],
+  "druid spells": [
+    "srd-5.1/Classes/Druid/Druid Spells.md"
+  ],
+  "druidcraft": [
+    "srd-5.1/Spells/Cantrip/Druidcraft.md"
+  ],
+  "dryad": [
+    "srd-5.1/Monsters/Dryad.md"
+  ],
+  "duergar": [
+    "srd-5.1/Monsters/Duergar.md"
+  ],
+  "dust mephit": [
+    "srd-5.1/Monsters/Dust Mephit.md"
+  ],
+  "dust of disappearance": [
+    "srd-5.1/Magic Items/Uncommon/Dust of Disappearance.md"
+  ],
+  "dust of dryness": [
+    "srd-5.1/Magic Items/Uncommon/Dust of Dryness.md"
+  ],
+  "dust of sneezing and choking": [
+    "srd-5.1/Magic Items/Uncommon/Dust of Sneezing and Choking.md"
+  ],
+  "dwarf": [
+    "srd-5.1/Races/Dwarf.md"
+  ],
+  "dwarven plate": [
+    "srd-5.1/Magic Items/Very Rare/Dwarven Plate.md"
+  ],
+  "dwarven thrower": [
+    "srd-5.1/Magic Items/Very Rare/Dwarven Thrower.md"
+  ],
+  "eagle": [
+    "srd-5.1/Monsters/Eagle.md"
+  ],
+  "earth elemental": [
+    "srd-5.1/Monsters/Earth Elemental.md"
+  ],
+  "earthquake": [
+    "srd-5.1/Spells/8th Level/Earthquake.md"
+  ],
+  "efficient quiver": [
+    "srd-5.1/Magic Items/Uncommon/Efficient Quiver.md"
+  ],
+  "efreeti": [
+    "srd-5.1/Monsters/Efreeti.md"
+  ],
+  "efreeti bottle": [
+    "srd-5.1/Magic Items/Very Rare/Efreeti Bottle.md"
+  ],
+  "eldritch blast": [
+    "srd-5.1/Spells/Cantrip/Eldritch Blast.md"
+  ],
+  "elemental gem": [
+    "srd-5.1/Magic Items/Uncommon/Elemental Gem.md"
+  ],
+  "elephant": [
+    "srd-5.1/Monsters/Elephant.md"
+  ],
+  "elf": [
+    "srd-5.1/Races/Elf.md"
+  ],
+  "elf, drow": [
+    "srd-5.1/Monsters/Elf, Drow.md"
+  ],
+  "elk": [
+    "srd-5.1/Monsters/Elk.md"
+  ],
+  "elven chain": [
+    "srd-5.1/Magic Items/Rare/Elven Chain.md"
+  ],
+  "enhance ability": [
+    "srd-5.1/Spells/2nd Level/Enhance Ability.md"
+  ],
+  "enlarge reduce": [
+    "srd-5.1/Spells/2nd Level/Enlarge Reduce.md"
+  ],
+  "ensnaring strike": [
+    "srd-5.2.1-backfill/Ensnaring Strike.md"
+  ],
+  "entangle": [
+    "srd-5.1/Spells/1st Level/Entangle.md"
+  ],
+  "enthrall": [
+    "srd-5.1/Spells/2nd Level/Enthrall.md"
+  ],
+  "equipment": [
+    "srd-5.1/Equipment/Equipment.md"
+  ],
+  "erinyes": [
+    "srd-5.1/Monsters/Erinyes.md"
+  ],
+  "etherealness": [
+    "srd-5.1/Spells/7th Level/Etherealness.md"
+  ],
+  "ettercap": [
+    "srd-5.1/Monsters/Ettercap.md"
+  ],
+  "ettin": [
+    "srd-5.1/Monsters/Ettin.md"
+  ],
+  "eversmoking bottle": [
+    "srd-5.1/Magic Items/Uncommon/Eversmoking Bottle.md"
+  ],
+  "exhaustion": [
+    "srd-5.1/Conditions/Exhaustion.md"
+  ],
+  "expeditious retreat": [
+    "srd-5.1/Spells/1st Level/Expeditious Retreat.md"
+  ],
+  "expenses": [
+    "srd-5.1/Equipment/Expenses.md"
+  ],
+  "eyebite": [
+    "srd-5.1/Spells/6th Level/Eyebite.md"
+  ],
+  "eyes of charming": [
+    "srd-5.1/Magic Items/Uncommon/Eyes of Charming.md"
+  ],
+  "eyes of minute seeing": [
+    "srd-5.1/Magic Items/Uncommon/Eyes of Minute Seeing.md"
+  ],
+  "eyes of the eagle": [
+    "srd-5.1/Magic Items/Uncommon/Eyes of the Eagle.md"
+  ],
+  "fabricate": [
+    "srd-5.1/Spells/4th Level/Fabricate.md"
+  ],
+  "faerie fire": [
+    "srd-5.1/Spells/1st Level/Faerie Fire.md"
+  ],
+  "faithful hound": [
+    "srd-5.1/Spells/4th Level/Faithful Hound.md"
+  ],
+  "falling net": [
+    "srd-5.1/Traps/Falling Net.md"
+  ],
+  "false life": [
+    "srd-5.1/Spells/1st Level/False Life.md"
+  ],
+  "fantasy-historical pantheons": [
+    "srd-5.1/Gods/Fantasy-Historical Pantheons.md"
+  ],
+  "fear": [
+    "srd-5.1/Spells/3rd Level/Fear.md"
+  ],
+  "feather fall": [
+    "srd-5.1/Spells/1st Level/Feather Fall.md"
+  ],
+  "feather token": [
+    "srd-5.1/Magic Items/Rare/Feather Token.md"
+  ],
+  "feats": [
+    "srd-5.1/Feats/Feats.md"
+  ],
+  "feeblemind": [
+    "srd-5.1/Spells/8th Level/Feeblemind.md"
+  ],
+  "fighter": [
+    "srd-5.1/Classes/Fighter/Fighter.md"
+  ],
+  "figurine of wondrous power": [
+    "srd-5.1/Magic Items/Varies/Figurine of Wondrous Power.md"
+  ],
+  "find familiar": [
+    "srd-5.1/Spells/1st Level/Find Familiar.md"
+  ],
+  "find steed": [
+    "srd-5.1/Spells/2nd Level/Find Steed.md"
+  ],
+  "find the path": [
+    "srd-5.1/Spells/6th Level/Find the Path.md"
+  ],
+  "find traps": [
+    "srd-5.1/Spells/2nd Level/Find Traps.md"
+  ],
+  "finger of death": [
+    "srd-5.1/Spells/7th Level/Finger of Death.md"
+  ],
+  "fire bolt": [
+    "srd-5.1/Spells/Cantrip/Fire Bolt.md"
+  ],
+  "fire elemental": [
+    "srd-5.1/Monsters/Fire Elemental.md"
+  ],
+  "fire giant": [
+    "srd-5.1/Monsters/Fire Giant.md"
+  ],
+  "fire shield": [
+    "srd-5.1/Spells/4th Level/Fire Shield.md"
+  ],
+  "fire storm": [
+    "srd-5.1/Spells/7th Level/Fire Storm.md"
+  ],
+  "fire-breathing statue": [
+    "srd-5.1/Traps/Fire-Breathing Statue.md"
+  ],
+  "fireball": [
+    "srd-5.1/Spells/3rd Level/Fireball.md"
+  ],
+  "flame blade": [
+    "srd-5.1/Spells/2nd Level/Flame Blade.md"
+  ],
+  "flame strike": [
+    "srd-5.1/Spells/5th Level/Flame Strike.md"
+  ],
+  "flame tongue": [
+    "srd-5.1/Magic Items/Rare/Flame Tongue.md"
+  ],
+  "flaming sphere": [
+    "srd-5.1/Spells/2nd Level/Flaming Sphere.md"
+  ],
+  "flesh golem": [
+    "srd-5.1/Monsters/Flesh Golem.md"
+  ],
+  "flesh to stone": [
+    "srd-5.1/Spells/6th Level/Flesh to Stone.md"
+  ],
+  "floating disk": [
+    "srd-5.1/Spells/1st Level/Floating Disk.md"
+  ],
+  "fly": [
+    "srd-5.1/Spells/3rd Level/Fly.md"
+  ],
+  "flying snake": [
+    "srd-5.1/Monsters/Flying Snake.md"
+  ],
+  "flying sword": [
+    "srd-5.1/Monsters/Flying Sword.md"
+  ],
+  "fog cloud": [
+    "srd-5.1/Spells/1st Level/Fog Cloud.md"
+  ],
+  "folding boat": [
+    "srd-5.1/Magic Items/Rare/Folding Boat.md"
+  ],
+  "forbiddance": [
+    "srd-5.1/Spells/6th Level/Forbiddance.md"
+  ],
+  "forcecage": [
+    "srd-5.1/Spells/7th Level/Forcecage.md"
+  ],
+  "foresight": [
+    "srd-5.1/Spells/9th Level/Foresight.md"
+  ],
+  "freedom of movement": [
+    "srd-5.1/Spells/4th Level/Freedom of Movement.md"
+  ],
+  "freezing sphere": [
+    "srd-5.1/Spells/6th Level/Freezing Sphere.md"
+  ],
+  "frightened": [
+    "srd-5.1/Conditions/Frightened.md"
+  ],
+  "frog": [
+    "srd-5.1/Monsters/Frog.md"
+  ],
+  "frost brand": [
+    "srd-5.1/Magic Items/Very Rare/Frost Brand.md"
+  ],
+  "frost giant": [
+    "srd-5.1/Monsters/Frost Giant.md"
+  ],
+  "gargoyle": [
+    "srd-5.1/Monsters/Gargoyle.md"
+  ],
+  "gaseous form": [
+    "srd-5.1/Spells/3rd Level/Gaseous Form.md"
+  ],
+  "gate": [
+    "srd-5.1/Spells/9th Level/Gate.md"
+  ],
+  "gauntlets of ogre power": [
+    "srd-5.1/Magic Items/Uncommon/Gauntlets of Ogre Power.md"
+  ],
+  "geas": [
+    "srd-5.1/Spells/5th Level/Geas.md"
+  ],
+  "gelatinous cube": [
+    "srd-5.1/Monsters/Gelatinous Cube.md"
+  ],
+  "gem of brightness": [
+    "srd-5.1/Magic Items/Uncommon/Gem of Brightness.md"
+  ],
+  "gem of seeing": [
+    "srd-5.1/Magic Items/Rare/Gem of Seeing.md"
+  ],
+  "gentle repose": [
+    "srd-5.1/Spells/2nd Level/Gentle Repose.md"
+  ],
+  "ghast": [
+    "srd-5.1/Monsters/Ghast.md"
+  ],
+  "ghost": [
+    "srd-5.1/Monsters/Ghost.md"
+  ],
+  "ghoul": [
+    "srd-5.1/Monsters/Ghoul.md"
+  ],
+  "giant ape": [
+    "srd-5.1/Monsters/Giant Ape.md"
+  ],
+  "giant badger": [
+    "srd-5.1/Monsters/Giant Badger.md"
+  ],
+  "giant bat": [
+    "srd-5.1/Monsters/Giant Bat.md"
+  ],
+  "giant boar": [
+    "srd-5.1/Monsters/Giant Boar.md"
+  ],
+  "giant centipede": [
+    "srd-5.1/Monsters/Giant Centipede.md"
+  ],
+  "giant constrictor snake": [
+    "srd-5.1/Monsters/Giant Constrictor Snake.md"
+  ],
+  "giant crab": [
+    "srd-5.1/Monsters/Giant Crab.md"
+  ],
+  "giant crocodile": [
+    "srd-5.1/Monsters/Giant Crocodile.md"
+  ],
+  "giant eagle": [
+    "srd-5.1/Monsters/Giant Eagle.md"
+  ],
+  "giant elk": [
+    "srd-5.1/Monsters/Giant Elk.md"
+  ],
+  "giant fire beetle": [
+    "srd-5.1/Monsters/Giant Fire Beetle.md"
+  ],
+  "giant frog": [
+    "srd-5.1/Monsters/Giant Frog.md"
+  ],
+  "giant goat": [
+    "srd-5.1/Monsters/Giant Goat.md"
+  ],
+  "giant hyena": [
+    "srd-5.1/Monsters/Giant Hyena.md"
+  ],
+  "giant insect": [
+    "srd-5.1/Spells/4th Level/Giant Insect.md"
+  ],
+  "giant lizard": [
+    "srd-5.1/Monsters/Giant Lizard.md"
+  ],
+  "giant octopus": [
+    "srd-5.1/Monsters/Giant Octopus.md"
+  ],
+  "giant owl": [
+    "srd-5.1/Monsters/Giant Owl.md"
+  ],
+  "giant poisonous snake": [
+    "srd-5.1/Monsters/Giant Poisonous Snake.md"
+  ],
+  "giant rat": [
+    "srd-5.1/Monsters/Giant Rat.md"
+  ],
+  "giant scorpion": [
+    "srd-5.1/Monsters/Giant Scorpion.md"
+  ],
+  "giant sea horse": [
+    "srd-5.1/Monsters/Giant Sea Horse.md"
+  ],
+  "giant shark": [
+    "srd-5.1/Monsters/Giant Shark.md"
+  ],
+  "giant slayer": [
+    "srd-5.1/Magic Items/Rare/Giant Slayer.md"
+  ],
+  "giant spider": [
+    "srd-5.1/Monsters/Giant Spider.md"
+  ],
+  "giant toad": [
+    "srd-5.1/Monsters/Giant Toad.md"
+  ],
+  "giant vulture": [
+    "srd-5.1/Monsters/Giant Vulture.md"
+  ],
+  "giant wasp": [
+    "srd-5.1/Monsters/Giant Wasp.md"
+  ],
+  "giant weasel": [
+    "srd-5.1/Monsters/Giant Weasel.md"
+  ],
+  "giant wolf spider": [
+    "srd-5.1/Monsters/Giant Wolf Spider.md"
+  ],
+  "gibbering mouther": [
+    "srd-5.1/Monsters/Gibbering Mouther.md"
+  ],
+  "glabrezu": [
+    "srd-5.1/Monsters/Glabrezu.md"
+  ],
+  "gladiator": [
+    "srd-5.1/Monsters/Gladiator.md"
+  ],
+  "glamoured studded leather": [
+    "srd-5.1/Magic Items/Rare/Glamoured Studded Leather.md"
+  ],
+  "glibness": [
+    "srd-5.1/Spells/8th Level/Glibness.md"
+  ],
+  "globe of invulnerability": [
+    "srd-5.1/Spells/6th Level/Globe of Invulnerability.md"
+  ],
+  "gloves of missile snaring": [
+    "srd-5.1/Magic Items/Uncommon/Gloves of Missile Snaring.md"
+  ],
+  "gloves of swimming and climbing": [
+    "srd-5.1/Magic Items/Uncommon/Gloves of Swimming and Climbing.md"
+  ],
+  "glyph of warding": [
+    "srd-5.1/Spells/3rd Level/Glyph of Warding.md"
+  ],
+  "gnoll": [
+    "srd-5.1/Monsters/Gnoll.md"
+  ],
+  "gnome": [
+    "srd-5.1/Races/Gnome.md"
+  ],
+  "gnome, deep (svirfneblin)": [
+    "srd-5.1/Monsters/Gnome, Deep (Svirfneblin).md"
+  ],
+  "goat": [
+    "srd-5.1/Monsters/Goat.md"
+  ],
+  "goblin": [
+    "srd-5.1/Monsters/Goblin.md"
+  ],
+  "goggles of night": [
+    "srd-5.1/Magic Items/Uncommon/Goggles of Night.md"
+  ],
+  "gold dragon wyrmling": [
+    "srd-5.1/Monsters/Gold Dragon Wyrmling.md"
+  ],
+  "goodberry": [
+    "srd-5.1/Spells/1st Level/Goodberry.md"
+  ],
+  "gorgon": [
+    "srd-5.1/Monsters/Gorgon.md"
+  ],
+  "grappled": [
+    "srd-5.1/Conditions/Grappled.md"
+  ],
+  "grappler": [
+    "srd-5.1/Feats/Grappler.md"
+  ],
+  "gray ooze": [
+    "srd-5.1/Monsters/Gray Ooze.md"
+  ],
+  "grease": [
+    "srd-5.1/Spells/1st Level/Grease.md"
+  ],
+  "greater invisibility": [
+    "srd-5.1/Spells/4th Level/Greater Invisibility.md"
+  ],
+  "greater restoration": [
+    "srd-5.1/Spells/5th Level/Greater Restoration.md"
+  ],
+  "green dragon wyrmling": [
+    "srd-5.1/Monsters/Green Dragon Wyrmling.md"
+  ],
+  "green hag": [
+    "srd-5.1/Monsters/Green Hag.md"
+  ],
+  "grick": [
+    "srd-5.1/Monsters/Grick.md"
+  ],
+  "griffon": [
+    "srd-5.1/Monsters/Griffon.md"
+  ],
+  "grimlock": [
+    "srd-5.1/Monsters/Grimlock.md"
+  ],
+  "guard": [
+    "srd-5.1/Monsters/Guard.md"
+  ],
+  "guardian naga": [
+    "srd-5.1/Monsters/Guardian Naga.md"
+  ],
+  "guardian of faith": [
+    "srd-5.1/Spells/4th Level/Guardian of Faith.md"
+  ],
+  "guards and wards": [
+    "srd-5.1/Spells/6th Level/Guards and Wards.md"
+  ],
+  "guidance": [
+    "srd-5.1/Spells/Cantrip/Guidance.md"
+  ],
+  "guiding bolt": [
+    "srd-5.1/Spells/1st Level/Guiding Bolt.md"
+  ],
+  "gust of wind": [
+    "srd-5.1/Spells/2nd Level/Gust of Wind.md"
+  ],
+  "gynosphinx": [
+    "srd-5.1/Monsters/Gynosphinx.md"
+  ],
+  "half-dragon template": [
+    "srd-5.1/Monsters/Half-Dragon Template.md"
+  ],
+  "half-elf": [
+    "srd-5.1/Races/Half-Elf.md"
+  ],
+  "half-orc": [
+    "srd-5.1/Races/Half-Orc.md"
+  ],
+  "halfling": [
+    "srd-5.1/Races/Halfling.md"
+  ],
+  "hallow": [
+    "srd-5.1/Spells/5th Level/Hallow.md"
+  ],
+  "hallucinatory terrain": [
+    "srd-5.1/Spells/4th Level/Hallucinatory Terrain.md"
+  ],
+  "hammer of thunderbolts": [
+    "srd-5.1/Magic Items/Legendary/Hammer of Thunderbolts.md"
+  ],
+  "handy haversack": [
+    "srd-5.1/Magic Items/Rare/Handy Haversack.md"
+  ],
+  "harm": [
+    "srd-5.1/Spells/6th Level/Harm.md"
+  ],
+  "harpy": [
+    "srd-5.1/Monsters/Harpy.md"
+  ],
+  "haste": [
+    "srd-5.1/Spells/3rd Level/Haste.md"
+  ],
+  "hat of disguise": [
+    "srd-5.1/Magic Items/Uncommon/Hat of Disguise.md"
+  ],
+  "hawk": [
+    "srd-5.1/Monsters/Hawk.md"
+  ],
+  "headband of intellect": [
+    "srd-5.1/Magic Items/Uncommon/Headband of Intellect.md"
+  ],
+  "heal": [
+    "srd-5.1/Spells/6th Level/Heal.md"
+  ],
+  "healing word": [
+    "srd-5.1/Spells/1st Level/Healing Word.md"
+  ],
+  "heat metal": [
+    "srd-5.1/Spells/2nd Level/Heat Metal.md"
+  ],
+  "hell hound": [
+    "srd-5.1/Monsters/Hell Hound.md"
+  ],
+  "hellish rebuke": [
+    "srd-5.1/Spells/1st Level/Hellish Rebuke.md"
+  ],
+  "helm of brilliance": [
+    "srd-5.1/Magic Items/Very Rare/Helm of Brilliance.md"
+  ],
+  "helm of comprehending languages": [
+    "srd-5.1/Magic Items/Uncommon/Helm of Comprehending Languages.md"
+  ],
+  "helm of telepathy": [
+    "srd-5.1/Magic Items/Uncommon/Helm of Telepathy.md"
+  ],
+  "helm of teleportation": [
+    "srd-5.1/Magic Items/Rare/Helm of Teleportation.md"
+  ],
+  "heroes' feast": [
+    "srd-5.1/Spells/6th Level/Heroes' Feast.md"
+  ],
+  "heroism": [
+    "srd-5.1/Spells/1st Level/Heroism.md"
+  ],
+  "hex": [
+    "srd-5.2.1-backfill/Hex.md"
+  ],
+  "hezrou": [
+    "srd-5.1/Monsters/Hezrou.md"
+  ],
+  "hideous laughter": [
+    "srd-5.1/Spells/1st Level/Hideous Laughter.md"
+  ],
+  "hill giant": [
+    "srd-5.1/Monsters/Hill Giant.md"
+  ],
+  "hippogriff": [
+    "srd-5.1/Monsters/Hippogriff.md"
+  ],
+  "hobgoblin": [
+    "srd-5.1/Monsters/Hobgoblin.md"
+  ],
+  "hold monster": [
+    "srd-5.1/Spells/5th Level/Hold Monster.md"
+  ],
+  "hold person": [
+    "srd-5.1/Spells/2nd Level/Hold Person.md"
+  ],
+  "holy aura": [
+    "srd-5.1/Spells/8th Level/Holy Aura.md"
+  ],
+  "holy avenger": [
+    "srd-5.1/Magic Items/Legendary/Holy Avenger.md"
+  ],
+  "homunculus": [
+    "srd-5.1/Monsters/Homunculus.md"
+  ],
+  "horn of blasting": [
+    "srd-5.1/Magic Items/Rare/Horn of Blasting.md"
+  ],
+  "horn of valhalla": [
+    "srd-5.1/Magic Items/Varies/Horn of Valhalla.md"
+  ],
+  "horned devil": [
+    "srd-5.1/Monsters/Horned Devil.md"
+  ],
+  "horseshoes of a zephyr": [
+    "srd-5.1/Magic Items/Very Rare/Horseshoes of a Zephyr.md"
+  ],
+  "horseshoes of speed": [
+    "srd-5.1/Magic Items/Rare/Horseshoes of Speed.md"
+  ],
+  "human": [
+    "srd-5.1/Races/Human.md"
+  ],
+  "hunter shark": [
+    "srd-5.1/Monsters/Hunter Shark.md"
+  ],
+  "hunter's mark": [
+    "srd-5.1/Spells/1st Level/Hunter's Mark.md"
+  ],
+  "hydra": [
+    "srd-5.1/Monsters/Hydra.md"
+  ],
+  "hyena": [
+    "srd-5.1/Monsters/Hyena.md"
+  ],
+  "hypnotic pattern": [
+    "srd-5.1/Spells/3rd Level/Hypnotic Pattern.md"
+  ],
+  "ice devil": [
+    "srd-5.1/Monsters/Ice Devil.md"
+  ],
+  "ice mephit": [
+    "srd-5.1/Monsters/Ice Mephit.md"
+  ],
+  "ice storm": [
+    "srd-5.1/Spells/4th Level/Ice Storm.md"
+  ],
+  "identify": [
+    "srd-5.1/Spells/1st Level/Identify.md"
+  ],
+  "illusory script": [
+    "srd-5.1/Spells/1st Level/Illusory Script.md"
+  ],
+  "immovable rod": [
+    "srd-5.1/Magic Items/Uncommon/Immovable Rod.md"
+  ],
+  "imp": [
+    "srd-5.1/Monsters/Imp.md"
+  ],
+  "imprisonment": [
+    "srd-5.1/Spells/9th Level/Imprisonment.md"
+  ],
+  "incapacitated": [
+    "srd-5.1/Conditions/Incapacitated.md"
+  ],
+  "incendiary cloud": [
+    "srd-5.1/Spells/8th Level/Incendiary Cloud.md"
+  ],
+  "inflict wounds": [
+    "srd-5.1/Spells/1st Level/Inflict Wounds.md"
+  ],
+  "insect plague": [
+    "srd-5.1/Spells/5th Level/Insect Plague.md"
+  ],
+  "inspiration": [
+    "srd-5.1/Character/Inspiration.md"
+  ],
+  "instant fortress": [
+    "srd-5.1/Magic Items/Rare/Instant Fortress.md"
+  ],
+  "instant summons": [
+    "srd-5.1/Spells/6th Level/Instant Summons.md"
+  ],
+  "intelligence": [
+    "srd-5.1/Abilities/Intelligence.md"
+  ],
+  "invisibility": [
+    "srd-5.1/Spells/2nd Level/Invisibility.md"
+  ],
+  "invisible": [
+    "srd-5.1/Conditions/Invisible.md"
+  ],
+  "invisible stalker": [
+    "srd-5.1/Monsters/Invisible Stalker.md"
+  ],
+  "ioun stone": [
+    "srd-5.1/Magic Items/Varies/Ioun Stone.md"
+  ],
+  "iron bands of binding": [
+    "srd-5.1/Magic Items/Rare/Iron Bands of Binding.md"
+  ],
+  "iron flask": [
+    "srd-5.1/Magic Items/Legendary/Iron Flask.md"
+  ],
+  "iron golem": [
+    "srd-5.1/Monsters/Iron Golem.md"
+  ],
+  "irresistible dance": [
+    "srd-5.1/Spells/6th Level/Irresistible Dance.md"
+  ],
+  "jackal": [
+    "srd-5.1/Monsters/Jackal.md"
+  ],
+  "javelin of lightning": [
+    "srd-5.1/Magic Items/Uncommon/Javelin of Lightning.md"
+  ],
+  "jump": [
+    "srd-5.1/Spells/1st Level/Jump.md"
+  ],
+  "killer whale": [
+    "srd-5.1/Monsters/Killer Whale.md"
+  ],
+  "knight": [
+    "srd-5.1/Monsters/Knight.md"
+  ],
+  "knock": [
+    "srd-5.1/Spells/2nd Level/Knock.md"
+  ],
+  "kobold": [
+    "srd-5.1/Monsters/Kobold.md"
+  ],
+  "kraken": [
+    "srd-5.1/Monsters/Kraken.md"
+  ],
+  "lamia": [
+    "srd-5.1/Monsters/Lamia.md"
+  ],
+  "languages": [
+    "srd-5.1/Character/Languages.md"
+  ],
+  "lantern of revealing": [
+    "srd-5.1/Magic Items/Uncommon/Lantern of Revealing.md"
+  ],
+  "legend lore": [
+    "srd-5.1/Spells/5th Level/Legend Lore.md"
+  ],
+  "legendary creatures": [
+    "srd-5.1/Monsters/Legendary Creatures.md"
+  ],
+  "lemure": [
+    "srd-5.1/Monsters/Lemure.md"
+  ],
+  "lesser restoration": [
+    "srd-5.1/Spells/2nd Level/Lesser Restoration.md"
+  ],
+  "levitate": [
+    "srd-5.1/Spells/2nd Level/Levitate.md"
+  ],
+  "lich": [
+    "srd-5.1/Monsters/Lich.md"
+  ],
+  "light": [
+    "srd-5.1/Spells/Cantrip/Light.md"
+  ],
+  "lightning bolt": [
+    "srd-5.1/Spells/3rd Level/Lightning Bolt.md"
+  ],
+  "lion": [
+    "srd-5.1/Monsters/Lion.md"
+  ],
+  "lizard": [
+    "srd-5.1/Monsters/Lizard.md"
+  ],
+  "lizardfolk": [
+    "srd-5.1/Monsters/Lizardfolk.md"
+  ],
+  "locate animals or plants": [
+    "srd-5.1/Spells/2nd Level/Locate Animals or Plants.md"
+  ],
+  "locate creature": [
+    "srd-5.1/Spells/4th Level/Locate Creature.md"
+  ],
+  "locate object": [
+    "srd-5.1/Spells/2nd Level/Locate Object.md"
+  ],
+  "long rest": [
+    "srd-5.1/Resting/Long Rest.md"
+  ],
+  "longstrider": [
+    "srd-5.1/Spells/1st Level/Longstrider.md"
+  ],
+  "luck blade": [
+    "srd-5.1/Magic Items/Legendary/Luck Blade.md"
+  ],
+  "mace of disruption": [
+    "srd-5.1/Magic Items/Rare/Mace of Disruption.md"
+  ],
+  "mace of smiting": [
+    "srd-5.1/Magic Items/Rare/Mace of Smiting.md"
+  ],
+  "mace of terror": [
+    "srd-5.1/Magic Items/Rare/Mace of Terror.md"
+  ],
+  "madness": [
+    "srd-5.1/Madness/Madness.md"
+  ],
+  "mage": [
+    "srd-5.1/Monsters/Mage.md"
+  ],
+  "mage armor": [
+    "srd-5.1/Spells/1st Level/Mage Armor.md"
+  ],
+  "mage hand": [
+    "srd-5.1/Spells/Cantrip/Mage Hand.md"
+  ],
+  "magic circle": [
+    "srd-5.1/Spells/3rd Level/Magic Circle.md"
+  ],
+  "magic items": [
+    "srd-5.1/Magic Items/Magic Items.md"
+  ],
+  "magic jar": [
+    "srd-5.1/Spells/6th Level/Magic Jar.md"
+  ],
+  "magic missile": [
+    "srd-5.1/Spells/1st Level/Magic Missile.md"
+  ],
+  "magic mouth": [
+    "srd-5.1/Spells/2nd Level/Magic Mouth.md"
+  ],
+  "magic weapon": [
+    "srd-5.1/Spells/2nd Level/Magic Weapon.md"
+  ],
+  "magma mephit": [
+    "srd-5.1/Monsters/Magma Mephit.md"
+  ],
+  "magmin": [
+    "srd-5.1/Monsters/Magmin.md"
+  ],
+  "magnificent mansion": [
+    "srd-5.1/Spells/7th Level/Magnificent Mansion.md"
+  ],
+  "major image": [
+    "srd-5.1/Spells/3rd Level/Major Image.md"
+  ],
+  "making an attack": [
+    "srd-5.1/Combat/Making an Attack.md"
+  ],
+  "mammoth": [
+    "srd-5.1/Monsters/Mammoth.md"
+  ],
+  "manticore": [
+    "srd-5.1/Monsters/Manticore.md"
+  ],
+  "mantle of spell resistance": [
+    "srd-5.1/Magic Items/Rare/Mantle of Spell Resistance.md"
+  ],
+  "manual of bodily health": [
+    "srd-5.1/Magic Items/Very Rare/Manual of Bodily Health.md"
+  ],
+  "manual of gainful exercise": [
+    "srd-5.1/Magic Items/Very Rare/Manual of Gainful Exercise.md"
+  ],
+  "manual of golems": [
+    "srd-5.1/Magic Items/Very Rare/Manual of Golems.md"
+  ],
+  "manual of quickness of action": [
+    "srd-5.1/Magic Items/Very Rare/Manual of Quickness of Action.md"
+  ],
+  "marilith": [
+    "srd-5.1/Monsters/Marilith.md"
+  ],
+  "marvelous pigments": [
+    "srd-5.1/Magic Items/Very Rare/Marvelous Pigments.md"
+  ],
+  "mass cure wounds": [
+    "srd-5.1/Spells/5th Level/Mass Cure Wounds.md"
+  ],
+  "mass heal": [
+    "srd-5.1/Spells/9th Level/Mass Heal.md"
+  ],
+  "mass healing word": [
+    "srd-5.1/Spells/3rd Level/Mass Healing Word.md"
+  ],
+  "mass suggestion": [
+    "srd-5.1/Spells/6th Level/Mass Suggestion.md"
+  ],
+  "mastiff": [
+    "srd-5.1/Monsters/Mastiff.md"
+  ],
+  "maze": [
+    "srd-5.1/Spells/8th Level/Maze.md"
+  ],
+  "medallion of thoughts": [
+    "srd-5.1/Magic Items/Uncommon/Medallion of Thoughts.md"
+  ],
+  "medusa": [
+    "srd-5.1/Monsters/Medusa.md"
+  ],
+  "meld into stone": [
+    "srd-5.1/Spells/3rd Level/Meld into Stone.md"
+  ],
+  "mending": [
+    "srd-5.1/Spells/Cantrip/Mending.md"
+  ],
+  "merfolk": [
+    "srd-5.1/Monsters/Merfolk.md"
+  ],
+  "merrow": [
+    "srd-5.1/Monsters/Merrow.md"
+  ],
+  "message": [
+    "srd-5.1/Spells/Cantrip/Message.md"
+  ],
+  "meteor swarm": [
+    "srd-5.1/Spells/9th Level/Meteor Swarm.md"
+  ],
+  "mimic": [
+    "srd-5.1/Monsters/Mimic.md"
+  ],
+  "mind blank": [
+    "srd-5.1/Spells/8th Level/Mind Blank.md"
+  ],
+  "minor illusion": [
+    "srd-5.1/Spells/Cantrip/Minor Illusion.md"
+  ],
+  "minotaur": [
+    "srd-5.1/Monsters/Minotaur.md"
+  ],
+  "minotaur skeleton": [
+    "srd-5.1/Monsters/Minotaur Skeleton.md"
+  ],
+  "mirage arcane": [
+    "srd-5.1/Spells/7th Level/Mirage Arcane.md"
+  ],
+  "mirror image": [
+    "srd-5.1/Spells/2nd Level/Mirror Image.md"
+  ],
+  "mirror of life trapping": [
+    "srd-5.1/Magic Items/Very Rare/Mirror of Life Trapping.md"
+  ],
+  "mislead": [
+    "srd-5.1/Spells/5th Level/Mislead.md"
+  ],
+  "misty step": [
+    "srd-5.1/Spells/2nd Level/Misty Step.md"
+  ],
+  "mithral armor": [
+    "srd-5.1/Magic Items/Uncommon/Mithral Armor.md"
+  ],
+  "modify memory": [
+    "srd-5.1/Spells/5th Level/Modify Memory.md"
+  ],
+  "monk": [
+    "srd-5.1/Classes/Monk/Monk.md"
+  ],
+  "monsters": [
+    "srd-5.1/Monsters/Monsters.md"
+  ],
+  "moonbeam": [
+    "srd-5.1/Spells/2nd Level/Moonbeam.md"
+  ],
+  "mounted combat": [
+    "srd-5.1/Combat/Mounted Combat.md"
+  ],
+  "mounts and vehicles": [
+    "srd-5.1/Equipment/Mounts and Vehicles.md"
+  ],
+  "move earth": [
+    "srd-5.1/Spells/6th Level/Move Earth.md"
+  ],
+  "movement": [
+    "srd-5.1/Movement/Movement.md"
+  ],
+  "movement and position": [
+    "srd-5.1/Combat/Movement and Position.md"
+  ],
+  "mule": [
+    "srd-5.1/Monsters/Mule.md"
+  ],
+  "multiclassing": [
+    "srd-5.1/Character/Multiclassing.md"
+  ],
+  "mummy": [
+    "srd-5.1/Monsters/Mummy.md"
+  ],
+  "mummy lord": [
+    "srd-5.1/Monsters/Mummy Lord.md"
+  ],
+  "nalfeshnee": [
+    "srd-5.1/Monsters/Nalfeshnee.md"
+  ],
+  "necklace of adaptation": [
+    "srd-5.1/Magic Items/Uncommon/Necklace of Adaptation.md"
+  ],
+  "necklace of fireballs": [
+    "srd-5.1/Magic Items/Rare/Necklace of Fireballs.md"
+  ],
+  "necklace of prayer beads": [
+    "srd-5.1/Magic Items/Rare/Necklace of Prayer Beads.md"
+  ],
+  "night hag": [
+    "srd-5.1/Monsters/Night Hag.md"
+  ],
+  "nightmare": [
+    "srd-5.1/Monsters/Nightmare.md"
+  ],
+  "nine lives stealer": [
+    "srd-5.1/Magic Items/Very Rare/Nine Lives Stealer.md"
+  ],
+  "noble": [
+    "srd-5.1/Monsters/Noble.md"
+  ],
+  "nondetection": [
+    "srd-5.1/Spells/3rd Level/Nondetection.md"
+  ],
+  "oathbow": [
+    "srd-5.1/Magic Items/Very Rare/Oathbow.md"
+  ],
+  "objects": [
+    "srd-5.1/Objects/Objects.md"
+  ],
+  "ochre jelly": [
+    "srd-5.1/Monsters/Ochre Jelly.md"
+  ],
+  "octopus": [
+    "srd-5.1/Monsters/Octopus.md"
+  ],
+  "ogre": [
+    "srd-5.1/Monsters/Ogre.md"
+  ],
+  "ogre zombie": [
+    "srd-5.1/Monsters/Ogre Zombie.md"
+  ],
+  "oil of etherealness": [
+    "srd-5.1/Magic Items/Rare/Oil of Etherealness.md"
+  ],
+  "oil of sharpness": [
+    "srd-5.1/Magic Items/Very Rare/Oil of Sharpness.md"
+  ],
+  "oil of slipperiness": [
+    "srd-5.1/Magic Items/Uncommon/Oil of Slipperiness.md"
+  ],
+  "oni": [
+    "srd-5.1/Monsters/Oni.md"
+  ],
+  "orb of dragonkind": [
+    "srd-5.1/Magic Items/Artifact/Orb of Dragonkind.md"
+  ],
+  "orc": [
+    "srd-5.1/Monsters/Orc.md"
+  ],
+  "otyugh": [
+    "srd-5.1/Monsters/Otyugh.md"
+  ],
+  "owl": [
+    "srd-5.1/Monsters/Owl.md"
+  ],
+  "owlbear": [
+    "srd-5.1/Monsters/Owlbear.md"
+  ],
+  "paladin": [
+    "srd-5.1/Classes/Paladin/Paladin.md"
+  ],
+  "paladin spells": [
+    "srd-5.1/Classes/Paladin/Paladin Spells.md"
+  ],
+  "panther": [
+    "srd-5.1/Monsters/Panther.md"
+  ],
+  "paralyzed": [
+    "srd-5.1/Conditions/Paralyzed.md"
+  ],
+  "pass without trace": [
+    "srd-5.1/Spells/2nd Level/Pass without Trace.md"
+  ],
+  "passwall": [
+    "srd-5.1/Spells/5th Level/Passwall.md"
+  ],
+  "pearl of power": [
+    "srd-5.1/Magic Items/Uncommon/Pearl of Power.md"
+  ],
+  "pegasus": [
+    "srd-5.1/Monsters/Pegasus.md"
+  ],
+  "periapt of health": [
+    "srd-5.1/Magic Items/Uncommon/Periapt of Health.md"
+  ],
+  "periapt of proof against poison": [
+    "srd-5.1/Magic Items/Rare/Periapt of Proof against Poison.md"
+  ],
+  "periapt of wound closure": [
+    "srd-5.1/Magic Items/Uncommon/Periapt of Wound Closure.md"
+  ],
+  "petrified": [
+    "srd-5.1/Conditions/Petrified.md"
+  ],
+  "phantasmal force": [
+    "srd-5.2.1-backfill/Phantasmal Force.md"
+  ],
+  "phantasmal killer": [
+    "srd-5.1/Spells/4th Level/Phantasmal Killer.md"
+  ],
+  "phantom steed": [
+    "srd-5.1/Spells/3rd Level/Phantom Steed.md"
+  ],
+  "phase spider": [
+    "srd-5.1/Monsters/Phase Spider.md"
+  ],
+  "philter of love": [
+    "srd-5.1/Magic Items/Uncommon/Philter of Love.md"
+  ],
+  "pipes of haunting": [
+    "srd-5.1/Magic Items/Uncommon/Pipes of Haunting.md"
+  ],
+  "pipes of the sewers": [
+    "srd-5.1/Magic Items/Uncommon/Pipes of the Sewers.md"
+  ],
+  "pit fiend": [
+    "srd-5.1/Monsters/Pit Fiend.md"
+  ],
+  "pits": [
+    "srd-5.1/Traps/Pits.md"
+  ],
+  "planar ally": [
+    "srd-5.1/Spells/6th Level/Planar Ally.md"
+  ],
+  "planar binding": [
+    "srd-5.1/Spells/5th Level/Planar Binding.md"
+  ],
+  "plane shift": [
+    "srd-5.1/Spells/7th Level/Plane Shift.md"
+  ],
+  "planetar": [
+    "srd-5.1/Monsters/Planetar.md"
+  ],
+  "plant growth": [
+    "srd-5.1/Spells/3rd Level/Plant Growth.md"
+  ],
+  "plate armor of etherealness": [
+    "srd-5.1/Magic Items/Legendary/Plate Armor of Etherealness.md"
+  ],
+  "plesiosaurus": [
+    "srd-5.1/Monsters/Plesiosaurus.md"
+  ],
+  "poison darts": [
+    "srd-5.1/Traps/Poison Darts.md"
+  ],
+  "poison needle": [
+    "srd-5.1/Traps/Poison Needle.md"
+  ],
+  "poison spray": [
+    "srd-5.1/Spells/Cantrip/Poison Spray.md"
+  ],
+  "poisoned": [
+    "srd-5.1/Conditions/Poisoned.md"
+  ],
+  "poisonous snake": [
+    "srd-5.1/Monsters/Poisonous Snake.md"
+  ],
+  "poisons": [
+    "srd-5.1/Poisons/Poisons.md"
+  ],
+  "polar bear": [
+    "srd-5.1/Monsters/Polar Bear.md"
+  ],
+  "polymorph": [
+    "srd-5.1/Spells/4th Level/Polymorph.md"
+  ],
+  "pony": [
+    "srd-5.1/Monsters/Pony.md"
+  ],
+  "portable hole": [
+    "srd-5.1/Magic Items/Rare/Portable Hole.md"
+  ],
+  "potion of animal friendship": [
+    "srd-5.1/Magic Items/Uncommon/Potion of Animal Friendship.md"
+  ],
+  "potion of clairvoyance": [
+    "srd-5.1/Magic Items/Rare/Potion of Clairvoyance.md"
+  ],
+  "potion of climbing": [
+    "srd-5.1/Magic Items/Common/Potion of Climbing.md"
+  ],
+  "potion of diminution": [
+    "srd-5.1/Magic Items/Rare/Potion of Diminution.md"
+  ],
+  "potion of flying": [
+    "srd-5.1/Magic Items/Very Rare/Potion of Flying.md"
+  ],
+  "potion of gaseous form": [
+    "srd-5.1/Magic Items/Rare/Potion of Gaseous Form.md"
+  ],
+  "potion of giant strength": [
+    "srd-5.1/Magic Items/Varies/Potion of Giant Strength.md"
+  ],
+  "potion of growth": [
+    "srd-5.1/Magic Items/Uncommon/Potion of Growth.md"
+  ],
+  "potion of healing": [
+    "srd-5.1/Magic Items/Varies/Potion of Healing.md"
+  ],
+  "potion of heroism": [
+    "srd-5.1/Magic Items/Rare/Potion of Heroism.md"
+  ],
+  "potion of invisibility": [
+    "srd-5.1/Magic Items/Very Rare/Potion of Invisibility.md"
+  ],
+  "potion of mind reading": [
+    "srd-5.1/Magic Items/Rare/Potion of Mind Reading.md"
+  ],
+  "potion of poison": [
+    "srd-5.1/Magic Items/Uncommon/Potion of Poison.md"
+  ],
+  "potion of resistance": [
+    "srd-5.1/Magic Items/Uncommon/Potion of Resistance.md"
+  ],
+  "potion of speed": [
+    "srd-5.1/Magic Items/Very Rare/Potion of Speed.md"
+  ],
+  "potion of water breathing": [
+    "srd-5.1/Magic Items/Uncommon/Potion of Water Breathing.md"
+  ],
+  "power word heal": [
+    "srd-5.2.1-backfill/Power Word Heal.md"
+  ],
+  "power word kill": [
+    "srd-5.1/Spells/9th Level/Power Word Kill.md"
+  ],
+  "power word stun": [
+    "srd-5.1/Spells/8th Level/Power Word Stun.md"
+  ],
+  "prayer of healing": [
+    "srd-5.1/Spells/2nd Level/Prayer of Healing.md"
+  ],
+  "prestidigitation": [
+    "srd-5.1/Spells/Cantrip/Prestidigitation.md"
+  ],
+  "priest": [
+    "srd-5.1/Monsters/Priest.md"
+  ],
+  "prismatic spray": [
+    "srd-5.1/Spells/7th Level/Prismatic Spray.md"
+  ],
+  "prismatic wall": [
+    "srd-5.1/Spells/9th Level/Prismatic Wall.md"
+  ],
+  "private sanctum": [
+    "srd-5.1/Spells/4th Level/Private Sanctum.md"
+  ],
+  "produce flame": [
+    "srd-5.1/Spells/Cantrip/Produce Flame.md"
+  ],
+  "programmed illusion": [
+    "srd-5.1/Spells/6th Level/Programmed Illusion.md"
+  ],
+  "project image": [
+    "srd-5.1/Spells/7th Level/Project Image.md"
+  ],
+  "prone": [
+    "srd-5.1/Conditions/Prone.md"
+  ],
+  "protection from energy": [
+    "srd-5.1/Spells/3rd Level/Protection from Energy.md"
+  ],
+  "protection from evil and good": [
+    "srd-5.1/Spells/1st Level/Protection from Evil and Good.md"
+  ],
+  "protection from poison": [
+    "srd-5.1/Spells/2nd Level/Protection from Poison.md"
+  ],
+  "pseudodragon": [
+    "srd-5.1/Monsters/Pseudodragon.md"
+  ],
+  "purify food and drink": [
+    "srd-5.1/Spells/1st Level/Purify Food and Drink.md"
+  ],
+  "purple worm": [
+    "srd-5.1/Monsters/Purple Worm.md"
+  ],
+  "quasit": [
+    "srd-5.1/Monsters/Quasit.md"
+  ],
+  "quipper": [
+    "srd-5.1/Monsters/Quipper.md"
+  ],
+  "races": [
+    "srd-5.1/Races/Races.md"
+  ],
+  "raise dead": [
+    "srd-5.1/Spells/5th Level/Raise Dead.md"
+  ],
+  "rakshasa": [
+    "srd-5.1/Monsters/Rakshasa.md"
+  ],
+  "ranger": [
+    "srd-5.1/Classes/Ranger/Ranger.md"
+  ],
+  "ranger spells": [
+    "srd-5.1/Classes/Ranger/Ranger Spells.md"
+  ],
+  "rat": [
+    "srd-5.1/Monsters/Rat.md"
+  ],
+  "raven": [
+    "srd-5.1/Monsters/Raven.md"
+  ],
+  "ray of enfeeblement": [
+    "srd-5.1/Spells/2nd Level/Ray of Enfeeblement.md"
+  ],
+  "ray of frost": [
+    "srd-5.1/Spells/Cantrip/Ray of Frost.md"
+  ],
+  "ray of sickness": [
+    "srd-5.2.1-backfill/Ray of Sickness.md"
+  ],
+  "red dragon wyrmling": [
+    "srd-5.1/Monsters/Red Dragon Wyrmling.md"
+  ],
+  "reef shark": [
+    "srd-5.1/Monsters/Reef Shark.md"
+  ],
+  "regenerate": [
+    "srd-5.1/Spells/7th Level/Regenerate.md"
+  ],
+  "reincarnate": [
+    "srd-5.1/Spells/5th Level/Reincarnate.md"
+  ],
+  "remorhaz": [
+    "srd-5.1/Monsters/Remorhaz.md"
+  ],
+  "remove curse": [
+    "srd-5.1/Spells/3rd Level/Remove Curse.md"
+  ],
+  "resilient sphere": [
+    "srd-5.1/Spells/4th Level/Resilient Sphere.md"
+  ],
+  "resistance": [
+    "srd-5.1/Spells/Cantrip/Resistance.md"
+  ],
+  "resting": [
+    "srd-5.1/Resting/Resting.md"
+  ],
+  "restorative ointment": [
+    "srd-5.1/Magic Items/Uncommon/Restorative Ointment.md"
+  ],
+  "restrained": [
+    "srd-5.1/Conditions/Restrained.md"
+  ],
+  "resurrection": [
+    "srd-5.1/Spells/7th Level/Resurrection.md"
+  ],
+  "reverse gravity": [
+    "srd-5.1/Spells/7th Level/Reverse Gravity.md"
+  ],
+  "revivify": [
+    "srd-5.1/Spells/3rd Level/Revivify.md"
+  ],
+  "rhinoceros": [
+    "srd-5.1/Monsters/Rhinoceros.md"
+  ],
+  "riding horse": [
+    "srd-5.1/Monsters/Riding Horse.md"
+  ],
+  "ring of animal influence": [
+    "srd-5.1/Magic Items/Rare/Ring of Animal Influence.md"
+  ],
+  "ring of djinni summoning": [
+    "srd-5.1/Magic Items/Legendary/Ring of Djinni Summoning.md"
+  ],
+  "ring of elemental command": [
+    "srd-5.1/Magic Items/Legendary/Ring of Elemental Command.md"
+  ],
+  "ring of evasion": [
+    "srd-5.1/Magic Items/Rare/Ring of Evasion.md"
+  ],
+  "ring of feather falling": [
+    "srd-5.1/Magic Items/Rare/Ring of Feather Falling.md"
+  ],
+  "ring of free action": [
+    "srd-5.1/Magic Items/Rare/Ring of Free Action.md"
+  ],
+  "ring of invisibility": [
+    "srd-5.1/Magic Items/Legendary/Ring of Invisibility.md"
+  ],
+  "ring of jumping": [
+    "srd-5.1/Magic Items/Uncommon/Ring of Jumping.md"
+  ],
+  "ring of mind shielding": [
+    "srd-5.1/Magic Items/Uncommon/Ring of Mind Shielding.md"
+  ],
+  "ring of protection": [
+    "srd-5.1/Magic Items/Rare/Ring of Protection.md"
+  ],
+  "ring of regeneration": [
+    "srd-5.1/Magic Items/Very Rare/Ring of Regeneration.md"
+  ],
+  "ring of resistance": [
+    "srd-5.1/Magic Items/Rare/Ring of Resistance.md"
+  ],
+  "ring of shooting stars": [
+    "srd-5.1/Magic Items/Very Rare/Ring of Shooting Stars.md"
+  ],
+  "ring of spell storing": [
+    "srd-5.1/Magic Items/Rare/Ring of Spell Storing.md"
+  ],
+  "ring of spell turning": [
+    "srd-5.1/Magic Items/Legendary/Ring of Spell Turning.md"
+  ],
+  "ring of swimming": [
+    "srd-5.1/Magic Items/Uncommon/Ring of Swimming.md"
+  ],
+  "ring of telekinesis": [
+    "srd-5.1/Magic Items/Very Rare/Ring of Telekinesis.md"
+  ],
+  "ring of the ram": [
+    "srd-5.1/Magic Items/Rare/Ring of the Ram.md"
+  ],
+  "ring of three wishes": [
+    "srd-5.1/Magic Items/Legendary/Ring of Three Wishes.md"
+  ],
+  "ring of warmth": [
+    "srd-5.1/Magic Items/Uncommon/Ring of Warmth.md"
+  ],
+  "ring of water walking": [
+    "srd-5.1/Magic Items/Uncommon/Ring of Water Walking.md"
+  ],
+  "ring of x-ray vision": [
+    "srd-5.1/Magic Items/Rare/Ring of X-ray Vision.md"
+  ],
+  "robe of eyes": [
+    "srd-5.1/Magic Items/Rare/Robe of Eyes.md"
+  ],
+  "robe of scintillating colors": [
+    "srd-5.1/Magic Items/Very Rare/Robe of Scintillating Colors.md"
+  ],
+  "robe of stars": [
+    "srd-5.1/Magic Items/Very Rare/Robe of Stars.md"
+  ],
+  "robe of the archmagi": [
+    "srd-5.1/Magic Items/Legendary/Robe of the Archmagi.md"
+  ],
+  "robe of useful items": [
+    "srd-5.1/Magic Items/Uncommon/Robe of Useful Items.md"
+  ],
+  "roc": [
+    "srd-5.1/Monsters/Roc.md"
+  ],
+  "rod of absorption": [
+    "srd-5.1/Magic Items/Very Rare/Rod of Absorption.md"
+  ],
+  "rod of alertness": [
+    "srd-5.1/Magic Items/Very Rare/Rod of Alertness.md"
+  ],
+  "rod of lordly might": [
+    "srd-5.1/Magic Items/Legendary/Rod of Lordly Might.md"
+  ],
+  "rod of rulership": [
+    "srd-5.1/Magic Items/Rare/Rod of Rulership.md"
+  ],
+  "rod of security": [
+    "srd-5.1/Magic Items/Very Rare/Rod of Security.md"
+  ],
+  "rogue": [
+    "srd-5.1/Classes/Rogue/Rogue.md"
+  ],
+  "rolling sphere": [
+    "srd-5.1/Traps/Rolling Sphere.md"
+  ],
+  "rope of climbing": [
+    "srd-5.1/Magic Items/Uncommon/Rope of Climbing.md"
+  ],
+  "rope of entanglement": [
+    "srd-5.1/Magic Items/Rare/Rope of Entanglement.md"
+  ],
+  "rope trick": [
+    "srd-5.1/Spells/2nd Level/Rope Trick.md"
+  ],
+  "roper": [
+    "srd-5.1/Monsters/Roper.md"
+  ],
+  "rug of smothering": [
+    "srd-5.1/Monsters/Rug of Smothering.md"
+  ],
+  "rust monster": [
+    "srd-5.1/Monsters/Rust Monster.md"
+  ],
+  "saber-toothed tiger": [
+    "srd-5.1/Monsters/Saber-Toothed Tiger.md"
+  ],
+  "sacred flame": [
+    "srd-5.1/Spells/Cantrip/Sacred Flame.md"
+  ],
+  "sahuagin": [
+    "srd-5.1/Monsters/Sahuagin.md"
+  ],
+  "salamander": [
+    "srd-5.1/Monsters/Salamander.md"
+  ],
+  "sanctuary": [
+    "srd-5.1/Spells/1st Level/Sanctuary.md"
+  ],
+  "satyr": [
+    "srd-5.1/Monsters/Satyr.md"
+  ],
+  "saving throws": [
+    "srd-5.1/Abilities/Saving Throws.md"
+  ],
+  "scarab of protection": [
+    "srd-5.1/Magic Items/Legendary/Scarab of Protection.md"
+  ],
+  "scimitar of speed": [
+    "srd-5.1/Magic Items/Very Rare/Scimitar of Speed.md"
+  ],
+  "scorching ray": [
+    "srd-5.1/Spells/2nd Level/Scorching Ray.md"
+  ],
+  "scorpion": [
+    "srd-5.1/Monsters/Scorpion.md"
+  ],
+  "scout": [
+    "srd-5.1/Monsters/Scout.md"
+  ],
+  "scrying": [
+    "srd-5.1/Spells/5th Level/Scrying.md"
+  ],
+  "sea hag": [
+    "srd-5.1/Monsters/Sea Hag.md"
+  ],
+  "sea horse": [
+    "srd-5.1/Monsters/Sea Horse.md"
+  ],
+  "searing smite": [
+    "srd-5.2.1-backfill/Searing Smite.md"
+  ],
+  "secret chest": [
+    "srd-5.1/Spells/4th Level/Secret Chest.md"
+  ],
+  "see invisibility": [
+    "srd-5.1/Spells/2nd Level/See Invisibility.md"
+  ],
+  "seeming": [
+    "srd-5.1/Spells/5th Level/Seeming.md"
+  ],
+  "sending": [
+    "srd-5.1/Spells/3rd Level/Sending.md"
+  ],
+  "sentient magic items": [
+    "srd-5.1/Magic Items/Sentient Magic Items.md"
+  ],
+  "sequester": [
+    "srd-5.1/Spells/7th Level/Sequester.md"
+  ],
+  "sewer plague": [
+    "srd-5.1/Diseases/Sewer Plague.md"
+  ],
+  "shadow": [
+    "srd-5.1/Monsters/Shadow.md"
+  ],
+  "shambling mound": [
+    "srd-5.1/Monsters/Shambling Mound.md"
+  ],
+  "shapechange": [
+    "srd-5.1/Spells/9th Level/Shapechange.md"
+  ],
+  "shatter": [
+    "srd-5.1/Spells/2nd Level/Shatter.md"
+  ],
+  "shield": [
+    "srd-5.1/Spells/1st Level/Shield.md"
+  ],
+  "shield guardian": [
+    "srd-5.1/Monsters/Shield Guardian.md"
+  ],
+  "shield of faith": [
+    "srd-5.1/Spells/1st Level/Shield of Faith.md"
+  ],
+  "shield of missile attraction": [
+    "srd-5.1/Magic Items/Rare/Shield of Missile Attraction.md"
+  ],
+  "shield, +1, +2, or +3": [
+    "srd-5.1/Magic Items/Varies/Shield, +1, +2, or +3.md"
+  ],
+  "shillelagh": [
+    "srd-5.1/Spells/Cantrip/Shillelagh.md"
+  ],
+  "shocking grasp": [
+    "srd-5.1/Spells/Cantrip/Shocking Grasp.md"
+  ],
+  "short rest": [
+    "srd-5.1/Resting/Short Rest.md"
+  ],
+  "shrieker": [
+    "srd-5.1/Monsters/Shrieker.md"
+  ],
+  "sight rot": [
+    "srd-5.1/Diseases/Sight Rot.md"
+  ],
+  "silence": [
+    "srd-5.1/Spells/2nd Level/Silence.md"
+  ],
+  "silent image": [
+    "srd-5.1/Spells/1st Level/Silent Image.md"
+  ],
+  "silver dragon wyrmling": [
+    "srd-5.1/Monsters/Silver Dragon Wyrmling.md"
+  ],
+  "simulacrum": [
+    "srd-5.1/Spells/7th Level/Simulacrum.md"
+  ],
+  "skeleton": [
+    "srd-5.1/Monsters/Skeleton.md"
+  ],
+  "sleep": [
+    "srd-5.1/Spells/1st Level/Sleep.md"
+  ],
+  "sleet storm": [
+    "srd-5.1/Spells/3rd Level/Sleet Storm.md"
+  ],
+  "slippers of spider climbing": [
+    "srd-5.1/Magic Items/Uncommon/Slippers of Spider Climbing.md"
+  ],
+  "slow": [
+    "srd-5.1/Spells/3rd Level/Slow.md"
+  ],
+  "solar": [
+    "srd-5.1/Monsters/Solar.md"
+  ],
+  "sorcerer": [
+    "srd-5.1/Classes/Sorcerer/Sorcerer.md"
+  ],
+  "sorcerer spells": [
+    "srd-5.1/Classes/Sorcerer/Sorcerer Spells.md"
+  ],
+  "sovereign glue": [
+    "srd-5.1/Magic Items/Legendary/Sovereign Glue.md"
+  ],
+  "spare the dying": [
+    "srd-5.1/Spells/Cantrip/Spare the Dying.md"
+  ],
+  "speak with animals": [
+    "srd-5.1/Spells/1st Level/Speak with Animals.md"
+  ],
+  "speak with dead": [
+    "srd-5.1/Spells/3rd Level/Speak with Dead.md"
+  ],
+  "speak with plants": [
+    "srd-5.1/Spells/3rd Level/Speak with Plants.md"
+  ],
+  "specter": [
+    "srd-5.1/Monsters/Specter.md"
+  ],
+  "spell scroll": [
+    "srd-5.1/Magic Items/Varies/Spell Scroll.md"
+  ],
+  "spellcasting": [
+    "srd-5.1/Spellcasting/Spellcasting.md"
+  ],
+  "spellguard shield": [
+    "srd-5.1/Magic Items/Very Rare/Spellguard Shield.md"
+  ],
+  "sphere of annihilation": [
+    "srd-5.1/Magic Items/Legendary/Sphere of Annihilation.md",
+    "srd-5.1/Traps/Sphere of Annihilation.md"
+  ],
+  "sphere of annihilation (magic item)": [
+    "srd-5.1/Magic Items/Legendary/Sphere of Annihilation.md"
+  ],
+  "sphere of annihilation (trap)": [
+    "srd-5.1/Traps/Sphere of Annihilation.md"
+  ],
+  "spider": [
+    "srd-5.1/Monsters/Spider.md"
+  ],
+  "spider climb": [
+    "srd-5.1/Spells/2nd Level/Spider Climb.md"
+  ],
+  "spike growth": [
+    "srd-5.1/Spells/2nd Level/Spike Growth.md"
+  ],
+  "spirit guardians": [
+    "srd-5.1/Spells/3rd Level/Spirit Guardians.md"
+  ],
+  "spirit naga": [
+    "srd-5.1/Monsters/Spirit Naga.md"
+  ],
+  "spiritual weapon": [
+    "srd-5.1/Spells/2nd Level/Spiritual Weapon.md"
+  ],
+  "sprite": [
+    "srd-5.1/Monsters/Sprite.md"
+  ],
+  "spy": [
+    "srd-5.1/Monsters/Spy.md"
+  ],
+  "staff of charming": [
+    "srd-5.1/Magic Items/Rare/Staff of Charming.md"
+  ],
+  "staff of fire": [
+    "srd-5.1/Magic Items/Very Rare/Staff of Fire.md"
+  ],
+  "staff of frost": [
+    "srd-5.1/Magic Items/Very Rare/Staff of Frost.md"
+  ],
+  "staff of healing": [
+    "srd-5.1/Magic Items/Rare/Staff of Healing.md"
+  ],
+  "staff of power": [
+    "srd-5.1/Magic Items/Very Rare/Staff of Power.md"
+  ],
+  "staff of striking": [
+    "srd-5.1/Magic Items/Very Rare/Staff of Striking.md"
+  ],
+  "staff of swarming insects": [
+    "srd-5.1/Magic Items/Rare/Staff of Swarming Insects.md"
+  ],
+  "staff of the magi": [
+    "srd-5.1/Magic Items/Legendary/Staff of the Magi.md"
+  ],
+  "staff of the python": [
+    "srd-5.1/Magic Items/Uncommon/Staff of the Python.md"
+  ],
+  "staff of the woodlands": [
+    "srd-5.1/Magic Items/Rare/Staff of the Woodlands.md"
+  ],
+  "staff of thunder and lightning": [
+    "srd-5.1/Magic Items/Very Rare/Staff of Thunder and Lightning.md"
+  ],
+  "staff of withering": [
+    "srd-5.1/Magic Items/Rare/Staff of Withering.md"
+  ],
+  "steam mephit": [
+    "srd-5.1/Monsters/Steam Mephit.md"
+  ],
+  "stinking cloud": [
+    "srd-5.1/Spells/3rd Level/Stinking Cloud.md"
+  ],
+  "stirge": [
+    "srd-5.1/Monsters/Stirge.md"
+  ],
+  "stone giant": [
+    "srd-5.1/Monsters/Stone Giant.md"
+  ],
+  "stone golem": [
+    "srd-5.1/Monsters/Stone Golem.md"
+  ],
+  "stone of controlling earth elementals": [
+    "srd-5.1/Magic Items/Rare/Stone of Controlling Earth Elementals.md"
+  ],
+  "stone of good luck (luckstone)": [
+    "srd-5.1/Magic Items/Uncommon/Stone of Good Luck (Luckstone).md"
+  ],
+  "stone shape": [
+    "srd-5.1/Spells/4th Level/Stone Shape.md"
+  ],
+  "stoneskin": [
+    "srd-5.1/Spells/4th Level/Stoneskin.md"
+  ],
+  "storm giant": [
+    "srd-5.1/Monsters/Storm Giant.md"
+  ],
+  "storm of vengeance": [
+    "srd-5.1/Spells/9th Level/Storm of Vengeance.md"
+  ],
+  "strength": [
+    "srd-5.1/Abilities/Strength.md"
+  ],
+  "stunned": [
+    "srd-5.1/Conditions/Stunned.md"
+  ],
+  "succubus incubus": [
+    "srd-5.1/Monsters/Succubus Incubus.md"
+  ],
+  "suggestion": [
+    "srd-5.1/Spells/2nd Level/Suggestion.md"
+  ],
+  "sun blade": [
+    "srd-5.1/Magic Items/Rare/Sun Blade.md"
+  ],
+  "sunbeam": [
+    "srd-5.1/Spells/6th Level/Sunbeam.md"
+  ],
+  "sunburst": [
+    "srd-5.1/Spells/8th Level/Sunburst.md"
+  ],
+  "swarm of bats": [
+    "srd-5.1/Monsters/Swarm of Bats.md"
+  ],
+  "swarm of insects": [
+    "srd-5.1/Monsters/Swarm of Insects.md"
+  ],
+  "swarm of poisonous snakes": [
+    "srd-5.1/Monsters/Swarm of Poisonous Snakes.md"
+  ],
+  "swarm of quippers": [
+    "srd-5.1/Monsters/Swarm of Quippers.md"
+  ],
+  "swarm of rats": [
+    "srd-5.1/Monsters/Swarm of Rats.md"
+  ],
+  "swarm of ravens": [
+    "srd-5.1/Monsters/Swarm of Ravens.md"
+  ],
+  "sword of life stealing": [
+    "srd-5.1/Magic Items/Rare/Sword of Life Stealing.md"
+  ],
+  "sword of sharpness": [
+    "srd-5.1/Magic Items/Very Rare/Sword of Sharpness.md"
+  ],
+  "sword of wounding": [
+    "srd-5.1/Magic Items/Rare/Sword of Wounding.md"
+  ],
+  "symbol": [
+    "srd-5.1/Spells/7th Level/Symbol.md"
+  ],
+  "talisman of pure good": [
+    "srd-5.1/Magic Items/Legendary/Talisman of Pure Good.md"
+  ],
+  "talisman of the sphere": [
+    "srd-5.1/Magic Items/Legendary/Talisman of the Sphere.md"
+  ],
+  "talisman of ultimate evil": [
+    "srd-5.1/Magic Items/Legendary/Talisman of Ultimate Evil.md"
+  ],
+  "tarrasque": [
+    "srd-5.1/Monsters/Tarrasque.md"
+  ],
+  "telekinesis": [
+    "srd-5.1/Spells/5th Level/Telekinesis.md"
+  ],
+  "telepathic bond": [
+    "srd-5.1/Spells/5th Level/Telepathic Bond.md"
+  ],
+  "teleport": [
+    "srd-5.1/Spells/7th Level/Teleport.md"
+  ],
+  "teleportation circle": [
+    "srd-5.1/Spells/5th Level/Teleportation Circle.md"
+  ],
+  "thaumaturgy": [
+    "srd-5.1/Spells/Cantrip/Thaumaturgy.md"
+  ],
+  "the celtic pantheon": [
+    "srd-5.1/Gods/The Celtic Pantheon.md"
+  ],
+  "the egyptian pantheon": [
+    "srd-5.1/Gods/The Egyptian Pantheon.md"
+  ],
+  "the environment": [
+    "srd-5.1/Environment/The Environment.md"
+  ],
+  "the greek pantheon": [
+    "srd-5.1/Gods/The Greek Pantheon.md"
+  ],
+  "the norse pantheon": [
+    "srd-5.1/Gods/The Norse Pantheon.md"
+  ],
+  "the order of combat": [
+    "srd-5.1/Combat/The Order of Combat.md"
+  ],
+  "the planes of existence": [
+    "srd-5.1/Planes/The Planes of Existence.md"
+  ],
+  "the schools of magic": [
+    "srd-5.1/Spellcasting/The Schools of Magic.md"
+  ],
+  "thug": [
+    "srd-5.1/Monsters/Thug.md"
+  ],
+  "thunderwave": [
+    "srd-5.1/Spells/1st Level/Thunderwave.md"
+  ],
+  "tiefling": [
+    "srd-5.1/Races/Tiefling.md"
+  ],
+  "tiger": [
+    "srd-5.1/Monsters/Tiger.md"
+  ],
+  "time": [
+    "srd-5.1/Time/Time.md"
+  ],
+  "time stop": [
+    "srd-5.1/Spells/9th Level/Time Stop.md"
+  ],
+  "tiny hut": [
+    "srd-5.1/Spells/3rd Level/Tiny Hut.md"
+  ],
+  "tome of clear thought": [
+    "srd-5.1/Magic Items/Very Rare/Tome of Clear Thought.md"
+  ],
+  "tome of leadership and influence": [
+    "srd-5.1/Magic Items/Very Rare/Tome of Leadership and Influence.md"
+  ],
+  "tome of understanding": [
+    "srd-5.1/Magic Items/Very Rare/Tome of Understanding.md"
+  ],
+  "tongues": [
+    "srd-5.1/Spells/3rd Level/Tongues.md"
+  ],
+  "tools": [
+    "srd-5.1/Equipment/Tools.md"
+  ],
+  "trade goods": [
+    "srd-5.1/Equipment/Trade Goods.md"
+  ],
+  "transport via plants": [
+    "srd-5.1/Spells/6th Level/Transport via Plants.md"
+  ],
+  "traps": [
+    "srd-5.1/Traps/Traps.md"
+  ],
+  "treant": [
+    "srd-5.1/Monsters/Treant.md"
+  ],
+  "tree stride": [
+    "srd-5.1/Spells/5th Level/Tree Stride.md"
+  ],
+  "tribal warrior": [
+    "srd-5.1/Monsters/Tribal Warrior.md"
+  ],
+  "triceratops": [
+    "srd-5.1/Monsters/Triceratops.md"
+  ],
+  "trident of fish command": [
+    "srd-5.1/Magic Items/Uncommon/Trident of Fish Command.md"
+  ],
+  "troll": [
+    "srd-5.1/Monsters/Troll.md"
+  ],
+  "true polymorph": [
+    "srd-5.1/Spells/9th Level/True Polymorph.md"
+  ],
+  "true resurrection": [
+    "srd-5.1/Spells/9th Level/True Resurrection.md"
+  ],
+  "true seeing": [
+    "srd-5.1/Spells/6th Level/True Seeing.md"
+  ],
+  "true strike": [
+    "srd-5.1/Spells/Cantrip/True Strike.md"
+  ],
+  "tsunami": [
+    "srd-5.2.1-backfill/Tsunami.md"
+  ],
+  "tyrannosaurus rex": [
+    "srd-5.1/Monsters/Tyrannosaurus Rex.md"
+  ],
+  "unconscious": [
+    "srd-5.1/Conditions/Unconscious.md"
+  ],
+  "underwater combat": [
+    "srd-5.1/Combat/Underwater Combat.md"
+  ],
+  "unicorn": [
+    "srd-5.1/Monsters/Unicorn.md"
+  ],
+  "universal solvent": [
+    "srd-5.1/Magic Items/Legendary/Universal Solvent.md"
+  ],
+  "unseen servant": [
+    "srd-5.1/Spells/1st Level/Unseen Servant.md"
+  ],
+  "using ability scores": [
+    "srd-5.1/Abilities/Using Ability Scores.md"
+  ],
+  "vampire": [
+    "srd-5.1/Monsters/Vampire.md"
+  ],
+  "vampire spawn": [
+    "srd-5.1/Monsters/Vampire Spawn.md"
+  ],
+  "vampiric touch": [
+    "srd-5.1/Spells/3rd Level/Vampiric Touch.md"
+  ],
+  "variant insect swarms": [
+    "srd-5.1/Monsters/Variant Insect Swarms.md"
+  ],
+  "veteran": [
+    "srd-5.1/Monsters/Veteran.md"
+  ],
+  "vicious mockery": [
+    "srd-5.1/Spells/Cantrip/Vicious Mockery.md"
+  ],
+  "vicious weapon": [
+    "srd-5.1/Magic Items/Rare/Vicious Weapon.md"
+  ],
+  "violet fungus": [
+    "srd-5.1/Monsters/Violet Fungus.md"
+  ],
+  "vorpal sword": [
+    "srd-5.1/Magic Items/Legendary/Vorpal Sword.md"
+  ],
+  "vrock": [
+    "srd-5.1/Monsters/Vrock.md"
+  ],
+  "vulture": [
+    "srd-5.1/Monsters/Vulture.md"
+  ],
+  "wall of fire": [
+    "srd-5.1/Spells/4th Level/Wall of Fire.md"
+  ],
+  "wall of force": [
+    "srd-5.1/Spells/5th Level/Wall of Force.md"
+  ],
+  "wall of ice": [
+    "srd-5.1/Spells/6th Level/Wall of Ice.md"
+  ],
+  "wall of stone": [
+    "srd-5.1/Spells/5th Level/Wall of Stone.md"
+  ],
+  "wall of thorns": [
+    "srd-5.1/Spells/6th Level/Wall of Thorns.md"
+  ],
+  "wand of binding": [
+    "srd-5.1/Magic Items/Rare/Wand of Binding.md"
+  ],
+  "wand of enemy detection": [
+    "srd-5.1/Magic Items/Rare/Wand of Enemy Detection.md"
+  ],
+  "wand of fear": [
+    "srd-5.1/Magic Items/Rare/Wand of Fear.md"
+  ],
+  "wand of fireballs": [
+    "srd-5.1/Magic Items/Rare/Wand of Fireballs.md"
+  ],
+  "wand of lightning bolts": [
+    "srd-5.1/Magic Items/Rare/Wand of Lightning Bolts.md"
+  ],
+  "wand of magic detection": [
+    "srd-5.1/Magic Items/Uncommon/Wand of Magic Detection.md"
+  ],
+  "wand of magic missiles": [
+    "srd-5.1/Magic Items/Uncommon/Wand of Magic Missiles.md"
+  ],
+  "wand of paralysis": [
+    "srd-5.1/Magic Items/Rare/Wand of Paralysis.md"
+  ],
+  "wand of polymorph": [
+    "srd-5.1/Magic Items/Very Rare/Wand of Polymorph.md"
+  ],
+  "wand of secrets": [
+    "srd-5.1/Magic Items/Uncommon/Wand of Secrets.md"
+  ],
+  "wand of the war mage, +1, +2, or +3": [
+    "srd-5.1/Magic Items/Varies/Wand of the War Mage, +1, +2, or +3.md"
+  ],
+  "wand of web": [
+    "srd-5.1/Magic Items/Uncommon/Wand of Web.md"
+  ],
+  "wand of wonder": [
+    "srd-5.1/Magic Items/Rare/Wand of Wonder.md"
+  ],
+  "warding bond": [
+    "srd-5.1/Spells/2nd Level/Warding Bond.md"
+  ],
+  "warhorse": [
+    "srd-5.1/Monsters/Warhorse.md"
+  ],
+  "warhorse skeleton": [
+    "srd-5.1/Monsters/Warhorse Skeleton.md"
+  ],
+  "warlock": [
+    "srd-5.1/Classes/Warlock/Warlock.md"
+  ],
+  "warlock spells": [
+    "srd-5.1/Classes/Warlock/Warlock Spells.md"
+  ],
+  "water breathing": [
+    "srd-5.1/Spells/3rd Level/Water Breathing.md"
+  ],
+  "water elemental": [
+    "srd-5.1/Monsters/Water Elemental.md"
+  ],
+  "water walk": [
+    "srd-5.1/Spells/3rd Level/Water Walk.md"
+  ],
+  "weapon, +1, +2, or +3": [
+    "srd-5.1/Magic Items/Varies/Weapon, +1, +2, or +3.md"
+  ],
+  "weapons": [
+    "srd-5.1/Equipment/Weapons.md"
+  ],
+  "weasel": [
+    "srd-5.1/Monsters/Weasel.md"
+  ],
+  "web": [
+    "srd-5.1/Spells/2nd Level/Web.md"
+  ],
+  "weird": [
+    "srd-5.1/Spells/9th Level/Weird.md"
+  ],
+  "well of many worlds": [
+    "srd-5.1/Magic Items/Legendary/Well of Many Worlds.md"
+  ],
+  "werebear": [
+    "srd-5.1/Monsters/Werebear.md"
+  ],
+  "wereboar": [
+    "srd-5.1/Monsters/Wereboar.md"
+  ],
+  "wererat": [
+    "srd-5.1/Monsters/Wererat.md"
+  ],
+  "weretiger": [
+    "srd-5.1/Monsters/Weretiger.md"
+  ],
+  "werewolf": [
+    "srd-5.1/Monsters/Werewolf.md"
+  ],
+  "white dragon wyrmling": [
+    "srd-5.1/Monsters/White Dragon Wyrmling.md"
+  ],
+  "wight": [
+    "srd-5.1/Monsters/Wight.md"
+  ],
+  "will-o'-wisp": [
+    "srd-5.1/Monsters/Will-o'-Wisp.md"
+  ],
+  "wind fan": [
+    "srd-5.1/Magic Items/Uncommon/Wind Fan.md"
+  ],
+  "wind walk": [
+    "srd-5.1/Spells/6th Level/Wind Walk.md"
+  ],
+  "wind wall": [
+    "srd-5.1/Spells/3rd Level/Wind Wall.md"
+  ],
+  "winged boots": [
+    "srd-5.1/Magic Items/Uncommon/Winged Boots.md"
+  ],
+  "wings of flying": [
+    "srd-5.1/Magic Items/Rare/Wings of Flying.md"
+  ],
+  "winter wolf": [
+    "srd-5.1/Monsters/Winter Wolf.md"
+  ],
+  "wisdom": [
+    "srd-5.1/Abilities/Wisdom.md"
+  ],
+  "wish": [
+    "srd-5.1/Spells/9th Level/Wish.md"
+  ],
+  "wizard": [
+    "srd-5.1/Classes/Wizard/Wizard.md"
+  ],
+  "wizard spells": [
+    "srd-5.1/Classes/Wizard/Wizard Spells.md"
+  ],
+  "wolf": [
+    "srd-5.1/Monsters/Wolf.md"
+  ],
+  "word of recall": [
+    "srd-5.1/Spells/6th Level/Word of Recall.md"
+  ],
+  "worg": [
+    "srd-5.1/Monsters/Worg.md"
+  ],
+  "wraith": [
+    "srd-5.1/Monsters/Wraith.md"
+  ],
+  "wyvern": [
+    "srd-5.1/Monsters/Wyvern.md"
+  ],
+  "xorn": [
+    "srd-5.1/Monsters/Xorn.md"
+  ],
+  "young black dragon": [
+    "srd-5.1/Monsters/Young Black Dragon.md"
+  ],
+  "young blue dragon": [
+    "srd-5.1/Monsters/Young Blue Dragon.md"
+  ],
+  "young brass dragon": [
+    "srd-5.1/Monsters/Young Brass Dragon.md"
+  ],
+  "young bronze dragon": [
+    "srd-5.1/Monsters/Young Bronze Dragon.md"
+  ],
+  "young copper dragon": [
+    "srd-5.1/Monsters/Young Copper Dragon.md"
+  ],
+  "young gold dragon": [
+    "srd-5.1/Monsters/Young Gold Dragon.md"
+  ],
+  "young green dragon": [
+    "srd-5.1/Monsters/Young Green Dragon.md"
+  ],
+  "young red dragon": [
+    "srd-5.1/Monsters/Young Red Dragon.md"
+  ],
+  "young silver dragon": [
+    "srd-5.1/Monsters/Young Silver Dragon.md"
+  ],
+  "young white dragon": [
+    "srd-5.1/Monsters/Young White Dragon.md"
+  ],
+  "zombie": [
+    "srd-5.1/Monsters/Zombie.md"
+  ],
+  "zone of truth": [
+    "srd-5.1/Spells/2nd Level/Zone of Truth.md"
+  ]
+}
