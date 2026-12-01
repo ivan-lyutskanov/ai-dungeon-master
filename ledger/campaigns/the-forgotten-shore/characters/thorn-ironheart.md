@@ -47,5 +47,5 @@ from his pack "until it goes home again."
 
 ## Notes for the DM
 
-- Player prefers combat-first solutions; give him tactics to read (P-G-003).
+- Player prefers combat-first solutions; give him tactics to read (pref-g-003).
 - The salvaged bell rings faintly near the false wrecking-lights — foreshadow tool.

@@ -17,7 +17,8 @@ playing or answering rules questions.**
   Active campaign pointer: `ledger/LEDGER.md` (the only global mutable state).
   Worked example: `ledger/campaigns/the-forgotten-shore/`.
 - `rules/` — vendored SRD 5.1 + 5.2.1 spell backfill. Attribution: `rules/NOTICE.md`.
-  **Never quote or copy WotC text outside `rules/`** — link or cite file paths.
+  **Never quote or copy WotC text into repo files outside `rules/`** — link or cite
+  file paths. (Short in-chat citations for a rules answer are fine — see the sage persona.)
 - `scripts/` — Python 3 stdlib tools (no install step). **Humans never run scripts;
   humans converse, agents run tools.** You run them; report results in prose.
 - `README.md` — human-facing quickstart.
@@ -26,7 +27,7 @@ playing or answering rules questions.**
 
 | script | use |
 |---|---|
-| `scripts/dice.py` | dice: `roll "1d20+5"` (deterministic digital), `log "1d20+5" 14` or `log 14` (physical honor-system), `stats` (6x4d6dl), `last` — all rolls append to `state/rolls.jsonl` |
+| `scripts/dice.py` | dice: `roll "1d20+5"` (seed-reproducible with `--seed`), `log "1d20+5" 14` or `log 14` (physical honor-system), `stats` (6x4d6dl), `last` — all rolls append to `state/rolls.jsonl` |
 | `scripts/list-campaigns.py` | list campaigns (`*` = active) |
 | `scripts/list-characters.py` | list character sheets of a campaign (default: active) |
 | `scripts/switch-campaign.py <slug>` | rewrite `active_campaign` in `ledger/LEDGER.md` |

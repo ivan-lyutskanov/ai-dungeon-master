@@ -47,7 +47,7 @@ Sea-glass amulet that she says "hums when someone lies near water."
 
 **Bond**: Her temple sent her to find out why the shore villages stopped praying.
 **Ideal**: Mercy first — she stabilizes enemies too, which will eventually cost the party something.
-**Flaw**: New player (P-C-002) — the character's in-fiction hesitation mirrors real-life caution; let the sage teach her.
+**Flaw**: New player (pref-c-002) — the character's in-fiction hesitation mirrors real-life caution; let the sage teach her.
 
 ## Notes for the DM
 

@@ -72,7 +72,8 @@
       "Wrathful Smite"
     ],
     "unobtainable_note": "Absent from SRD 5.1 and SRD 5.2.1 alike; unavailable under any open license. Candidates for future ORIGINAL content in rules/homebrew/ (sanctioned fill per wayfinder ticket #14); not authored at scaffold time.",
-    "vendored_into": "rules/srd-5.2.1-backfill/"
+    "vendored_into": "rules/srd-5.2.1-backfill/",
+    "pristine_copy": "rules/srd-5.2.1-backfill/_upstream/SRD_CC_v5.2.1.untouched.md"
   },
   "alternate_markdown_upstream": {
     "repo": "https://github.com/oldmanumby/dnd.srd.5.1",

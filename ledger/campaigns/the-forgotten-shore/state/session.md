@@ -27,5 +27,5 @@ he watches from the treeline (DC 14 Perception to spot).
 
 ## DM reminders
 
-- P-C-003: end this session with one concrete new clue — Maren's ledger is the fallback.
-- P-C-002: give Mirael the Insight check on Maren; it's her scene.
+- pref-c-003: end this session with one concrete new clue — Maren's ledger is the fallback.
+- pref-c-002: give Mirael the Insight check on Maren; it's her scene.

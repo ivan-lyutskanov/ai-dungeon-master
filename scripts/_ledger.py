@@ -64,7 +64,8 @@ def _inline(s: str):
     if not s:
         return None
     if s[0] == "{":
-        assert s[-1] == "}", f"unbalanced braces: {s}"
+        if s[-1] != "}":
+            raise ValueError(f"unbalanced braces in frontmatter value: {s}")
         out = {}
         for item in _split_items(s[1:-1]):
             if not item.strip():
@@ -73,7 +74,8 @@ def _inline(s: str):
             out[_scalar(k)] = _inline(v) if v.lstrip()[:1] in "[{" else _scalar(v)
         return out
     if s[0] == "[":
-        assert s[-1] == "]", f"unbalanced brackets: {s}"
+        if s[-1] != "]":
+            raise ValueError(f"unbalanced brackets in frontmatter value: {s}")
         return [_inline(item) for item in _split_items(s[1:-1])]
     return _scalar(s)
 
@@ -181,6 +183,21 @@ def active_campaign() -> str:
     if not m:
         raise SystemExit("error: ledger/LEDGER.md has no active_campaign")
     return m.group(1)
+
+
+def current_session(camp: str) -> int:
+    """Current session number from state/session.md frontmatter (default 1)."""
+    p = LEDGER / "campaigns" / camp / "state" / "session.md"
+    if p.exists():
+        m = re.search(r"^session:\s*(\d+)", p.read_text(), re.M)
+        if m:
+            return int(m.group(1))
+    return 1
+
+
+def rolls_path(camp: str) -> Path:
+    """Append-only dice log for one campaign (state/rolls.jsonl)."""
+    return LEDGER / "campaigns" / camp / "state" / "rolls.jsonl"
 
 
 def campaigns():

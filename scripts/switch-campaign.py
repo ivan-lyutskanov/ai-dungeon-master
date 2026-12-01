@@ -31,11 +31,11 @@ def main() -> int:
     if n != 1:
         print("error: no active_campaign line in LEDGER.md to rewrite", file=sys.stderr)
         return 1
-    pointer.write_text(new_text)
     if old == slug:
-        print(f"active campaign already {slug} (pointer rewritten, no change)")
-    else:
-        print(f"active campaign: {old} -> {slug}")
+        print(f"active campaign already {slug} (no change)")
+        return 0
+    pointer.write_text(new_text)
+    print(f"active campaign: {old} -> {slug}")
     return 0
 
 

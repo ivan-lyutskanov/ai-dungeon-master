@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""dice.py — PROTOTYPE (wayfinder ticket #5, throwaway)
+"""dice.py — dice for the table (wayfinder ticket #5; catalog script, #12).
 
-Question this prototype answers: what command surface + log format keeps
-honor-system dice logging frictionless at the table?
+Command surface + log format that keeps honor-system dice logging frictionless
+at the table. All rolls append to the active campaign's `state/rolls.jsonl`.
 
 Usage:
   python3 scripts/dice.py roll  "1d20+5" --adv --who thorn --what "attack: warhammer" --context "vs sahuagin A"
@@ -17,8 +17,14 @@ Python 3 stdlib only. No install step.
 import argparse, json, random, re, sys, time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-LEDGER = ROOT / "ledger"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _ledger  # noqa: E402
+
+ROOT = _ledger.ROOT
+LEDGER = _ledger.LEDGER
+active_campaign = _ledger.active_campaign
+rolls_path = _ledger.rolls_path
+current_session = _ledger.current_session
 
 # ---------------------------------------------------------------- expressions
 
@@ -89,27 +95,6 @@ def split_faces(expr):
 
 # ---------------------------------------------------------------- ledger glue
 
-def active_campaign():
-    text = (LEDGER / "LEDGER.md").read_text()
-    m = re.search(r"active_campaign:\s*(\S+)", text)
-    if not m:
-        sys.exit("LEDGER.md has no active_campaign")
-    return m.group(1)
-
-
-def current_session(camp):
-    p = LEDGER / "campaigns" / camp / "state" / "session.md"
-    if p.exists():
-        m = re.search(r"^session:\s*(\d+)", p.read_text(), re.M)
-        if m:
-            return int(m.group(1))
-    return 1
-
-
-def rolls_path(camp):
-    return LEDGER / "campaigns" / camp / "state" / "rolls.jsonl"
-
-
 def append(entry):
     path = rolls_path(active_campaign())
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -117,11 +102,17 @@ def append(entry):
         f.write(json.dumps(entry) + "\n")
 
 
+D20 = re.compile(r"\d*d20(?:k[hl]\d*)?", re.I)
+
+
 def is_crit(rolled):
+    """Nat 20 = a 20 kept on a d20 term; nat 1 = every kept face is a 1."""
     for term in rolled:
-        if "d20" in term["expr"] and 20 in term["kept"]:
+        if not D20.fullmatch(term["expr"]):
+            continue
+        if 20 in term["kept"]:
             return "nat 20"
-        if "d20" in term["expr"] and term["kept"] == [1]:
+        if term["kept"] and all(f == 1 for f in term["kept"]):
             return "nat 1"
     return None
 
@@ -159,7 +150,7 @@ def base_entry(args, mode, expr, rolled, total, extra=None):
 
 def cmd_roll(args):
     if args.adv and args.dis:
-        sys.exit("--adv and --dis are mutually exclusive")
+        sys.exit("error: --adv and --dis are mutually exclusive")
     rng = random.Random(args.seed) if args.seed else random.SystemRandom()
     # advantage/disadvantage rewrites every d20 term: 1d20 -> 2d20kh / 2d20kl
     if args.adv:
@@ -180,11 +171,14 @@ def last_entry():
     """Last roll in the ledger — source of truth for the sticky shortcut."""
     path = rolls_path(active_campaign())
     if not path.exists():
-        sys.exit("no rolls logged yet — give the expression, e.g. log \"1d20+5\" 14")
+        sys.exit("error: no rolls logged yet — give the expression, e.g. log \"1d20+5\" 14")
     lines = path.read_text().strip().splitlines()
     if not lines:
-        sys.exit("no rolls logged yet — give the expression, e.g. log \"1d20+5\" 14")
-    return json.loads(lines[-1])
+        sys.exit("error: no rolls logged yet — give the expression, e.g. log \"1d20+5\" 14")
+    try:
+        return json.loads(lines[-1])
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: corrupt last line in {path.relative_to(ROOT)}: {e}")
 
 
 FACES = re.compile(r"^\d+(?:,\d+)*$")
@@ -197,7 +191,7 @@ def cmd_log(args):
         if FACES.fullmatch(args.value):
             args.faces, args.value = args.value, None
         else:
-            sys.exit("report the die face(s), e.g. log \"1d20+5\" 14 or just: log 14")
+            sys.exit("error: report the die face(s), e.g. log \"1d20+5\" 14 or just: log 14")
     sticky = last_entry() if args.value is None else None
     if sticky is not None:
         args.value = sticky["expr"]
@@ -209,7 +203,7 @@ def cmd_log(args):
     faces = [int(x) for x in args.faces.replace(" ", "").split(",")]
     need = split_faces(args.expr)
     if len(faces) != need:
-        sys.exit(f"{args.expr!r} needs {need} die face(s) reported, got {len(faces)} — e.g. comma-separated for multiple dice")
+        sys.exit(f"error: {args.expr!r} needs {need} die face(s) reported, got {len(faces)} — e.g. comma-separated for multiple dice")
     # rebuild total from REPORTED faces, ignoring the digital roll we just made
     total = 0
     rebuilt, i = [], 0
@@ -258,15 +252,18 @@ def cmd_stats(args):
 def cmd_last(args):
     path = rolls_path(active_campaign())
     if not path.exists():
-        sys.exit("no rolls logged yet")
+        sys.exit("error: no rolls logged yet")
     lines = path.read_text().strip().splitlines()[- args.n :]
     for line in lines:
-        r = json.loads(line)
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError as e:
+            sys.exit(f"error: corrupt line in {path.relative_to(ROOT)}: {e}")
         print(f"[{r['ts']}] s{r['session']} {r['who']:20s} {r['what'][:40]:40s} {r['mode']:8s} {r['expr']} = {r['total']}")
 
 
 def main():
-    ap = argparse.ArgumentParser(description="PROTOTYPE dice CLI (ticket #5)")
+    ap = argparse.ArgumentParser(description="table dice CLI (tickets #5, #12)")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
     p = sub.add_parser("roll", help="digital roll, logged")
@@ -290,7 +287,10 @@ def main():
     p.set_defaults(func=cmd_last)
 
     args = ap.parse_args()
-    args.func(args)
+    try:
+        args.func(args)
+    except ValueError as e:  # bad dice expressions -> clean message, no traceback
+        sys.exit(f"error: {e}")
 
 
 if __name__ == "__main__":

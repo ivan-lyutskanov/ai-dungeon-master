@@ -49,9 +49,10 @@ def check(sheet: Path, meta) -> tuple[list, list]:
         bad = {k: v for k, v in abilities.items() if not (3 <= v <= 20)}
         if bad:
             fails.append(f"ability scores outside 3–20: {bad}")
-        if not any(k in meta for k in ("abilities_method", "stat_method", "method")):
-            warns.append("stat method not recorded (decision #7: array/point-buy/4d6dl) "
-                         "— add abilities_method to the sheet")
+    # stat method is required by decision #7 regardless of ability validity
+    if not any(k in meta for k in ("abilities_method", "stat_method", "method")):
+        warns.append("stat method not recorded (decision #7: array/point-buy/4d6dl) "
+                     "— add abilities_method to the sheet")
 
     level = meta["level"]
     if not isinstance(level, int) or not (1 <= level <= 20):
@@ -92,9 +93,12 @@ def check(sheet: Path, meta) -> tuple[list, list]:
 def main() -> int:
     args = sys.argv[1:]
     if args:
-        sheets = [(Path(a),) for a in args]
         pairs = []
-        for (p,) in sheets:
+        for a in args:
+            p = Path(a)
+            if not p.exists():
+                print(f"error: no such sheet: {p}", file=sys.stderr)
+                return 1
             meta, _ = _ledger.load(p)
             pairs.append((p, meta))
     else:

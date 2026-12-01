@@ -17,7 +17,7 @@ def main() -> int:
     camps = _ledger.campaigns()
     if not camps:
         print("no campaigns yet — create one with the create-campaign skill")
-        return 1
+        return 0
     active = _ledger.active_campaign()
     for slug, meta in camps:
         mark = "*" if slug == active else " "

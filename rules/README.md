@@ -23,6 +23,7 @@ rules/
 │   └── Planes/ Abilities/ Movement/ Resting/ Spellcasting/ Time/ Traps/
 │       Between Adventures/ Character/ NPCs/ Objects/ Poisons/
 ├── srd-5.2.1-backfill/        # 10 spells under the SEPARATE 5.2.1 attribution (2024 mechanics!)
+│   └── _upstream/SRD_CC_v5.2.1.untouched.md # pristine 5.2.1 single file (for diffing)
 └── homebrew/                  # OUR original content (stub) — never WotC's
 ```
 
@@ -31,7 +32,8 @@ rules/
 1. Re-clone or update the upstream repo: `git clone https://github.com/your5e/5e-srd-markdown`.
 2. Record the pinned commit: `git -C 5e-srd-markdown rev-parse HEAD`.
 3. Replace the tree: `cp -r 5e-srd-markdown/dnd/51/markdown/. rules/srd-5.1/` and refresh
-   `rules/srd-5.1/_upstream/SRD_CC_v5.1.untouched.md` the same way.
+   `rules/srd-5.1/_upstream/SRD_CC_v5.1.untouched.md` the same way (for the 5.2.1 backfill:
+   refresh `rules/srd-5.2.1-backfill/_upstream/SRD_CC_v5.2.1.untouched.md` too).
 4. Update `commit`/`fetched_at` in `rules/PROVENANCE.json` and `rules/NOTICE.md`.
 5. Regenerate the index: `python3 scripts/build-rules-index.py`.
 6. Diff `rules/srd-5.1/**` against `_upstream/SRD_CC_v5.1.untouched.md` conceptually: the

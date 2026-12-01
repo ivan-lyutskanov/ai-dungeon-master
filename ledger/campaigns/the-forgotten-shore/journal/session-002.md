@@ -24,7 +24,7 @@ Aftermath: the raiders wore **worked coral** jewelry — not scavengers, paid
 muscle. Low tide exposed part of the *Dawnchaser* hull: the cargo hold door
 is chained from the **outside**.
 
-## Rulings made (P-G-004 — flow over bookkeeping)
+## Rulings made (pref-g-004 — flow over bookkeeping)
 
 - Surf counted as difficult terrain without swim checks (party already hurt).
 - Coral jewelry appraised flat 8 gp rather than rolling a merchant encounter.
@@ -34,7 +34,7 @@ is chained from the **outside**.
 - None. (Example of format if one happened:
   `**R-1** — "Four sahuagin were rolled as two": encounter was too lethal for
   level 1; host requested replay of round 3; state rolled back to init 3 and
-  rerolled with 2 raiders. Recorded per P-G-005.`)
+  rerolled with 2 raiders. Recorded per pref-g-005.`)
 
 ## Open threads at end of session
 

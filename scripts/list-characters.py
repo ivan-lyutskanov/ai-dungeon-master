@@ -22,7 +22,7 @@ def main() -> int:
     sheets = _ledger.characters(camp)
     if not sheets:
         print(f"no characters in '{camp}' yet — create one with the create-character skill")
-        return 1
+        return 0
     for path, meta in sheets:
         name = meta.get("name", path.stem)
         klass = meta.get("class", "?")

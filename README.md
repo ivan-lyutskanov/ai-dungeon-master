@@ -2,7 +2,7 @@
 
 Agent-agnostic D&D 5e (SRD 5.1, CC-BY-4.0) with an AI Dungeon Master. Multiple
 campaigns and characters tracked in a git ledger; interview-driven campaign &
-character creation; tactical combat; physical dice with a deterministic digital
+character creation; tactical combat; physical dice with a seed-reproducible digital
 fallback; a separate "sage" persona for out-of-character rules teaching; and a
 host feedback channel (retcons + preferences) for steering the game.
 
@@ -17,7 +17,7 @@ rules of the game from `AGENTS.md` and the skills in `.agents/skills/`.
 2. **Say "start a campaign"** (or "create a character", "ask the sage", …).
    The agent interviews you and runs the scripts — you never touch them.
 3. **Play.** Physical dice, honor system: roll your own d20s and call out the
-   faces; the agent logs every roll. A deterministic digital fallback exists
+   faces; the agent logs every roll. A seed-reproducible digital fallback exists (deterministic with --seed)
    for any roll on request.
 
 Want a feel for it first? `ledger/campaigns/the-forgotten-shore/` is a worked
@@ -40,7 +40,7 @@ entries. Say "list campaigns" to see it.
 
 Physical dice are the default: players roll and report faces, the DM logs them
 (`log "1d20+5" 14`), and the append-only `rolls.jsonl` in each campaign is the
-audit trail. Digital rolls (`roll "1d20+5"`) are deterministic and on request —
+audit trail. Digital rolls (`roll "1d20+5"`) are seed-reproducible (with --seed) and on request —
 never fudged, never secret.
 
 ## Attribution

@@ -37,6 +37,6 @@ months. Someone wanted that ship down.
 
 ## Session zero agreements
 
-- Milestone leveling (agreed at session zero, P-G-002 pacing).
+- Milestone leveling (agreed at session zero, pref-g-002 pacing).
 - PvP off unless both players opt in per scene.
 - Safety: lines & veils active; see `content_boundaries`.
