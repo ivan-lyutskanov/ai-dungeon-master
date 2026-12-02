@@ -3,9 +3,11 @@
 ## Session preferences
 
 - **Language**: DM ran this session in Bulgarian at the host's request;
-  mechanical terms and proper nouns stayed English. Recorded here as a
-  session-level table preference (host may register it as standing via
-  the `feedback` skill if wanted).
+  mechanical terms and proper nouns stayed English. Host feedback after
+  the session: the Bulgarian was hard to follow — and so was some of the
+  English. Registered as **pref-g-006 plain language** (global): simple,
+  clear table language in both languages, meaning-first translation,
+  no ornate phrasing.
 
 ## Recap
 

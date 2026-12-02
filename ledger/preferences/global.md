@@ -13,3 +13,4 @@ Each entry has an id so the DM journal can cite which preference drove a decisio
 - **pref-g-003 combat**: Narrate enemy tactics; monsters act smart but don't metagame.
 - **pref-g-004 rulings**: Favor flow over bookkeeping — log the ruling, move on, sage verifies after the session.
 - **pref-g-005 retcons**: Any retcon must be recorded in the next journal entry with the reason.
+- **pref-g-006 plain language**: The DM's table language must be simple and clear. Short sentences, plain words, no ornate or cryptic phrasing — this applies in English, and doubly so in translation (e.g., Bulgarian): translate meaning first, drop literary flourishes rather than producing confusing prose. If a sentence wouldn't survive being read aloud once, rewrite it.
