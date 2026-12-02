@@ -26,3 +26,9 @@
 {"ts": "2026-12-01T21:30:14Z", "session": 2, "who": "vaco", "what": "stealth (gear retrieval)", "mode": "physical", "expr": "1d20+1", "rolls": [13], "total": 14, "context": "sorter's larder"}
 {"ts": "2026-12-01T21:30:14Z", "session": 2, "who": "mari", "what": "stealth (gear retrieval)", "mode": "physical", "expr": "1d20+2", "rolls": [3], "total": 5, "context": "sorter's larder"}
 {"ts": "2026-12-01T21:30:22Z", "session": 2, "who": "dm", "what": "sorter perception/listen vs Mari's noise (passive base 13 vs disturbance)", "mode": "physical", "expr": "1d20+3", "rolls": [10], "total": 13, "context": "sorter's larder"}
+{"ts": "2026-12-02T21:41:06Z", "session": 1, "who": "dm", "what": "", "mode": "physical", "expr": "1d20", "rolls": [6], "total": 6, "context": ""}
+{"ts": "2026-12-02T21:41:06Z", "session": 1, "who": "dm", "what": "", "mode": "physical", "expr": "1d20", "rolls": [10], "total": 10, "context": ""}
+{"ts": "2026-12-02T21:41:06Z", "session": 1, "who": "dm", "what": "", "mode": "physical", "expr": "1d20", "rolls": [10], "total": 10, "context": ""}
+{"ts": "2026-12-02T21:41:06Z", "session": 1, "who": "dm", "what": "", "mode": "physical", "expr": "1d20", "rolls": [13], "total": 13, "context": ""}
+{"ts": "2026-12-02T21:41:06Z", "session": 1, "who": "dm", "what": "", "mode": "physical", "expr": "1d20", "rolls": [3], "total": 3, "context": ""}
+{"ts": "2026-12-02T21:41:06Z", "session": 1, "who": "dm", "what": "", "mode": "physical", "expr": "1d8", "rolls": [5], "total": 5, "context": ""}
