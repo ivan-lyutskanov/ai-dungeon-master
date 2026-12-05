@@ -30,11 +30,14 @@ entries. Say "list campaigns" to see it.
 | path | what |
 |---|---|
 | `AGENTS.md` | always-on agent instructions (script catalog, personas, conventions) |
-| `.agents/skills/` | `create-campaign`, `create-character`, `start-session`, `end-session`, `feedback`, `ask-sage` |
+| `.agents/skills/` | `create-campaign`, `create-character`, `start-session`, `end-session`, `feedback`, `ask-sage`, `setup` |
 | `docs/personas/` | DM persona (honest world, three-layer voice) + sage persona (cites the SRD, read-only ledger) |
 | `ledger/` | the game ledger — layout in `docs/ledger-schema.md`; sample campaign inside |
 | `rules/` | vendored SRD 5.1 + 5.2.1 spell backfill, attribution in `rules/NOTICE.md` |
 | `scripts/` | Python 3 stdlib tools, no install step — `dice`, `list-campaigns`, `list-characters`, `switch-campaign`, `rules-lookup`, `validate-character` |
+
+Optional features (e.g. PDF character sheets) bootstrap through the `/setup`
+skill — the agent reports what's missing and asks before installing anything.
 
 ## The honor-system dice
 
