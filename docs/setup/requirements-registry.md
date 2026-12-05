@@ -40,8 +40,8 @@ host-specific paths in this file; no teardown (not in v1).
 
 ```yaml
 name: PDF character sheets
-unlocks: "one-page player-facing PDF export per character (ticket #19; the
-  export script does not exist yet — this registers only the requirement)"
+unlocks: "one-page player-facing PDF export per character, via
+  scripts/export-character-sheet.py (ticket #19)"
 requirements:
   - type: package
     id: fpdf2

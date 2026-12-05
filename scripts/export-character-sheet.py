@@ -12,7 +12,8 @@ Optional feature: needs fpdf2 in .venv/ (bootstrap with the /setup skill,
 requirements registry id `pdf-character-sheets`). The game is fully playable
 without it. Run with the project venv python:  .venv/bin/python scripts/...
 
-Usage:  .venv/bin/python scripts/export-character-sheet.py <character-slug> [campaign-slug]
+Usage:  <venv-python> scripts/export-character-sheet.py <character-slug> [campaign-slug]
+        (.venv/bin/python on Linux/macOS, .venv/Scripts/python on Windows)
 
 Output: ledger/campaigns/<campaign>/exports/<character-slug>.pdf (overwritten
 on re-export; gitignored derived snapshot). Saved locally only — delivery is
@@ -132,7 +133,7 @@ def attacks_table(pdf, attacks):
                  new_x="RIGHT" if head != "DAMAGE / NOTES" else "LMARGIN",
                  new_y="NEXT" if head == "DAMAGE / NOTES" else "TOP")
     pdf.set_font("Helvetica", "", 9)
-    for atk in attacks:
+    for atk in (a for a in attacks if isinstance(a, dict)):
         bonus = atk.get("bonus", "")
         bonus = signed(bonus) if isinstance(bonus, int) else str(bonus)
         name = str(atk.get("name", "?"))
@@ -269,6 +270,8 @@ def render(meta, body, out_path: Path) -> int:
     for title, text in prose_sections(body):
         heading(pdf, title)
         pdf.set_font("Helvetica", "", 9)
+        # fpdf2 markdown knows __bold__-style emphasis, not single-asterisk italics
+        text = re.sub(r"(?<!\*)\*(?!\*)([^*\n]+)\*(?!\*)", r"__\1__", text)
         pdf.multi_cell(0, 4.6, text, markdown=True)
         pdf.ln(1)
 
@@ -301,7 +304,12 @@ def main() -> int:
               "bootstrap it with the /setup skill (it pip-installs fpdf2 into .venv/)",
               file=sys.stderr)
         return 1
-    meta, body = _ledger.load(sheet)
+    try:
+        meta, body = _ledger.load(sheet)
+    except ValueError as exc:
+        print(f"error: {sheet} has malformed frontmatter — {exc}",
+              file=sys.stderr)
+        return 1
     out_dir = _ledger.LEDGER / "campaigns" / camp / "exports"
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{sheet.stem}.pdf"
