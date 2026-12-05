@@ -11,3 +11,5 @@ __pycache__/
 # The sample campaign stays tracked as the worked example.
 ledger/campaigns/*
 !ledger/campaigns/the-forgotten-shore
+# Derived player-facing exports (PDF sheets) — regenerable snapshots, not source data.
+ledger/campaigns/*/exports/

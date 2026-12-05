@@ -33,6 +33,7 @@ playing or answering rules questions.**
 | `scripts/switch-campaign.py <slug>` | rewrite `active_campaign` in `ledger/LEDGER.md` |
 | `scripts/rules-lookup.py "<name>"` | SRD lookup for BOTH personas; resolves PHB spell aliases; searches 5.1 tree + 5.2.1 backfill |
 | `scripts/validate-character.py [sheet]` | validate sheet frontmatter mechanics vs SRD (ability scores, recorded stat method, spell shortlist resolution) |
+| `scripts/export-character-sheet.py <character-slug> [campaign]` | one-page player-facing PDF sheet → `ledger/campaigns/<campaign>/exports/<slug>.pdf` (DM notes never rendered; optional feature — needs fpdf2 in `.venv/`, bootstrap via /setup) |
 | `scripts/build-rules-index.py` | regenerate `rules/index/` after re-vendoring (maintenance only) |
 
 ## Skills (discover under `.agents/skills/<name>/SKILL.md`)
