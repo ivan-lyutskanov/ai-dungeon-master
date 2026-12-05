@@ -2,6 +2,11 @@ __pycache__/
 *.pyc
 .DS_Store
 
+# On-demand per-clone venv for optional features (see /setup skill).
+.venv/
+# Local secrets/config for optional features (see /setup skill) — never commit.
+.env.local
+
 # Campaigns are private play data — keep them out of any public publication.
 # The sample campaign stays tracked as the worked example.
 ledger/campaigns/*

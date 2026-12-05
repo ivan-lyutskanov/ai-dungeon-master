@@ -12,7 +12,7 @@ playing or answering rules questions.**
 - `AGENTS.md` — this file (canonical entry; read every session)
 - `docs/personas/dm.md` — DM persona (three-layer voice, honest world, session loop)
 - `docs/personas/sage.md` — sage persona (patient teacher, read-only ledger, cites the SRD)
-- `.agents/skills/` — the 6 skills (SKILL.md each; loaded on demand)
+- `.agents/skills/` — the skills (SKILL.md each; loaded on demand)
 - `ledger/` — game state. Layout + write-zone rules: `docs/ledger-schema.md`.
   Active campaign pointer: `ledger/LEDGER.md` (the only global mutable state).
   Worked example: `ledger/campaigns/the-forgotten-shore/`.
@@ -38,8 +38,11 @@ playing or answering rules questions.**
 ## Skills (discover under `.agents/skills/<name>/SKILL.md`)
 
 `create-campaign` · `create-character` · `start-session` · `end-session` ·
-`feedback` · `ask-sage`. Load the relevant SKILL.md before running any of these
-workflows; each is a stub that points into the persona docs for detail.
+`feedback` · `ask-sage` · `setup`. Load the relevant SKILL.md before running
+any of these workflows; each is a stub that points into the persona docs for
+detail. (`setup` is self-contained: it bootstraps optional features from
+`docs/setup/requirements-registry.md`, always asking before installing or
+writing anything.)
 
 ## Session loop
 
