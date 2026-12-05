@@ -1,7 +1,7 @@
 # Research: Gemini media generation CLI — scene images + voice narration
 
-> Research captured 2026-12-04 (supplied by Ivan from a Gemini research agent run;
-> **partial capture — the pasted output lost its command examples**, marked below).
+> Research captured 2026-12-04 (Gemini research agent run by Ivan; full text
+> recovered from https://share.gemini.google/TIc0JricGAkt).
 > Relevant enhancement tickets: #16 (on-demand scene image generation),
 > #15 (DM voice output / TTS). Connects to the /setup skill (#20): this is an
 > external CLI tool + API key — exactly the `config`-type registry case.
@@ -22,10 +22,29 @@ directly from shell commands during gameplay:
   `--voice-prompt` for delivery control. Multi-speaker back-and-forth NPC
   conversations via `--multi-speaker` with `Speaker:` line prefixes.
 
+Output behavior (both subcommands): write the generated file to `--out` and
+print **only the output file path** to stdout; `--output-format json` yields
+structured metadata (`path`, `mime_type`, `size_bytes`, …).
+
 The CLI only **writes files** (`.png`/`.jpg`, `.wav`) to disk — playback and
 transport are host concerns: `afplay`/`open` on local macOS; on a headless VPS
 or chat bridge, save to a workspace dir (e.g. `./dm-media/`) and let the session
 bridge deliver to players.
+
+## Prerequisites & environment setup (as researched)
+
+```bash
+# install (⚠ curl|bash installer — a security-sensitive setup action:
+# under the #20 ask-first rule, requires explicit host approval)
+curl -fsSL https://raw.githubusercontent.com/google-gemini/gemini-api-cli/main/scripts/install.sh | bash
+
+# key: env var GEMINI_API_KEY (→ .env.local via the #20 config-type registry entry)
+export GEMINI_API_KEY="YOUR_API_KEY"
+
+# verify + workspace dir
+gemini-api whoami
+mkdir -p ./dm-media
+```
 
 ## Findings
 
@@ -35,7 +54,20 @@ bridge deliver to players.
 - JPEG alternative: `--output-mime-type image/jpeg`.
 - Edit/evolve mode: `-i <previous-image>` keeps visual consistency (recurring
   NPCs, scene continuity).
-- *GAP: full flag list + example invocations lost in capture.*
+
+```bash
+gemini-api image "Dark moody RPG concept art of a dusty abandoned frontier
+  ghost town at dusk, tumbleweeds, boarded saloon windows, dramatic rim light,
+  no text" --out ./dm-media/ghost-town.png
+
+# evolve: same scene at midnight, consistent composition
+gemini-api image "Same ghost town at midnight under a pale full moon with
+  faint green lanterns in the clocktower" \
+  -i ./dm-media/ghost-town.png --out ./dm-media/ghost-town-midnight.png
+
+# full flag list
+gemini-api image --help
+```
 
 ### 2. Narration & NPC dialogue (`gemini-api tts`)
 
@@ -43,7 +75,24 @@ bridge deliver to players.
 - Voice control: `--voice` (e.g. Fenrir, Kore, Puck, Charon, Aoede) plus
   `--style` / `--voice-prompt`.
 - Multi-speaker dialogue: `--multi-speaker`, lines formatted as `Speaker: text`.
-- *GAP: full flag list + example invocations lost in capture.*
+- **Prompting rule:** the TTS model reads transcript text literally — keep
+  acting directions and tone in `--style`/`--voice-prompt`, never embed stage
+  directions (e.g. `"Whispering:"`) in the spoken text.
+
+```bash
+gemini-api tts "You push open the creaking saloon doors. Dust motes drift
+  through shafts of amber light as spurs chime faintly from the back room." \
+  --voice Fenrir --style "low, gravelly, measured RPG narrator" \
+  --out ./dm-media/scene-01.wav
+
+# NPC back-and-forth
+gemini-api tts "Stranger: Nobody stays past sundown. Barkeep: Then buy a
+  drink before the bell rings." --multi-speaker \
+  --out ./dm-media/saloon-banter.wav
+
+# full flag list
+gemini-api tts --help
+```
 
 ### 3. Playback & delivery (host-dependent)
 
@@ -66,7 +115,7 @@ bridge deliver to players.
 
 ## Status
 
-capture → **research (partial)** → grilling (per ticket) → decision → build
+capture → research (**complete**) → grilling (per ticket) → decision → build
 
-- [ ] Ivan supplies the full research output (command examples/flags)
+- [x] Full research text recovered and captured (2026-12-04)
 - [ ] Fold into #16 (images) and #15 (TTS) grilling when those tickets activate
