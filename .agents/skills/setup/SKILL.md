@@ -79,7 +79,9 @@ needs, AND the registry schema (documented at the top of that file).
      `KEY=value` lines (one per line). Create the file if missing; append if
      it exists; replace a key's value if the host says to. The host may
      decline any value — leave the file without it and report that feature
-     as partially set up.
+     as partially set up. When a feature's commands consume config keys at
+     run time, load their values from `.env.local` into that command's
+     environment; never echo the values.
    - A step that fails: state it openly, stop that feature's setup, leave
      what worked in place, and report the actual state.
 6. **Verify and report back.** Re-run every `check` for the feature. Report
