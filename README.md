@@ -12,8 +12,8 @@ rules of the game from `AGENTS.md` and the skills in `.agents/skills/`.
 ## Quickstart (fresh clone, 3 steps)
 
 1. **Open the repo in pi or OpenCode.** Both load `AGENTS.md` (and
-   `CLAUDE.md`, a symlink to it) automatically; both discover the six skills
-   under `.agents/skills/`.
+   `CLAUDE.md`, a symlink to it) automatically; both discover the nine
+   skills under `.agents/skills/`.
 2. **Say "start a campaign"** (or "create a character", "ask the sage", …).
    The agent interviews you and runs the scripts — you never touch them.
 3. **Play.** Physical dice, honor system: roll your own d20s and call out the
@@ -30,14 +30,33 @@ entries. Say "list campaigns" to see it.
 | path | what |
 |---|---|
 | `AGENTS.md` | always-on agent instructions (script catalog, personas, conventions) |
-| `.agents/skills/` | `create-campaign`, `create-character`, `start-session`, `end-session`, `feedback`, `ask-sage`, `setup` |
+| `.agents/skills/` | `create-campaign`, `create-character`, `start-session`, `end-session`, `feedback`, `ask-sage`, `setup`, `dm-voice`, `dm-image` |
 | `docs/personas/` | DM persona (honest world, three-layer voice) + sage persona (cites the SRD, read-only ledger) |
 | `ledger/` | the game ledger — layout in `docs/ledger-schema.md`; sample campaign inside |
 | `rules/` | vendored SRD 5.1 + 5.2.1 spell backfill, attribution in `rules/NOTICE.md` |
-| `scripts/` | Python 3 stdlib tools, no install step — `dice`, `list-campaigns`, `list-characters`, `switch-campaign`, `rules-lookup`, `validate-character` |
+| `scripts/` | Python 3 stdlib tools, no install step — `dice`, `list-campaigns`, `list-characters`, `switch-campaign`, `rules-lookup`, `validate-character`, `export-character-sheet`, `speak-narration`, `draw-scene` |
 
-Optional features (e.g. PDF character sheets) bootstrap through the `/setup`
-skill — the agent reports what's missing and asks before installing anything.
+## Optional features & API keys
+
+The core game runs with **zero setup** — every script in `scripts/` is Python 3
+stdlib. The optional features bootstrap through the `/setup` skill: the agent
+checks what's missing on your machine, reports, and asks before installing or
+writing anything. Nothing installs silently, ever.
+
+| feature | what it unlocks | requirements |
+|---|---|---|
+| PDF character sheets | one-page player-facing PDF per character | `fpdf2` (pip, into a project `.venv/` the agent creates on your yes) |
+| DM voice (TTS) | spoken narration & NPC dialogue via `scripts/speak-narration.py` | `gemini-api` CLI on PATH + your Gemini API key in `.env.local` |
+| Scene images | on-demand scene art via `scripts/draw-scene.py` | none — uses the free, keyless [Pollinations.ai](https://pollinations.ai) API |
+
+**Where your API key goes:** the agent writes it to `.env.local` at the repo
+root (gitignored, never committed, never echoed). You only ever paste the key
+into the chat when `/setup` asks for it by name; per-feature requirements and
+check commands live in `docs/setup/requirements-registry.md`. TTS uses the
+Gemini free tier (one `.wav` clip per narration block; the script prints the
+file path — playback is yours). Images cost nothing and need no key; media
+files land in the campaign's gitignored `dm-media/` dir and stay until you
+delete them.
 
 ## The honor-system dice
 
@@ -55,4 +74,5 @@ of what is deliberately NOT included: `rules/NOTICE.md`. This project is not
 affiliated with or endorsed by Wizards of the Coast; it is "5E compatible" in
 the sense permitted by the SRD.
 
-Planned with the wayfinder skill — see the issue tracker for the map.
+Planned with the wayfinder skill — the original map (and the whole decision
+trail) lives in the closed issues on the tracker.
