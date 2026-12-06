@@ -76,7 +76,8 @@ def _inline(s: str):
     if s[0] == "[":
         if s[-1] != "]":
             raise ValueError(f"unbalanced brackets in frontmatter value: {s}")
-        return [_inline(item) for item in _split_items(s[1:-1])]
+        return [_inline(item) for item in _split_items(s[1:-1])
+                if item.strip()]
     return _scalar(s)
 
 

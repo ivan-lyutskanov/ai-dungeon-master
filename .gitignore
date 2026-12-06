@@ -1,3 +1,17 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# On-demand per-clone venv for optional features (see /setup skill).
+.venv/
+# Local secrets/config for optional features (see /setup skill) — never commit.
+.env.local
+
+# Campaigns are private play data — keep them out of any public publication.
+# The sample campaign stays tracked as the worked example.
+ledger/campaigns/*
+!ledger/campaigns/the-forgotten-shore
+# Derived player-facing exports (PDF sheets) — regenerable snapshots, not source data.
+ledger/campaigns/*/exports/
+# Generated DM media (voice clips #15, scene images #16) — gitignored, persist locally.
+ledger/campaigns/*/dm-media/

@@ -23,9 +23,12 @@ ledger/
         │   ├── quests.md         # open/completed quest threads
         │   ├── npcs.md           # living NPC relationship/status tracker
         │   └── rolls.jsonl       # append-only dice log (physical + digital)
-        └── journal/              # APPEND-ONLY session recaps (DM memory)
-            ├── session-001.md
-            └── ...
+        ├── journal/              # APPEND-ONLY session recaps (DM memory)
+        │   ├── session-001.md
+        │   └── ...
+        └── dm-media/             # gitignored generated media (clips, images)
+                                  # written by media scripts; persists until
+                                  # the host cleans it manually
 ```
 
 ## Key design decisions embedded here
@@ -41,6 +44,9 @@ ledger/
    - `state/` — mutable snapshot; the DM rewrites it freely; git history is the undo.
    - `journal/` — append-only; never edited, so the DM's memory is trustworthy.
    - `characters/` — mutated by scripts only (HP, XP, inventory deltas), so sheets stay valid.
+   - `dm-media/` — gitignored script output only (`speak-narration.py` clips,
+     `draw-scene.py` images); nothing else reads or writes it; the host cleans
+     it manually. Optional-feature territory: absent in a plain terminal-only game.
 4. **rolls.jsonl is append-only JSONL** — one JSON object per roll, trivially parsed
    by scripts, greppable by humans, and an audit trail for the honor system.
 5. **Frontmatter fields are snake_case with flat scalars or small maps**; lists of

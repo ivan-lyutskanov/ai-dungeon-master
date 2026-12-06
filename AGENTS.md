@@ -12,7 +12,7 @@ playing or answering rules questions.**
 - `AGENTS.md` — this file (canonical entry; read every session)
 - `docs/personas/dm.md` — DM persona (three-layer voice, honest world, session loop)
 - `docs/personas/sage.md` — sage persona (patient teacher, read-only ledger, cites the SRD)
-- `.agents/skills/` — the 6 skills (SKILL.md each; loaded on demand)
+- `.agents/skills/` — the skills (SKILL.md each; loaded on demand)
 - `ledger/` — game state. Layout + write-zone rules: `docs/ledger-schema.md`.
   Active campaign pointer: `ledger/LEDGER.md` (the only global mutable state).
   Worked example: `ledger/campaigns/the-forgotten-shore/`.
@@ -33,13 +33,19 @@ playing or answering rules questions.**
 | `scripts/switch-campaign.py <slug>` | rewrite `active_campaign` in `ledger/LEDGER.md` |
 | `scripts/rules-lookup.py "<name>"` | SRD lookup for BOTH personas; resolves PHB spell aliases; searches 5.1 tree + 5.2.1 backfill |
 | `scripts/validate-character.py [sheet]` | validate sheet frontmatter mechanics vs SRD (ability scores, recorded stat method, spell shortlist resolution) |
+| `scripts/export-character-sheet.py <character-slug> [campaign]` | one-page player-facing PDF sheet → `ledger/campaigns/<campaign>/exports/<slug>.pdf` (DM notes never rendered; optional feature — needs fpdf2 in `.venv/`, bootstrap via /setup) |
+| `scripts/speak-narration.py "<text>"` | one TTS voice clip per narration/dialogue block → `ledger/campaigns/<campaign>/dm-media/<clip>.wav`, prints the path (playback manual; opt-in via the dm-voice skill; optional feature — needs gemini-api CLI + GEMINI_API_KEY, bootstrap via /setup) |
+| `scripts/draw-scene.py "<scene>"` | one scene image per request → `ledger/campaigns/<campaign>/dm-media/<scene>.jpg|png`, prints the path (viewing manual; on-demand via the dm-image skill; FREE — Pollinations Classic API, no key, no setup) |
 | `scripts/build-rules-index.py` | regenerate `rules/index/` after re-vendoring (maintenance only) |
 
 ## Skills (discover under `.agents/skills/<name>/SKILL.md`)
 
 `create-campaign` · `create-character` · `start-session` · `end-session` ·
-`feedback` · `ask-sage`. Load the relevant SKILL.md before running any of these
-workflows; each is a stub that points into the persona docs for detail.
+`feedback` · `ask-sage` · `dm-voice` · `dm-image` · `setup`. Load the relevant SKILL.md before running
+any of these workflows; each is a stub that points into the persona docs for
+detail. (`setup` is self-contained: it bootstraps optional features from
+`docs/setup/requirements-registry.md`, always asking before installing or
+writing anything.)
 
 ## Session loop
 

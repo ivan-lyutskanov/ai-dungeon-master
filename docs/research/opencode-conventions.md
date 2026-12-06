@@ -1,5 +1,10 @@
 # Research: OpenCode vs. Pi repo conventions — lowest-common-denominator layout
 
+> Design-provenance document: the implemented repo layout (AGENTS.md +
+> CLAUDE.md symlink, .agents/skills/, opencode.json) follows the
+> lowest-common-denominator strategy drafted here. Kept as the rationale for
+> the agent-agnostic structure and as the reference for adapting the repo to
+> other agents.
 > Deliverable for wayfinder ticket #3 in `ivan-lyutskanov/ai-dungeon-master`.
 > Intended repo path: `docs/research/opencode-conventions.md` on branch `research/opencode-conventions`.
 
