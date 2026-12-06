@@ -1,5 +1,7 @@
 # Research: Gemini media generation CLI — scene images + voice narration
 
+> Design-provenance document: the features it fed shipped (see Status at the
+> bottom); kept as the reference for deferred follow-ups and setup history.
 > Research captured 2026-12-04 (Gemini research agent run by Ivan; full text
 > recovered from https://share.gemini.google/TIc0JricGAkt).
 > Relevant enhancement tickets: #16 (on-demand scene image generation),
@@ -115,7 +117,13 @@ gemini-api tts --help
 
 ## Status
 
-capture → research (**complete**) → grilling (per ticket) → decision → build
+capture → research (**complete**) → grilling (**done**) → decision (**BUILD**) → built (**shipped 2026-12-05**)
 
 - [x] Full research text recovered and captured (2026-12-04)
-- [ ] Fold into #16 (images) and #15 (TTS) grilling when those tickets activate
+- [x] Folded into #15/#16 grilling; both shipped 2026-12-05 (#15 TTS via PR #21,
+  #16 images via PR #22 — Pollinations v1, provider-agnostic).
+- Deferred follow-ups this doc still references: per-NPC voice casting
+  (`--multi-speaker`) and image-to-image evolution (`-i`, the paid-Gemini
+  consistency path). Free-tier facts verified 2026-12-05: TTS works on the
+  Gemini free tier; all Gemini image models are 0 requests/day on free tier
+  (see issue #15/#16 comments).

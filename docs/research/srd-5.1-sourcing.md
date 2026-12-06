@@ -1,5 +1,9 @@
 # Research: Sourcing, licensing, and gap analysis for vendoring SRD 5.1
 
+> Design-provenance document: the licensing/legal backbone for everything
+> under `rules/` — `rules/NOTICE.md` implements the attribution plan drafted
+> here; the content-gap list and safe-fill strategy remain the reference for
+> any future homebrew or re-vendoring work.
 > Wayfinder research ticket #2 — repo `ivan-lyutskanov/ai-dungeon-master`
 > Intended path in repo: `docs/research/srd-5.1-sourcing.md`
 > Intended branch: `research/srd-5.1-sourcing`
