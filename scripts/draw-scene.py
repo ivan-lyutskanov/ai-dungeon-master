@@ -94,7 +94,8 @@ RETRY_WAIT_S = 2        # single QUICK retry (transient only — no long backoff
 RETRY_MAX = 2           # total attempts: 1 initial + 1 retry (binding decision)
 FETCH_TIMEOUT_S = 180
 MAX_PROMPT_CHARS = 1800  # model cap is 2048; keep headroom for the theme prefix
-QUOTA_MESSAGE = "daily free quota used — resets 00:00 UTC"
+QUOTA_MESSAGE = ("daily free quota used — resets 00:00 UTC; "
+                 "the persisted prompt is ready for any image tool")
 
 
 class ImageError(Exception):
@@ -131,6 +132,10 @@ def cloudflare_parse(payload: bytes) -> bytes:
         data = json.loads(payload.decode("utf-8"))
         image_b64 = data["result"]["image"]
     except (ValueError, KeyError, TypeError, UnicodeDecodeError):
+        # some API failures arrive as HTTP 200 with success:false — check for
+        # a quota-shaped message before calling it an unexpected shape
+        if b"insufficient" in payload or b"quota" in payload.lower():
+            raise ImageError(QUOTA_MESSAGE) from None
         raise ImageError("provider returned no usable image "
                          "(unexpected response shape)") from None
     try:
