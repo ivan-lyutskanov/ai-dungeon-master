@@ -1,36 +1,42 @@
 #!/usr/bin/env python3
 """export-character-sheet.py — player-facing PDF character sheet (#19).
 
-Renders a character's ledger data (all frontmatter stats + the Appearance and
-Personality & bonds prose) as an A4 portrait PDF the host can send to friends.
-DM-facing sections are never rendered — the only prose sections included are
-Appearance and Personality & bonds; anything else in the body (e.g. "Notes
-for the DM") stays in the ledger. Dead/retired characters export fine: status
-is shown on the sheet.
+Renders a character's ledger data as an A4 portrait PDF the host can send to
+friends. DM-facing sections are never rendered — the only prose sections
+included are Appearance and Personality & bonds; anything else in the body
+(e.g. "Notes for the DM") stays in the ledger. Dead/retired characters export
+fine: status is shown on the sheet.
 
-Play-facing detail sections (host request 2026-12-06):
+Layout mirrors the official 5e character sheet (WotC fillable form) — host
+request 2026-12-06:
 
-- **Spells & cantrips** — every cantrip and spell on the sheet is rendered
-  with its full detail block (school/level, casting time, range, components,
-  duration, description), resolved AT RUN TIME from the vendored SRD via
-  `rules/index/` (same resolution as rules-lookup.py, PHB aliases included).
-  No WotC text is hardcoded in this script — it reads `rules/` live, so a
-  re-vendor updates the sheets. Accepts both sheet shapes: the `spells:` dict
-  (dc/attack/slots/cantrips/spells...) and flat `cantrips:` / `spells_prepared:`
-  keys.
-- **Features & abilities** — every frontmatter feature is rendered with its
-  SRD detail text: class features from `rules/srd-5.1/Classes/<Class>/`,
-  background features from `rules/srd-5.1/Backgrounds/`, race traits from
-  `rules/srd-5.1/Races/`. A `cantrip: <name>` inside a feature string resolves
-  as a spell detail (e.g. "high elf cantrip: light"). Anything not found in
-  the vendored SRD is rendered as the raw sheet text plus an explicit
-  "(not in the vendored SRD — homebrew/table content)" note: gaps surface,
-  never silently disappear.
+- **Page 1** — header (name + class/level, background, player, race,
+  alignment, XP boxes), then three columns:
+  left: ability score/modifier blocks, inspiration/proficiency, saving
+  throws (proficiency dotted), the full skill list with computed modifiers,
+  passive perception, languages;
+  middle: AC/initiative/speed, HP (with temp), hit dice + death saves,
+  attacks table, equipment & coin;
+  right: Appearance, Personality & bonds (player-facing prose), and the
+  features & traits name list.
+- **Spellcasting page** (casters) — spellcasting class/level/ability boxes,
+  spell save DC + attack bonus (parsed from the sheet's spellcasting feature
+  or the `spells:` dict), slot boxes, then the cantrip/spell table in the
+  official columns (name | casting time | range | components | duration)
+  with a compact description line under each entry.
+- **Details pages** — every feature and ability with its full SRD rule text,
+  resolved AT RUN TIME from the vendored SRD (`rules/index/`, same resolution
+  as rules-lookup.py, PHB aliases included; class/background/race files for
+  features). No WotC text is hardcoded in this script — it reads `rules/`
+  live, so a re-vendor updates the sheets. Anything not found in the vendored
+  SRD renders as the raw sheet text plus an explicit "(not in the vendored
+  SRD — homebrew/table content)" note: gaps surface, never silently
+  disappear. Accepts both sheet spell shapes: the `spells:` dict
+  (dc/attack/slots/cantrips/spells...) and flat `cantrips:` /
+  `spells_prepared:` keys.
 
-Multi-page output is intentional: the sheet grows to fit the detail sections
-(auto page breaks; one section never splits mid-block). SRD-cited text stays
-inside the generated PDF (a gitignored derived artifact) — this script copies
-nothing into the repo.
+SRD-cited text stays inside the generated PDF (a gitignored derived
+artifact) — this script copies nothing into the repo.
 
 Optional feature: needs fpdf2 in .venv/ (bootstrap with the /setup skill,
 requirements registry id `pdf-character-sheets`). The game is fully playable
@@ -62,16 +68,30 @@ ROOT = _ledger.ROOT
 RULES = ROOT / "rules"
 INDEX = RULES / "index"
 ABILITY_KEYS = ["str", "dex", "con", "int", "wis", "cha"]
+ABILITY_TITLES = {"str": "Strength (STR)", "dex": "Dexterity (DEX)",
+                  "con": "Constitution (CON)", "int": "Intelligence (INT)",
+                  "wis": "Wisdom (WIS)", "cha": "Charisma (CHA)"}
 PROSE_SECTIONS = ("appearance", "personality & bonds")
-PAGE_W, MARGIN = 210.0, 12.0
-USABLE = PAGE_W - 2 * MARGIN  # 186mm
-DETAIL_SIZE = 8.5             # spell/feature detail body font
-DETAIL_H = 3.8                # detail body line height (mm)
+PAGE_H, PAGE_W, MARGIN = 297.0, 210.0, 10.0
+USABLE_W = PAGE_W - 2 * MARGIN          # 190mm
+BOTTOM = PAGE_H - MARGIN                # lowest drawable y (287)
+COL_GAP = 3.0
+COL_W = (USABLE_W - 2 * COL_GAP) / 3    # 3-column official layout
+TINY, SMALL, BODY = 6.5, 7.5, 9
+DETAIL_SIZE = 8.5
+DETAIL_H = 3.8
 
-# Sheet spelllists: flat keys (cantrips / spells_prepared) or the `spells:` dict.
-CANTRIP_KEYS = ("cantrips",)
-SPELL_KEYS = ("spells_prepared", "spells")
-
+SKILLS = [  # (display name, ability key) — the full SRD skill list, official order
+    ("Acrobatics", "dex"), ("Animal Handling", "wis"), ("Arcana", "int"),
+    ("Athletics", "str"), ("Deception", "cha"), ("History", "int"),
+    ("Insight", "wis"), ("Intimidation", "cha"), ("Investigation", "int"),
+    ("Medicine", "wis"), ("Nature", "int"), ("Perception", "wis"),
+    ("Performance", "cha"), ("Persuasion", "cha"), ("Religion", "int"),
+    ("Sleight of Hand", "dex"), ("Stealth", "dex"), ("Survival", "wis"),
+]
+SPELL_ABILITY_BY_CLASS = {"cleric": "Wis", "druid": "Wis", "wizard": "Int",
+                          "sorcerer": "Cha", "bard": "Cha", "warlock": "Cha",
+                          "paladin": "Cha"}
 # Sheet-word -> SRD-heading variants (e.g. sheet says "elven", SRD says "Elf").
 FEATURE_VARIANTS = {"elven weapon training": "elf weapon training"}
 
@@ -141,6 +161,16 @@ def parse_spell_file(path: Path) -> dict:
             desc.append(line)
     return {"name": name or path.stem, "level_line": level_line,
             "meta": meta, "description": "\n".join(desc).strip()}
+
+
+def spell_meta_dict(spell: dict) -> dict:
+    """{casting time, range, components, duration} values from a parsed spell."""
+    out = {}
+    for label, value in spell["meta"]:
+        key = _norm(label).replace(" ", "_")
+        if key in ("casting_time", "range", "components", "duration"):
+            out[key] = value
+    return out
 
 
 # --------------------------------------------------------------- feature detail
@@ -243,7 +273,7 @@ def feature_detail(feature: str, meta: dict, index: dict):
 
 
 def _format_spell(spell: dict) -> str:
-    """One spell parsed file -> the detail text rendered under its name."""
+    """One parsed spell file -> the detail text rendered under its name."""
     parts = []
     if spell["level_line"]:
         parts.append(spell["level_line"])
@@ -291,29 +321,118 @@ def body_sections(body: str) -> dict:
     return sections
 
 
-def prose_sections(body: str) -> list:
-    """[(display title, text)] for the player-facing sections only — DM notes excluded."""
+def prose_sections(body: str) -> dict:
+    """{lowercased title: text} for the player-facing sections only — DM notes excluded."""
     sections = body_sections(body)
-    out = []
-    for title in PROSE_SECTIONS:
-        text = sections.get(title)
-        if text:
-            out.append((title.title().replace("Bonds", "bonds"), latin(text)))
+    return {t: latin(sections[t]) for t in PROSE_SECTIONS if sections.get(t)}
+
+
+def spell_list(meta: dict) -> dict:
+    """{'cantrips': [...], 'spells': [...], 'dc': ..., 'attack': ..., 'slots': {...}}
+    from either sheet shape (flat keys or the `spells:` dict)."""
+    out = {"cantrips": [], "spells": [], "dc": None, "attack": None, "slots": {}}
+    spells = meta.get("spells")
+    if isinstance(spells, dict):
+        out["cantrips"] = [str(s) for s in spells.get("cantrips") or []]
+        out["spells"] = [str(s) for s in spells.get("spells") or []
+                         ] + [str(s) for s in spells.get("prepared") or []]
+        out["dc"] = spells.get("dc")
+        out["attack"] = spells.get("attack")
+        out["slots"] = spells.get("slots") or {}
+    else:
+        out["cantrips"] = [str(s) for s in meta.get("cantrips") or []]
+        out["spells"] = [str(s) for s in meta.get("spells_prepared") or []]
+        # flat sheets carry spellcasting in a feature note: "spellcasting (WIS, DC 13, attack +5)"
+        for f in meta.get("features") or []:
+            m = re.match(r"^spellcasting\b.*?\((.*)\)\s*$", str(f), re.I)
+            if m:
+                dc = re.search(r"DC\s*(\d+)", m.group(1), re.I)
+                atk = re.search(r"attack\s*([+-]\d+)", m.group(1), re.I)
+                if dc:
+                    out["dc"] = int(dc.group(1))
+                if atk:
+                    out["attack"] = int(atk.group(1))
+    # de-dup, preserve order
+    for key in ("cantrips", "spells"):
+        seen, uniq = set(), []
+        for s in out[key]:
+            if s.lower() not in seen:
+                seen.add(s.lower())
+                uniq.append(s)
+        out[key] = uniq
     return out
 
 
-def attack_notes(atk: dict) -> str:
-    """'1d8+3 bludgeoning · versatile 1d10+3' — everything past name/bonus."""
-    parts = [str(atk.get("damage", "?"))]
-    for k, v in atk.items():
-        if k not in ("name", "bonus", "damage") and v not in (None, "", 0, False):
-            parts.append(f"{k} {v}")
-    return " · ".join(parts)
+def spellcasting_ability(meta: dict) -> str:
+    klass = str(meta.get("class", "")).strip().lower()
+    return SPELL_ABILITY_BY_CLASS.get(klass, "")
 
 
-# --------------------------------------------------------------- pdf building
+# --------------------------------------------------------------- pdf primitives
+
+def set_col(pdf, col: int):
+    """Move the cursor to a column's left edge (keeps current y)."""
+    pdf.set_xy(MARGIN + col * (COL_W + COL_GAP), pdf.get_y())
+
+
+def col_x(col: int) -> float:
+    return MARGIN + col * (COL_W + COL_GAP)
+
+
+def box(pdf, x, y, w, h):
+    pdf.rect(x, y, w, h)
+
+
+def labeled_box(pdf, x, y, w, h, label, value, value_size=BODY,
+                value_align="C", value_bold=True, y_label=2.6):
+    """Official-sheet style: tiny label in the top-left inside the border,
+    value below it (centered by default). Returns nothing; caller tracks y."""
+    box(pdf, x, y, w, h)
+    pdf.set_font("Helvetica", "", TINY)
+    pdf.set_xy(x + 0.8, y + y_label - 2.6)
+    pdf.cell(w - 1.6, 2.4, latin(label).upper(), align="L")
+    pdf.set_font("Helvetica", "B" if value_bold else "", value_size)
+    pdf.set_xy(x + 0.8, y + y_label)
+    pdf.cell(w - 1.6, h - y_label, latin(str(value)), align=value_align)
+
+
+def titled_box(pdf, col, y, title, h):
+    """Bordered box with a small ALL-CAPS title strip; returns (y_content)."""
+    x = col_x(col)
+    box(pdf, x, y, COL_W, h)
+    pdf.set_font("Helvetica", "B", TINY)
+    pdf.set_xy(x + 1.2, y + 0.6)
+    pdf.cell(COL_W - 2.4, 2.6, latin(title).upper())
+    pdf.line(x + 1.2, y + 3.6, x + COL_W - 1.2, y + 3.6)
+    return y + 4.4
+
+
+def dot_rows(pdf, col, y, rows, row_h=3.8, size=SMALL, dot_col=4.5):
+    """'• Name   +5' rows inside the box the caller opened. Returns new y."""
+    x = col_x(col)
+    pdf.set_font("Helvetica", "", size)
+    for name, prof, value in rows:
+        pdf.set_xy(x + 1.2, y)
+        pdf.cell(dot_col, row_h, "•" if prof else "", align="C")
+        pdf.set_xy(x + 1.2 + dot_col, y)
+        pdf.cell(COL_W - 2.4 - dot_col - 10, row_h, latin(name))
+        pdf.set_xy(x + COL_W - 1.2 - 10, y)
+        pdf.cell(10, row_h, signed(value) if isinstance(value, int) else str(value),
+                 align="R")
+        y += row_h
+    return y
+
+
+def wrapped(pdf, x, y, w, text, size=SMALL, h=3.4, markdown=False) -> float:
+    """Multi-line text at explicit position; returns the new y."""
+    pdf.set_font("Helvetica", "", size)
+    pdf.set_xy(x, y)
+    pdf.multi_cell(w, h, text, markdown=markdown)
+    return pdf.get_y()
+
 
 def heading(pdf, title):
+    """Flowing-page section heading (details pages)."""
     pdf.ln(1.5)
     pdf.set_font("Helvetica", "B", 10)
     pdf.cell(0, 5, title.upper(), new_x="LMARGIN", new_y="NEXT")
@@ -322,61 +441,11 @@ def heading(pdf, title):
     pdf.ln(1.2)
 
 
-def subheading(pdf, title):
-    pdf.ln(0.6)
-    pdf.set_font("Helvetica", "BI", 9.5)
-    pdf.cell(0, 4.6, title, new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(0.4)
-
-
-def line(pdf, text, size=9, bold=False, h=4.6):
-    pdf.set_font("Helvetica", "B" if bold else "", size)
-    pdf.cell(0, h, text, new_x="LMARGIN", new_y="NEXT")
-
-
-def stat_box(pdf, label, value, x, y, w, h=15, value_size=11):
-    """Bordered label-over-value box at explicit (x, y); cursor untouched by caller's row."""
-    pdf.rect(x, y, w, h)
-    pdf.set_font("Helvetica", "", 9)
-    pdf.set_xy(x, y + 0.8)
-    pdf.cell(w, 4, label, align="C", new_x="LEFT", new_y="NEXT")
-    pdf.set_font("Helvetica", "B", value_size)
-    pdf.set_xy(x, y + 4.8)
-    pdf.cell(w, h - 4.8, value, align="C", new_x="LEFT", new_y="TOP")
-    pdf.set_xy(x, y)  # leave the cursor where the row started
-
-
-def attacks_table(pdf, attacks):
-    widths, heads = (62, 22, USABLE - 84), ("NAME", "BONUS", "DAMAGE / NOTES")
-    pdf.set_font("Helvetica", "B", 9)
-    for w, head in zip(widths, heads):
-        pdf.cell(w, 5.4, f" {head}" if head != "BONUS" else head, border=1,
-                 align="C" if head == "BONUS" else "L",
-                 new_x="RIGHT" if head != "DAMAGE / NOTES" else "LMARGIN",
-                 new_y="NEXT" if head == "DAMAGE / NOTES" else "TOP")
-    pdf.set_font("Helvetica", "", 9)
-    for atk in (a for a in attacks if isinstance(a, dict)):
-        bonus = atk.get("bonus", "")
-        bonus = signed(bonus) if isinstance(bonus, int) else str(bonus)
-        name = str(atk.get("name", "?"))
-        notes = attack_notes(atk)
-        # clip long cells to the column width (single-line table, phone-readable)
-        pdf.set_font("Helvetica", "", 9)
-        while pdf.get_string_width(name) > widths[0] - 4:
-            name = name[:-4] + "..."
-        while pdf.get_string_width(notes) > widths[2] - 4:
-            notes = notes[:-4] + "..."
-        pdf.cell(widths[0], 5.4, f" {name}", border=1, new_x="RIGHT", new_y="TOP")
-        pdf.cell(widths[1], 5.4, bonus, border=1, align="C", new_x="RIGHT", new_y="TOP")
-        pdf.cell(widths[2], 5.4, f" {notes}", border=1, new_x="LMARGIN", new_y="NEXT")
-
-
-def detail_block(pdf, name: str, label_note: str, detail: str, source: str):
-    """One spell/feature detail: bold name line, indented detail body,
-    right-aligned source tag. Detail None -> honest not-in-SRD note."""
+def detail_block(pdf, name: str, detail: str, source: str):
+    """One feature detail: bold name line, source tag, indented rule text."""
+    pdf.ln(0.5)
     pdf.set_font("Helvetica", "B", 9.5)
-    name_line = f"{name}" + (f" ({label_note})" if label_note else "")
-    pdf.cell(0, 4.6, name_line, new_x="LMARGIN", new_y="NEXT")
+    pdf.cell(0, 4.6, name, new_x="LMARGIN", new_y="NEXT")
     pdf.set_font("Helvetica", "I", 7)
     pdf.cell(0, 3.2, source, new_x="LMARGIN", new_y="NEXT")
     if detail:
@@ -394,179 +463,378 @@ def detail_block(pdf, name: str, label_note: str, detail: str, source: str):
     pdf.ln(0.8)
 
 
-def spell_list(meta: dict) -> dict:
-    """{'cantrips': [...], 'spells': [...], 'statline': str|None} from either
-    sheet shape (flat keys or the `spells:` dict)."""
-    out = {"cantrips": [], "spells": [], "statline": None}
-    spells = meta.get("spells")
-    if isinstance(spells, dict):
-        out["cantrips"] = [str(s) for s in spells.get("cantrips") or []]
-        out["spells"] = [str(s) for s in spells.get("spells") or []
-                         ] + [str(s) for s in spells.get("prepared") or []]
-        slots = spells.get("slots") or {}
-        slot_s = " · ".join(f"lvl {k} ×{v}" for k, v in slots.items()) if slots else "—"
-        atk = spells.get("attack")
-        out["statline"] = (f"DC {spells.get('dc', '—')} · spell attack "
-                           f"{signed(atk) if isinstance(atk, int) else atk or '—'}"
-                           f" · slots: {slot_s}")
-    else:
-        for key in CANTRIP_KEYS:
-            out["cantrips"] += [str(s) for s in meta.get(key) or []]
-        for key in SPELL_KEYS:
-            out["spells"] += [str(s) for s in meta.get(key) or []]
-    # de-dup, preserve order
-    for key in ("cantrips", "spells"):
-        seen, uniq = set(), []
-        for s in out[key]:
-            if s.lower() not in seen:
-                seen.add(s.lower())
-                uniq.append(s)
-        out[key] = uniq
-    return out
+# --------------------------------------------------------------- page 1
 
+def header(pdf, meta):
+    """Name + official-style identity boxes across the top. Returns start y."""
+    pdf.set_font("Helvetica", "B", 16)
+    pdf.cell(0, 7, latin(meta.get("name", "?")), new_x="LMARGIN", new_y="NEXT")
+    klass = str(meta.get("class", "?"))
+    if meta.get("archetype") or meta.get("domain"):
+        klass += f" ({meta.get('archetype') or meta.get('domain')})"
+    fields = [(f"{klass}", "class & level"),
+              (str(meta.get("background", "?")), "background"),
+              (str(meta.get("player", "?")), "player"),
+              (str(meta.get("race", "?")), "race"),
+              (str(meta.get("alignment", "?")), "alignment"),
+              (f"{meta.get('xp', '?')} ({meta.get('status', 'active')})", "xp / status")]
+    w = (USABLE_W - 5) / 6
+    y = pdf.get_y() + 0.8
+    for i, (value, label) in enumerate(fields):
+        labeled_box(pdf, MARGIN + i * (w + 1), y, w, 10.5, label, value,
+                    value_size=7.5, y_label=2.4)
+    return y + 12.5
+
+
+def abilities_column(pdf, meta, y):
+    """Left column: ability blocks, inspiration/proficiency, saves, skills,
+    passive perception, languages. Returns final y (for diagnostics)."""
+    prof = int(meta.get("proficiency_bonus", 0) or 0)
+    prof_skills = {str(s).lower() for s in meta.get("skills") or []}
+    prof_saves = {str(s).lower() for s in meta.get("saving_throws") or []}
+    scores = meta.get("abilities", {})
+
+    for i, key in enumerate(ABILITY_KEYS):
+        score = int(scores.get(key, 0))
+        x = col_x(0)
+        box(pdf, x, y, COL_W, 14)
+        pdf.set_font("Helvetica", "", TINY)
+        pdf.set_xy(x + 1, y + 0.5)
+        pdf.cell(COL_W - 13, 2.4, latin(ABILITY_TITLES[key]).upper())
+        pdf.set_font("Helvetica", "B", 12)
+        pdf.set_xy(x + 1, y + 3.2)
+        pdf.cell(COL_W - 13, 8, str(score), align="C")
+        # modifier sub-box on the right
+        box(pdf, x + COL_W - 12, y + 3.2, 11, 9)
+        pdf.set_font("Helvetica", "B", 9.5)
+        pdf.set_xy(x + COL_W - 12, y + 3.2)
+        pdf.cell(11, 9, signed(ability_mod(score)), align="C")
+        y += 15.2
+
+    # inspiration + proficiency
+    w2 = (COL_W - 1.5) / 2
+    labeled_box(pdf, col_x(0), y, w2, 9, "Inspiration", meta.get("inspiration", ""),
+                value_size=8)
+    labeled_box(pdf, col_x(0) + w2 + 1.5, y, w2, 9, "Proficiency bonus",
+                signed(prof), value_size=8)
+    y += 11
+
+    # saving throws box
+    y2 = titled_box(pdf, 0, y, "Saving throws", 4.4 + 6 * 3.8 + 2)
+    rows = [(key.upper(), key in prof_saves, ability_mod(int(scores.get(key, 0))) + (prof if key in prof_saves else 0))
+            for key in ABILITY_KEYS]
+    y = dot_rows(pdf, 0, y2, rows) + 2
+
+    # skills box
+    y2 = titled_box(pdf, 0, y, "Skills", 4.4 + len(SKILLS) * 3.8 + 2)
+    rows = [(name, name.lower() in prof_skills,
+             ability_mod(int(scores.get(ab, 0))) + (prof if name.lower() in prof_skills else 0))
+            for name, ab in SKILLS]
+    y = dot_rows(pdf, 0, y2, rows) + 2
+
+    senses = meta.get("senses") or {}
+    pp = senses.get("passive_perception", "?")
+    y2 = titled_box(pdf, 0, y, "Passive perception", 4.4 + 6 + 2)
+    pdf.set_font("Helvetica", "B", BODY)
+    pdf.set_xy(col_x(0) + 1.2, y2)
+    pdf.cell(COL_W - 2.4, 6, str(pp), align="C")
+    y += 12.6
+
+    langs = meta.get("languages") or []
+    dv = senses.get("darkvision")
+    extra = f" · darkvision {dv} ft" if dv else ""
+    y2 = titled_box(pdf, 0, y, "Languages & senses", 4.4 + 6 + 2)
+    pdf.set_font("Helvetica", "", SMALL)
+    pdf.set_xy(col_x(0) + 1.2, y2)
+    pdf.multi_cell(COL_W - 2.4, 3.4,
+                   latin(", ".join(langs) if langs else "—") + latin(extra))
+    return pdf.get_y() + 2
+
+
+def combat_column(pdf, meta, y):
+    """Middle column: AC/init/speed, HP, hit dice + death saves, attacks,
+    equipment & coin. Returns final y."""
+    hp = meta.get("hp", {}) if isinstance(meta.get("hp"), dict) else {}
+    hd = meta.get("hit_dice", {}) if isinstance(meta.get("hit_dice"), dict) else {}
+    ds = meta.get("deathsaves", {}) if isinstance(meta.get("deathsaves"), dict) else {}
+
+    w3 = (COL_W - 2 * 1.5) / 3
+    for i, (label, value) in enumerate(
+            (("Armor class", meta.get("ac", "?")),
+             ("Initiative", signed(int(meta.get("initiative_mod", 0) or 0))),
+             ("Speed", f"{meta.get('speed', '?')} ft"))):
+        labeled_box(pdf, col_x(1) + i * (w3 + 1.5), y, w3, 10, label, value,
+                    value_size=9)
+    y += 12
+
+    labeled_box(pdf, col_x(1), y, w3, 12, "Hit points",
+                f"{hp.get('current', '?')}/{hp.get('max', '?')}", value_size=9)
+    labeled_box(pdf, col_x(1) + w3 + 1.5, y, COL_W - w3 - 1.5, 12, "Temp hit points",
+                f"+{hp.get('temp', 0)}" if hp.get("temp") else "—", value_size=9)
+    y += 14
+
+    # hit dice + death saves box
+    y2 = titled_box(pdf, 1, y, "Hit dice & death saves", 4.4 + 14 + 2)
+    pdf.set_font("Helvetica", "", SMALL)
+    pdf.set_xy(col_x(1) + 1.2, y2)
+    pdf.cell(COL_W - 2.4, 3.6, f"Total: {hd.get('total', '?')} × "
+                               f"{hd.get('die', '?')} — remaining: "
+                               f"{hd.get('remaining', '?')}")
+    y2 += 4
+    pdf.set_xy(col_x(1) + 1.2, y2)
+    pdf.cell(COL_W - 2.4, 3.6, "Death saves: "
+                               f"{ds.get('successes', 0)} success / "
+                               f"{ds.get('failures', 0)} failure")
+    y += 21
+
+    # attacks box
+    attacks = [a for a in (meta.get("attacks") or []) if isinstance(a, dict)]
+    rows_h = max(len(attacks), 2) * 6.2 + 6
+    y2 = titled_box(pdf, 1, y, "Attacks", rows_h)
+    widths = (26, 9, COL_W - 35 - 2.4)
+    pdf.set_font("Helvetica", "B", TINY)
+    pdf.set_xy(col_x(1) + 1.2, y2)
+    for wdt, head in zip(widths, ("NAME", "BONUS", "DAMAGE / NOTES")):
+        pdf.cell(wdt, 3, head)
+    y2 += 3.4
+    pdf.set_font("Helvetica", "", SMALL)
+    for atk in attacks:
+        name = str(atk.get("name", "?"))
+        bonus = atk.get("bonus", "")
+        bonus = signed(bonus) if isinstance(bonus, int) else str(bonus)
+        notes = attack_notes(atk)
+        while pdf.get_string_width(name) > widths[0] - 1:
+            name = name[:-4] + "..."
+        while pdf.get_string_width(notes) > widths[2] - 1:
+            notes = notes[:-4] + "..."
+        pdf.set_xy(col_x(1) + 1.2, y2)
+        pdf.cell(widths[0], 6, name)
+        pdf.cell(widths[1], 6, bonus, align="C")
+        pdf.cell(widths[2], 6, notes)
+        y2 += 6.2
+    y = max(y2, y + rows_h) + 2.5
+
+    # equipment + coin box
+    equip = meta.get("equipment") or []
+    coin = meta.get("coin") or {}
+    coin_items = []
+    if isinstance(coin, dict):
+        order = ["pp", "gp", "sp", "cp"]
+        coin_items = [f"{coin[k]} {k}" for k in order if coin.get(k)]
+        coin_items += [f"{v} {k}" for k, v in coin.items() if k not in order and v]
+    est = 4.4 + (len(equip) + bool(coin_items)) * 3.4 + 4
+    y2 = titled_box(pdf, 1, y, "Equipment & coin", est)
+    pdf.set_font("Helvetica", "", SMALL)
+    for item in equip:
+        pdf.set_xy(col_x(1) + 1.2, y2)
+        pdf.cell(COL_W - 2.4, 3.4, latin(f"• {item}"))
+        y2 += 3.4
+    if coin_items:
+        pdf.set_xy(col_x(1) + 1.2, y2)
+        pdf.multi_cell(COL_W - 2.4, 3.4, latin("Coin: " + " · ".join(coin_items)))
+        y2 = pdf.get_y()
+    return max(y2 + 2, y + est)
+
+
+def traits_column(pdf, meta, body_prose: dict, y):
+    """Right column: appearance, personality & bonds, features & traits list.
+    Returns final y."""
+    y = prose_box(pdf, 2, y, "Appearance", body_prose.get("appearance", ""))
+    y = prose_box(pdf, 2, y, "Personality & bonds", body_prose.get("personality & bonds", "")) \
+        if body_prose.get("personality & bonds") else y
+    feats = [str(f) for f in (meta.get("features") or [])]
+    if feats:
+        est = 4.4 + len(feats) * 6.4 + 2
+        y2 = titled_box(pdf, 2, y, "Features & traits (details inside)", est)
+        pdf.set_font("Helvetica", "", SMALL)
+        for f in feats:
+            while pdf.get_string_width(f) > COL_W - 4:
+                f = f[:-4] + "..."
+            pdf.set_xy(col_x(2) + 1.2, y2)
+            pdf.cell(COL_W - 2.4, 6.4, f"• {f}")
+            y2 += 6.4
+        y = y2 + 2
+    return y
+
+
+def prose_box(pdf, col, y, title, text):
+    """Bordered box with a title and wrapped prose; grows with content.
+    Returns new y (guard: stops at BOTTOM)."""
+    if not text:
+        return y
+    w = COL_W - 2.4
+    pdf.set_font("Helvetica", "", SMALL)
+    # estimate height so the border can be drawn first
+    lines = 0
+    for para in text.split("\n"):
+        lines += max(1, -(-pdf.get_string_width(latin(para)) // (w - 1)))
+        lines += 0.3
+    h = 4.4 + max(lines, 1) * 3.4 + 2
+    h = min(h, BOTTOM - 4 - y)
+    y2 = titled_box(pdf, col, y, title, h)
+    # fpdf2 markdown knows __bold__, not single-asterisk italics
+    text = re.sub(r"(?<!\*)\*(?!\*)([^*\n]+)\*(?!\*)", r"__\1__", text)
+    pdf.set_xy(col_x(col) + 1.2, y2)
+    pdf.multi_cell(w, 3.4, text, markdown=True)
+    return max(pdf.get_y() + 2, y + h)
+
+
+def attack_notes(atk: dict) -> str:
+    """'1d8+3 bludgeoning · versatile 1d10+3' — everything past name/bonus."""
+    parts = [str(atk.get("damage", "?"))]
+    for k, v in atk.items():
+        if k not in ("name", "bonus", "damage") and v not in (None, "", 0, False):
+            parts.append(f"{k} {v}")
+    return " · ".join(parts)
+
+
+def render_page1(pdf, meta, body_prose):
+    pdf.add_page()
+    pdf.set_auto_page_break(False)  # explicit 3-column layout; no auto breaks
+    pdf.set_line_width(0.2)
+    y_start = header(pdf, meta)
+    y = {0: y_start, 1: y_start, 2: y_start}
+    y[0] = abilities_column(pdf, meta, y[0])
+    y[1] = combat_column(pdf, meta, y[1])
+    y[2] = traits_column(pdf, meta, body_prose, y[2])
+    overflow = [f"col{i}:{v:.0f}" for i, v in y.items() if v > BOTTOM]
+    if overflow:
+        print(f"warning: page 1 columns tight ({', '.join(overflow)}; "
+              f"limit {BOTTOM:.0f}) — check the PDF", file=sys.stderr)
+    return max(y.values())
+
+
+# --------------------------------------------------------------- spell page
+
+def render_spells(pdf, meta, index):
+    """Official-style spellcasting page(s): stat boxes, slots, spell table
+    with a compact description under each entry. Returns pages used."""
+    lists = spell_list(meta)
+    if not (lists["cantrips"] or lists["spells"]):
+        return 0
+    pdf.add_page()
+    pdf.set_auto_page_break(True, margin=MARGIN)
+    pdf.set_line_width(0.2)
+
+    pdf.set_font("Helvetica", "B", 13)
+    pdf.cell(0, 7, "Spellcasting", new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(1)
+
+    ability = spellcasting_ability(meta)
+    boxes = [("Spellcasting class", str(meta.get("class", "?")).title()),
+             ("Spellcasting level", str(meta.get("level", "?"))),
+             ("Spellcasting ability", ability or "?"),
+             ("Spell save DC", lists["dc"] if lists["dc"] is not None else "—"),
+             ("Spell attack bonus",
+              signed(lists["attack"]) if isinstance(lists["attack"], int) else "—")]
+    w = (USABLE_W - 4 * 1.5) / 5
+    y = pdf.get_y()
+    for i, (label, value) in enumerate(boxes):
+        labeled_box(pdf, MARGIN + i * (w + 1.5), y, w, 10.5, label, value,
+                    value_size=9)
+    y += 12.5
+
+    if lists["slots"]:
+        slot_items = sorted(lists["slots"].items(), key=lambda kv: int(kv[0]))
+        w = (USABLE_W - (len(slot_items) - 1) * 1.5) / len(slot_items)
+        for i, (lvl, total) in enumerate(slot_items):
+            labeled_box(pdf, MARGIN + i * (w + 1.5), y, w, 10.5,
+                        f"Slot level {lvl}", f"{total} slots", value_size=9)
+        y += 12.5
+    else:
+        pdf.set_font("Helvetica", "I", SMALL)
+        pdf.set_xy(MARGIN, y)
+        pdf.cell(0, 4, "(spell slots not recorded on this sheet)", new_x="LMARGIN", new_y="NEXT")
+        y += 5.5
+
+    pdf.set_y(y)
+    spell_table(pdf, lists["cantrips"], "Cantrips", index)
+    spell_table(pdf, lists["spells"], "Spells", index)
+    return pdf.pages_count
+
+
+def spell_table(pdf, names: list, title: str, index: dict):
+    """One spell group in official columns; description line under each row."""
+    if not names:
+        return
+    pdf.ln(1)
+    pdf.set_font("Helvetica", "BI", 9.5)
+    pdf.cell(0, 4.6, title, new_x="LMARGIN", new_y="NEXT")
+    pdf.ln(0.5)
+    widths = (52, 26, 30, 22, USABLE_W - 130)
+    heads = ("NAME", "CASTING TIME", "RANGE", "COMPONENTS", "DURATION")
+    pdf.set_font("Helvetica", "B", TINY)
+    for wdt, head in zip(widths, heads):
+        pdf.cell(wdt, 4, f" {head}", border=1,
+                 new_x="RIGHT" if head != "DURATION" else "LMARGIN",
+                 new_y="NEXT" if head == "DURATION" else "TOP")
+    pdf.set_font("Helvetica", "", SMALL)
+    unresolved = []
+    for name in names:
+        hit = resolve_spell(index, name)
+        if not hit:
+            unresolved.append(name)
+        spell = parse_spell_file(hit[1]) if hit else None
+        m = spell_meta_dict(spell) if spell else {}
+        row = [name if hit else f"{name} *",
+               m.get("casting_time", "—"), m.get("range", "—"),
+               m.get("components", "—"), m.get("duration", "—")]
+        pdf.set_font("Helvetica", "B", SMALL)
+        pdf.cell(widths[0], 5, f" {latin(row[0])}", border=1,
+                 new_x="RIGHT", new_y="TOP")
+        pdf.set_font("Helvetica", "", SMALL)
+        for wdt, val in zip(widths[1:], row[1:]):
+            val = latin(str(val))
+            while pdf.get_string_width(val) > wdt - 2:
+                val = val[:-4] + "..."
+            pdf.cell(wdt, 5, f" {val}", border=1,
+                     new_x="RIGHT" if wdt != widths[-1] else "LMARGIN",
+                     new_y="NEXT" if wdt == widths[-1] else "TOP")
+        if spell and spell["description"]:
+            pdf.set_font("Helvetica", "", 7.2)
+            pdf.multi_cell(0, 3.1, latin(spell["description"]))
+            pdf.ln(0.6)
+        else:
+            pdf.ln(0.8)
+    if unresolved:
+        pdf.set_font("Helvetica", "I", TINY)
+        pdf.cell(0, 3, "* not resolved in the vendored SRD — details on the sheet only",
+                 new_x="LMARGIN", new_y="NEXT")
+
+
+# --------------------------------------------------------------- details pages
+
+def render_details(pdf, meta, index):
+    """Feature/ability detail pages: every feature with its full SRD text."""
+    feats = [str(f) for f in (meta.get("features") or [])]
+    if not feats:
+        return 0
+    pdf.add_page()
+    pdf.set_auto_page_break(True, margin=MARGIN)
+    pdf.set_line_width(0.2)
+    heading(pdf, "Features & abilities — details")
+    for f in feats:
+        label, detail, source = feature_detail(f, meta, index)
+        detail_block(pdf, latin(label), detail, source)
+    return pdf.pages_count
+
+
+# --------------------------------------------------------------- render
 
 def render(meta, body, out_path: Path) -> int:
     index = load_rules_index()
     pdf = FPDF(orientation="P", unit="mm", format="A4")
     pdf.core_fonts_encoding = "cp1252"  # core fonts: cover — ’ “ ” etc., latin() covers the rest
     pdf.set_margins(MARGIN, MARGIN, MARGIN)
-    pdf.set_auto_page_break(True, margin=10)
     pdf.set_text_color(0, 0, 0)
     pdf.set_draw_color(0, 0, 0)
-    pdf.add_page()
-    pdf.set_line_width(0.2)
     pdf.set_title(f"{meta.get('name', 'Character')} — character sheet")
 
-    # header: name + identity line + xp/status line, thin rule under
-    pdf.set_font("Helvetica", "B", 17)
-    pdf.cell(0, 9, latin(meta.get("name", "?")), new_x="LMARGIN", new_y="NEXT")
-    klass = str(meta.get("class", "?"))
-    if meta.get("archetype") or meta.get("domain"):
-        klass += f" ({meta.get('archetype') or meta.get('domain')})"
-    sub = " · ".join(str(x) for x in (meta.get("race"), klass, f"level {meta.get('level', '?')}",
-                                      meta.get("background"), meta.get("alignment")) if x)
-    line(pdf, sub, size=9.5)
-    line(pdf, f"Status: {meta.get('status', '?')} · XP {meta.get('xp', '?')}", size=9)
-    pdf.ln(0.8)
-    pdf.set_line_width(0.35)
-    pdf.line(MARGIN, pdf.get_y(), PAGE_W - MARGIN, pdf.get_y())
-    pdf.set_line_width(0.2)
-    pdf.ln(2)
-
-    # six-ability block
-    gap, w, h = 1.0, (USABLE - 5) / 6, 18
-    y0 = pdf.get_y()
-    for i, key in enumerate(ABILITY_KEYS):
-        score = int(meta.get("abilities", {}).get(key, 0))
-        stat_box(pdf, key.upper(), str(score), MARGIN + i * (w + gap), y0, w, h,
-                 value_size=13)
-    pdf.set_xy(MARGIN, y0 + h)
-    pdf.set_font("Helvetica", "", 9)
-    pdf.cell(0, 4, "modifiers: " + "  ".join(
-        f"{k.upper()} {signed(ability_mod(meta.get('abilities', {}).get(k, 0)))}"
-        for k in ABILITY_KEYS), new_x="LMARGIN", new_y="NEXT")
-    pdf.ln(1.5)
-
-    # combat stats block
-    hp = meta.get("hp", {}) if isinstance(meta.get("hp"), dict) else {}
-    hp_v = f"{hp.get('current', '?')}/{hp.get('max', '?')}"
-    if hp.get("temp"):
-        hp_v += f" (+{hp['temp']})"
-    hd = meta.get("hit_dice", {}) if isinstance(meta.get("hit_dice"), dict) else {}
-    ds = meta.get("deathsaves", {}) if isinstance(meta.get("deathsaves"), dict) else {}
-    boxes = [("AC", meta.get("ac", "?")), ("HP", hp_v),
-             ("SPEED", meta.get("speed", "?")),
-             ("INIT", signed(meta["initiative_mod"]) if "initiative_mod" in meta else "?"),
-             ("PROF", signed(meta["proficiency_bonus"]) if "proficiency_bonus" in meta else "?"),
-             ("HIT DICE", f"{hd.get('remaining', '?')}/{hd.get('total', '?')} {hd.get('die', '')}".strip()),
-             ("DEATH SAVES", f"{ds.get('successes', '?')} ok / {ds.get('failures', '?')} fail")]
-    gap, w, h = 1.0, (USABLE - 6) / 7, 13
-    y0 = pdf.get_y()
-    for i, (label, value) in enumerate(boxes):
-        stat_box(pdf, label, latin(str(value)), MARGIN + i * (w + gap), y0, w, h,
-                 value_size=10)
-    conds = meta.get("conditions") or []
-    pdf.set_xy(MARGIN, y0 + h)
-    line(pdf, "Conditions: " + (", ".join(str(c) for c in conds) if conds else "none"))
-    pdf.ln(1.5)
-
-    # attacks table
-    heading(pdf, "Attacks")
-    attacks_table(pdf, meta.get("attacks") or [])
-    pdf.ln(1.5)
-
-    # spells & cantrips — every entry with its full SRD detail block
-    lists = spell_list(meta)
-    if lists["cantrips"] or lists["spells"]:
-        heading(pdf, "Spells & cantrips")
-        if lists["statline"]:
-            line(pdf, latin(lists["statline"]))
-            pdf.ln(0.6)
-        if lists["cantrips"]:
-            subheading(pdf, "Cantrips")
-            for s in lists["cantrips"]:
-                hit = resolve_spell(index, s)
-                if hit:
-                    detail_block(pdf, hit[0], "cantrip",
-                                 _format_spell(parse_spell_file(hit[1])),
-                                 "SRD: " + str(hit[1].relative_to(RULES / "srd-5.1")))
-                else:
-                    detail_block(pdf, s, "", None,
-                                 "not resolved in the vendored SRD")
-        if lists["spells"]:
-            subheading(pdf, "Spells")
-            for s in lists["spells"]:
-                hit = resolve_spell(index, s)
-                if hit:
-                    detail_block(pdf, hit[0], "",
-                                 _format_spell(parse_spell_file(hit[1])),
-                                 "SRD: " + str(hit[1].relative_to(RULES / "srd-5.1")))
-                else:
-                    detail_block(pdf, s, "", None,
-                                 "not resolved in the vendored SRD")
-        pdf.ln(1)
-
-    # features & abilities — every entry with its SRD detail block
-    feats = meta.get("features") or []
-    if feats:
-        heading(pdf, "Features & abilities")
-        for f in feats:
-            label, detail, source = feature_detail(str(f), meta, index)
-            detail_block(pdf, latin(label), "", detail, source)
-        pdf.ln(1)
-
-    # saving throws / skills / senses
-    heading(pdf, "Proficiencies & senses")
-    saves = meta.get("saving_throws") or []
-    line(pdf, "Saving throws: " + (", ".join(str(s).upper() for s in saves) if saves else "—"))
-    skills = meta.get("skills") or []
-    line(pdf, "Skills: " + (", ".join(str(s) for s in skills) if skills else "—"))
-    senses = meta.get("senses") or {}
-    if isinstance(senses, dict):
-        line(pdf, "Senses: " + (", ".join(f"{k.replace('_', ' ')} {v}"
-                                          for k, v in senses.items()) or "—"))
-    pdf.ln(1.5)
-
-    # equipment + coin
-    heading(pdf, "Equipment & coin")
-    equip = meta.get("equipment") or []
-    line(pdf, ", ".join(str(e) for e in equip) if equip else "—")
-    coin = meta.get("coin") or {}
-    if isinstance(coin, dict) and coin:
-        order = ["pp", "gp", "sp", "cp"]
-        items = [f"{coin[k]} {k}" for k in order if coin.get(k)]
-        items += [f"{v} {k}" for k, v in coin.items() if k not in order and v]
-        line(pdf, "Coin: " + " · ".join(items))
-    pdf.ln(1.5)
-
-    # player-facing prose only — "Notes for the DM" and other DM sections never render
-    for title, text in prose_sections(body):
-        heading(pdf, title)
-        pdf.set_font("Helvetica", "", 9)
-        # fpdf2 markdown knows __bold__-style emphasis, not single-asterisk italics
-        text = re.sub(r"(?<!\*)\*(?!\*)([^*\n]+)\*(?!\*)", r"__\1__", text)
-        pdf.multi_cell(0, 4.6, text, markdown=True)
-        pdf.ln(1)
+    body_prose = prose_sections(body)
+    render_page1(pdf, meta, body_prose)
+    pages = 1
+    pages = max(pages, render_spells(pdf, meta, index))
+    pages = max(pages, render_details(pdf, meta, index))
 
     pdf.output(str(out_path))
     return pdf.pages_count
