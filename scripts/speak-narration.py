@@ -17,7 +17,8 @@ the /setup skill). The game is fully playable without it. Usage:
 
 Defaults: campaign = active (`ledger/LEDGER.md`), voice = `DM_TTS_VOICE` from
 `.env.local` or the built-in narrator default, provider = `gemini`. One clip
-per invocation — one narration block per call.
+per invocation — one narration block per call. Narration text that starts
+with `-` is read as a flag; pass such text via `--stdin`.
 
 Provider seam (keep it swappable — binding decision, issue #15): TTS provider
 knowledge lives ONLY in the `PROVIDERS` registry below. Each entry maps a
@@ -25,9 +26,13 @@ provider id to its argv builder (pure function: text/output/voice/style in,
 command list out) and the `.env.local` keys it needs. Adding a provider later
 is one dict entry — no changes to env loading, path resolution, or error
 handling. The generic `generate()` below never mentions a provider by name.
+Text is always passed to the provider AFTER a `--` separator so narration can
+never be mistaken for a provider flag.
 
 Failure discipline: any problem (missing CLI/key, rate limit, network, bad
-usage) → one clear line on stderr, exit 1. Never corrupts play: the DM keeps
+usage) → one clear line on stderr, exit 1. Provider stderr is NEVER echoed
+verbatim (it could carry secrets in principle); failures are reported as a
+recognized category or a bare exit code. Never corrupts play: the DM keeps
 playing in text and reports the failure in one line.
 
 Exit codes: 0 = clip written, 1 = error.
@@ -38,6 +43,7 @@ import subprocess
 import sys
 import time
 from pathlib import Path
+from typing import Optional
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _ledger  # noqa: E402
@@ -52,12 +58,13 @@ CLIP_TIMEOUT_S = 180
 
 # --------------------------------------------------------------- provider seam
 
-def gemini_cmd(text: str, out_path: Path, voice: str, style: str | None) -> list:
-    """argv for one gemini-api tts call (writes out_path, prints only the path)."""
-    argv = ["gemini-api", "tts", text, "--voice", voice, "--out", str(out_path)]
+def gemini_cmd(text: str, out_path: Path, voice: str, style: Optional[str]) -> list:
+    """argv for one gemini-api tts call (writes out_path, prints only the path).
+    `--` before the text: narration is never parsed as a provider flag."""
+    argv = ["gemini-api", "tts", "--voice", voice, "--out", str(out_path)]
     if style:
         argv += ["--style", style]
-    return argv
+    return argv + ["--", text]
 
 
 # Registry is the ONLY provider knowledge in this script (see module docstring).
@@ -69,12 +76,16 @@ PROVIDERS = {
 # --------------------------------------------------------------- env loading
 
 def _clean_env_value(value: str) -> str:
-    """Strip surrounding quotes and a trailing ' # comment' outside quotes."""
+    """Strip surrounding quotes; a trailing ' # comment' applies only to
+    UNQUOTED values (a quoted value's comment after the closing quote is
+    also stripped)."""
     value = value.strip()
+    if len(value) >= 2 and value[0] in "\"'":
+        end = value.find(value[0], 1)
+        if end != -1:
+            return value[1:end]  # inside the closing quote
     if " #" in value:
         value = value.split(" #", 1)[0].rstrip()
-    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
-        value = value[1:-1]
     return value
 
 
@@ -98,10 +109,9 @@ def load_env_file(path: Path) -> dict:
 # --------------------------------------------------------------- path helpers
 
 def media_dir(campaign: str) -> Path:
-    """Per-campaign clips dir, created on demand (shared convention with #16)."""
-    d = _ledger.LEDGER / "campaigns" / campaign / "dm-media"
-    d.mkdir(parents=True, exist_ok=True)
-    return d
+    """Per-campaign clips dir (shared convention with #16). Pure path helper —
+    creation happens in resolve_clip_path, which is the documented entry."""
+    return _ledger.LEDGER / "campaigns" / campaign / "dm-media"
 
 
 def safe_name(name: str) -> str:
@@ -110,24 +120,34 @@ def safe_name(name: str) -> str:
     return slug[:64] or "clip"
 
 
-def resolve_clip_path(campaign: str, name: str | None) -> Path:
-    """One clip per invocation: explicit --name or a timestamped default."""
+def resolve_clip_path(campaign: str, name: Optional[str]) -> Path:
+    """One clip per invocation: explicit --name or a timestamped default.
+    Creates the campaign's dm-media/ dir on demand."""
     base = safe_name(name) if name else f"tts-{int(time.time() * 1000)}"
-    return media_dir(campaign) / f"{base}.wav"
+    d = media_dir(campaign)
+    d.mkdir(parents=True, exist_ok=True)
+    return d / f"{base}.wav"
 
 
 # --------------------------------------------------------------- generation
 
 def generate(text: str, out_path: Path, *, provider: str, voice: str,
-             style: str | None = None, env_file: Path = ENV_FILE) -> Path:
+             style: Optional[str] = None,
+             env_values: Optional[dict] = None) -> Path:
     """Run one TTS call; return out_path. Raises VoiceError on ANY failure.
-    No provider/network knowledge outside the PROVIDERS lookup."""
+    `env_values` is the pre-loaded .env.local mapping (main loads it once and
+    passes it). No provider knowledge outside the PROVIDERS lookup; only the
+    provider's declared env keys are handed to its subprocess."""
     if not text.strip():
         raise VoiceError("empty narration text — nothing to speak")
     spec = PROVIDERS.get(provider)
     if spec is None:
         raise VoiceError(f"unknown provider '{provider}' — known: {', '.join(sorted(PROVIDERS))}")
-    env = {**os.environ, **load_env_file(env_file)}
+    if env_values is None:
+        env_values = load_env_file(ENV_FILE)
+    env = {**os.environ}
+    for key in spec["env_keys"]:
+        env[key] = env_values.get(key, "")
     missing = [k for k in spec["env_keys"] if not env.get(k)]
     if missing:
         raise VoiceError(
@@ -143,12 +163,24 @@ def generate(text: str, out_path: Path, *, provider: str, voice: str,
     except subprocess.TimeoutExpired:
         raise VoiceError(f"provider timed out after {CLIP_TIMEOUT_S}s — clip aborted") from None
     if proc.returncode != 0:
-        detail = (proc.stderr or proc.stdout or "").strip().splitlines()
-        tail = f" — {detail[-1]}" if detail else ""
-        raise VoiceError(f"provider '{provider}' failed (exit {proc.returncode}){tail}")
+        raise VoiceError(f"provider '{provider}' failed "
+                         f"({provider_failure_category(proc)})")
     if not out_path.is_file():
         raise VoiceError(f"provider reported success but wrote no file at {out_path}")
     return out_path
+
+
+def provider_failure_category(proc) -> str:
+    """Map a failed provider run to a safe category string. Raw provider
+    stderr/stdout is deliberately NOT echoed — it could carry secrets."""
+    blob = f"{proc.stderr or ''} {proc.stdout or ''}".lower()
+    if "rate limit" in blob or "429" in blob or "resource_exhausted" in blob:
+        return "rate limited — try again shortly"
+    if "quota" in blob:
+        return "quota exceeded"
+    if "api key" in blob or "unauthenticated" in blob or "401" in blob or "403" in blob:
+        return "authentication problem — check GEMINI_API_KEY in .env.local"
+    return f"exit {proc.returncode}"
 
 
 class VoiceError(Exception):
@@ -158,12 +190,16 @@ class VoiceError(Exception):
 # --------------------------------------------------------------- cli
 
 VALUE_FLAGS = {"--campaign", "--voice", "--style", "--name", "--provider"}
+BARE_FLAGS = {"--stdin", "--help"}
 
 
 def parse_args(args: list) -> tuple:
     """Split argv into (positional list, {flag: value}). Unknown --flags are
-    rejected; values are never validated here (providers own their semantics)."""
+    rejected loudly; values are never validated here (providers own their
+    semantics). Narration starting with '-' cannot be passed positionally —
+    use --stdin for that."""
     positional, flags, i = [], {}, 0
+    known = VALUE_FLAGS | BARE_FLAGS
     while i < len(args):
         a = args[i]
         if a in VALUE_FLAGS:
@@ -171,9 +207,11 @@ def parse_args(args: list) -> tuple:
                 raise VoiceError(f"{a} needs a value")
             flags[a] = args[i + 1]
             i += 2
-        elif a.startswith("--") or a == "-h":
+        elif a in BARE_FLAGS:
             flags[a] = True
             i += 1
+        elif a.startswith("-"):
+            raise VoiceError(f"unknown flag '{a}' — see --help")
         else:
             positional.append(a)
             i += 1
@@ -188,7 +226,7 @@ def main() -> int:
         print(f"voice error: {exc}", file=sys.stderr)
         return 1
 
-    if flags.get("--help") or flags.get("-h"):
+    if flags.get("--help"):
         print(__doc__)
         return 0
 
@@ -196,7 +234,7 @@ def main() -> int:
     if flags.get("--stdin") or (not positional and not sys.stdin.isatty()):
         text = sys.stdin.read()
     elif positional:
-        text = positional[0]
+        text = " ".join(positional)
     else:
         print("usage: python3 scripts/speak-narration.py \"<narration text>\" "
               "[--campaign slug] [--voice NAME] [--style \"...\"] [--name clip] "
@@ -204,17 +242,22 @@ def main() -> int:
         return 1
 
     provider = flags.get("--provider") or DEFAULT_PROVIDER
-    campaign = flags.get("--campaign") or _ledger.active_campaign()
+    try:
+        campaign = flags.get("--campaign") or _ledger.active_campaign()
+    except SystemExit as exc:
+        print(f"voice error: {exc}", file=sys.stderr)
+        return 1
     if campaign not in {c for c, _ in _ledger.campaigns()}:
         print(f"voice error: no campaign '{campaign}' — run scripts/list-campaigns.py",
               file=sys.stderr)
         return 1
-    env = load_env_file(ENV_FILE)
-    voice = flags.get("--voice") or env.get(VOICE_ENV_KEY) or DEFAULT_VOICE
+    env_values = load_env_file(ENV_FILE)
+    voice = flags.get("--voice") or env_values.get(VOICE_ENV_KEY) or DEFAULT_VOICE
     style = flags.get("--style")
     out_path = resolve_clip_path(campaign, flags.get("--name"))
     try:
-        generate(text, out_path, provider=provider, voice=voice, style=style)
+        generate(text, out_path, provider=provider, voice=voice, style=style,
+                 env_values=env_values)
     except VoiceError as exc:
         print(f"voice error: {exc}", file=sys.stderr)
         return 1
