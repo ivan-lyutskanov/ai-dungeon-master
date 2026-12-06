@@ -49,7 +49,7 @@ writing anything. Nothing installs silently, ever.
 |---|---|---|
 | PDF character sheets | one-page player-facing PDF per character | `fpdf2` (pip, into a project `.venv/` the agent creates on your yes) |
 | DM voice (TTS) | spoken narration & NPC dialogue via `scripts/speak-narration.py` | `gemini-api` CLI on PATH + your Gemini API key in `.env.local` |
-| Scene images | on-demand scene art via `scripts/draw-scene.py` | none — uses the free, keyless [Pollinations.ai](https://pollinations.ai) API |
+| Scene images | on-demand scene art via `scripts/draw-scene.py` | your Cloudflare account ID + API token in `.env.local` (Workers AI FLUX.1 [schnell]; free daily tier resets 00:00 UTC; failures degrade to a copyable prompt file) |
 
 **Where your API key goes:** the agent writes it to `.env.local` at the repo
 root (gitignored, never committed, never echoed). Prefer filling it in by
@@ -58,9 +58,11 @@ hand? `cp .env.example .env.local` and paste your key over the placeholder —
 into the chat when `/setup` asks for it by name; per-feature requirements and
 check commands live in `docs/setup/requirements-registry.md`. TTS uses the
 Gemini free tier (one `.wav` clip per narration block; the script prints the
-file path — playback is yours). Images cost nothing and need no key; media
-files land in the campaign's gitignored `dm-media/` dir and stay until you
-delete them.
+file path — playback is yours). Scene images use the Cloudflare Workers AI
+free daily tier (quota resets 00:00 UTC); the prompt for every scene is
+persisted first, so even without any setup you get a copyable
+`<scene>.prompt.txt` to paste into any image tool. Media files land in the
+campaign's gitignored `dm-media/` dir and stay until you delete them.
 
 ## The honor-system dice
 
