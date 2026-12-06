@@ -34,12 +34,13 @@ playing or answering rules questions.**
 | `scripts/rules-lookup.py "<name>"` | SRD lookup for BOTH personas; resolves PHB spell aliases; searches 5.1 tree + 5.2.1 backfill |
 | `scripts/validate-character.py [sheet]` | validate sheet frontmatter mechanics vs SRD (ability scores, recorded stat method, spell shortlist resolution) |
 | `scripts/export-character-sheet.py <character-slug> [campaign]` | one-page player-facing PDF sheet → `ledger/campaigns/<campaign>/exports/<slug>.pdf` (DM notes never rendered; optional feature — needs fpdf2 in `.venv/`, bootstrap via /setup) |
+| `scripts/speak-narration.py "<text>"` | one TTS voice clip per narration/dialogue block → `ledger/campaigns/<campaign>/dm-media/<clip>.wav`, prints the path (playback manual; opt-in via the dm-voice skill; optional feature — needs gemini-api CLI + GEMINI_API_KEY, bootstrap via /setup) |
 | `scripts/build-rules-index.py` | regenerate `rules/index/` after re-vendoring (maintenance only) |
 
 ## Skills (discover under `.agents/skills/<name>/SKILL.md`)
 
 `create-campaign` · `create-character` · `start-session` · `end-session` ·
-`feedback` · `ask-sage` · `setup`. Load the relevant SKILL.md before running
+`feedback` · `ask-sage` · `dm-voice` · `setup`. Load the relevant SKILL.md before running
 any of these workflows; each is a stub that points into the persona docs for
 detail. (`setup` is self-contained: it bootstraps optional features from
 `docs/setup/requirements-registry.md`, always asking before installing or
