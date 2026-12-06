@@ -16,9 +16,11 @@ rules of the game from `AGENTS.md` and the skills in `.agents/skills/`.
    skills under `.agents/skills/`.
 2. **Say "start a campaign"** (or "create a character", "ask the sage", …).
    The agent interviews you and runs the scripts — you never touch them.
-3. **Play.** Physical dice, honor system: roll your own d20s and call out the
-   faces; the agent logs every roll. A seed-reproducible digital fallback exists (deterministic with --seed)
-   for any roll on request.
+3. **Play.** Physical dice are the default, honor system: roll your own d20s
+   and call out the faces; the agent logs every roll. No dice at hand — at the
+   table or playing remotely? Just say so and the **DM rolls on your behalf**
+   with the digital roller. Every digital roll is logged and
+   seed-reproducible (deterministic with `--seed`), so nothing is fudged.
 
 Want a feel for it first? `ledger/campaigns/the-forgotten-shore/` is a worked
 example campaign — a wrecked merchant cog, false wrecking-lights, and a
@@ -62,8 +64,11 @@ delete them.
 
 Physical dice are the default: players roll and report faces, the DM logs them
 (`log "1d20+5" 14`), and the append-only `rolls.jsonl` in each campaign is the
-audit trail. Digital rolls (`roll "1d20+5"`) are seed-reproducible (with --seed) and on request —
-never fudged, never secret.
+audit trail. When there are no physical dice — the table ran out, or you're
+playing remotely — the **DM rolls on your behalf**: just ask, and every player
+roll goes through the same digital roller the DM uses for monsters. All
+digital rolls (`roll "1d20+5"`) are seed-reproducible (with `--seed`) and
+logged — never fudged, never secret.
 
 ## Attribution
 
