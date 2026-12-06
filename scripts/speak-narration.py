@@ -199,7 +199,6 @@ def parse_args(args: list) -> tuple:
     semantics). Narration starting with '-' cannot be passed positionally —
     use --stdin for that."""
     positional, flags, i = [], {}, 0
-    known = VALUE_FLAGS | BARE_FLAGS
     while i < len(args):
         a = args[i]
         if a in VALUE_FLAGS:
@@ -259,6 +258,10 @@ def main() -> int:
         generate(text, out_path, provider=provider, voice=voice, style=style,
                  env_values=env_values)
     except VoiceError as exc:
+        print(f"voice error: {exc}", file=sys.stderr)
+        return 1
+    except (OSError, ValueError) as exc:
+        # env/ledger reads and file writes must also fail as one line, not a traceback
         print(f"voice error: {exc}", file=sys.stderr)
         return 1
     print(out_path)  # the ONLY stdout: the clip path (playback is manual)
