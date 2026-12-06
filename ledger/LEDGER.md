@@ -1,5 +1,5 @@
 ---
-active_campaign: the-eleven-silent-days
+active_campaign: the-forgotten-shore
 updated: 2026-11-29
 ---
 
