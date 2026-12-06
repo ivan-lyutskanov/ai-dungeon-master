@@ -52,7 +52,9 @@ writing anything. Nothing installs silently, ever.
 | Scene images | on-demand scene art via `scripts/draw-scene.py` | none — uses the free, keyless [Pollinations.ai](https://pollinations.ai) API |
 
 **Where your API key goes:** the agent writes it to `.env.local` at the repo
-root (gitignored, never committed, never echoed). You only ever paste the key
+root (gitignored, never committed, never echoed). Prefer filling it in by
+hand? `cp .env.example .env.local` and paste your key over the placeholder —
+`.env.example` lists every optional key with comments. You only ever paste the key
 into the chat when `/setup` asks for it by name; per-feature requirements and
 check commands live in `docs/setup/requirements-registry.md`. TTS uses the
 Gemini free tier (one `.wav` clip per narration block; the script prints the
