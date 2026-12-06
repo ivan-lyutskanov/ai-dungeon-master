@@ -42,12 +42,13 @@ provider by name.
 
 Failure discipline mirrors #15: any problem (rate limit, network, bad usage) →
 one clear `image error: ...` line on stderr, exit 1, never breaks play. Before
-that, HTTP/timeout failures retry transparently (RETRY_MAX tries spaced
-RETRY_WAIT_S apart — the anonymous tier throttles ~1 req/15 s). When every try
-fails, the script degrades gracefully: the ready-made Pollinations URL is the
-product, so it prints `image fallback: <url>` on STDOUT (the deliverable the
-DM hands to the host to open in a browser) followed by the `image error:` line
-on STDERR, and exits 1.
+that, transient fetch failures (throttling, 5xx, network/timeout, empty body)
+retry transparently (RETRY_MAX tries spaced RETRY_WAIT_S apart — the anonymous
+tier throttles ~1 req/15 s); deterministic 4xx client errors fail fast. When
+the fetch still fails, the script degrades gracefully: the ready-made
+Pollinations URL is the product, so it prints `image fallback: <url>` on STDOUT
+(the deliverable the DM hands to the host to open in a browser) followed by the
+`image error:` line on STDERR, and exits 1. Usage errors print no fallback URL.
 
 Exit codes: 0 = image file written and path printed; 1 = error (fallback URL
 may have been printed).
@@ -77,6 +78,7 @@ MIN_WIDTH = MIN_HEIGHT = 64
 RETRY_WAIT_S = 15     # anonymous tier throttles ~1 req/15 s — space retries out
 RETRY_MAX = 3         # total attempts: 1 initial + 2 spaced retries
 FETCH_TIMEOUT_S = 120
+MAX_PROMPT_CHARS = 1800  # keeps the GET url sane; Pollinations 4xxs longer ones
 
 
 class ImageError(Exception):
@@ -122,6 +124,12 @@ def compose_prompt(scene_text: str, theme: Optional[str]) -> str:
     """Full prompt = theme prefix + ', ' + scene text. theme None → the global
     DEFAULT_THEME; the theme words carry the visual style (decision #3)."""
     return f"{theme if theme is not None else DEFAULT_THEME}, {scene_text}"
+
+
+def _is_retryable_http(code: int) -> bool:
+    """Only throttling and server-side errors are worth a 15 s wait; 4xx client
+    errors are deterministic — fail fast into the fallback."""
+    return code == 429 or code >= 500
 
 
 def request_url(url: str, params: dict) -> str:
@@ -213,10 +221,13 @@ def _urlopen(request, timeout=None):
 def fetch_image(url: str, params: dict, *, tries: Optional[int] = None,
                 wait_s: int = RETRY_WAIT_S, timeout_s: int = FETCH_TIMEOUT_S,
                 urlopen=None) -> tuple:
-    """GET the image; return (body_bytes, content_type). HTTP/timeout failures
-    retry transparently, spaced `wait_s` apart (never sleeping after the last
-    try); on exhaustion raise ImageError with a safe category. `urlopen` is an
-    injection seam for tests; defaults to the real network boundary."""
+    """GET the image; return (body_bytes, content_type). Transient failures
+    (throttling, 5xx, network/timeout, empty body) retry transparently, spaced
+    `wait_s` apart (never sleeping after the last try); deterministic 4xx
+    client errors fail fast. On exhaustion raise ImageError with a safe
+    category AND a `fallback_url` attribute (the ready-made URL the host can
+    open in a browser). `urlopen` is an injection seam for tests; defaults to
+    the real network boundary."""
     tries = RETRY_MAX if tries is None else tries
     urlopen = _urlopen if urlopen is None else urlopen
     request = urllib.request.Request(request_url(url, params))
@@ -225,17 +236,25 @@ def fetch_image(url: str, params: dict, *, tries: Optional[int] = None,
         try:
             with urlopen(request, timeout=timeout_s) as resp:
                 content_type = resp.headers.get_content_type()
-                return resp.read(), content_type
+                body = resp.read()
+            if not body:
+                raise urllib.error.URLError("empty response body")
+            return body, content_type
         except (urllib.error.HTTPError, urllib.error.URLError,
                 TimeoutError, OSError) as exc:
             last_exc = exc
+            code = getattr(exc, "code", None)
+            if code is not None and not _is_retryable_http(code):
+                break  # deterministic failure — no point waiting 15 s twice
             if attempt < tries:
                 print(f"image retry: attempt {attempt}/{tries} failed "
                       f"({failure_category(exc)}) — retrying in {wait_s}s",
                       file=sys.stderr)
                 time.sleep(wait_s)
-    raise ImageError(f"failed after {tries} tries: "
+    err = ImageError(f"failed after {attempt} tries: "
                      f"{failure_category(last_exc)}")
+    err.fallback_url = request_url(url, params)  # the URL IS the deliverable
+    raise err
 
 
 # --------------------------------------------------------------- generation
@@ -250,13 +269,15 @@ def generate(scene_text: str, campaign: str, *, theme: Optional[str] = None,
     knowledge outside the PROVIDERS registry; needs no key, reads no env."""
     if not scene_text.strip():
         raise ImageError("empty scene description — nothing to draw")
+    prompt = compose_prompt(scene_text, theme)
+    if len(prompt) > MAX_PROMPT_CHARS:
+        raise ImageError(f"scene too long ({len(prompt)} chars — max {MAX_PROMPT_CHARS}); "
+                         "trim the description")
     width, height = clamp_size(width, height)
     url, params = build_request(scene_text, theme, provider, width, height, seed)
     body, content_type = fetch_image(url, params, tries=tries, urlopen=urlopen)
     path = scene_path(campaign, name, ext_for_content_type(content_type))
     path.write_bytes(body)
-    if not path.is_file():
-        raise ImageError(f"fetch succeeded but file missing at {path}")
     return path
 
 
@@ -273,7 +294,6 @@ def parse_args(args: list) -> tuple:
     rejected loudly; size/seed flags must be integers. Scene text starting
     with '-' cannot be passed positionally — use --stdin for that."""
     positional, flags, i = [], {}, 0
-    known = VALUE_FLAGS | BARE_FLAGS
     while i < len(args):
         a = args[i]
         if a in VALUE_FLAGS:
@@ -298,8 +318,9 @@ def parse_args(args: list) -> tuple:
     return positional, flags
 
 
-def _int_flag(flags: dict, flag: str, default: int) -> int:
-    """Value of an integer flag (already validated by parse_args)."""
+def _int_flag(flags: dict, flag: str, default: Optional[int]) -> Optional[int]:
+    """Value of an integer flag (already validated by parse_args). None default
+    = flag unset (so --seed 0 stays a real pinned seed, not 'unpinned')."""
     return int(flags[flag]) if flag in flags else default
 
 
@@ -338,24 +359,25 @@ def main() -> int:
         return 1
 
     provider = flags.get("--provider") or DEFAULT_PROVIDER
-    theme = load_theme(campaign)
     width = _int_flag(flags, "--width", DEFAULT_WIDTH)
     height = _int_flag(flags, "--height", DEFAULT_HEIGHT)
-    seed = _int_flag(flags, "--seed", 0) or None
+    seed = _int_flag(flags, "--seed", None)
     name = flags.get("--name")
     try:
+        theme = load_theme(campaign)
         path = generate(scene_text, campaign, theme=theme, provider=provider,
                         width=width, height=height, seed=seed, name=name)
     except ImageError as exc:
-        # graceful degradation: the ready-made URL IS the product — print it
-        # on stdout for the DM to hand over, plus the one-line error on stderr.
-        try:
-            url, params = build_request(scene_text, theme, provider,
-                                        clamp_size(width, height)[0],
-                                        clamp_size(width, height)[1], seed)
-            print(f"image fallback: {request_url(url, params)}")
-        except ImageError:
-            pass  # e.g. unknown provider — the error line below still fires
+        # graceful degradation: when the FETCH itself failed, the ready-made
+        # URL IS the product — print it on stdout for the DM to hand over,
+        # plus the one-line error on stderr. Usage errors print no URL.
+        fallback_url = getattr(exc, "fallback_url", None)
+        if fallback_url:
+            print(f"image fallback: {fallback_url}")
+        print(f"image error: {exc}", file=sys.stderr)
+        return 1
+    except (OSError, ValueError) as exc:
+        # ledger reads / file writes must also fail as one line, never a traceback
         print(f"image error: {exc}", file=sys.stderr)
         return 1
     print(path)  # the ONLY success stdout: the image path (viewing is manual)

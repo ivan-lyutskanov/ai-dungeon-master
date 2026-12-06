@@ -263,13 +263,30 @@ class RetryTest(_TmpTestCase):
         self.assertEqual(body, b"fake-jpeg-bytes")
         self.assertEqual(self.sleeps, [ds.RETRY_WAIT_S, ds.RETRY_WAIT_S])
 
-    def test_exhausted_retries_raise_imagererror(self):
+    def test_exhausted_retries_raise_imageerror(self):
         results = [_FakeHttpError(429)] * 3
         with mock.patch.object(ds, "RETRY_MAX", 3):
             with self.assertRaises(ds.ImageError) as ctx:
                 ds.fetch_image("https://x/p", {}, urlopen=self._urlopen(results))
         self.assertIn("rate limited", str(ctx.exception))
         self.assertEqual(self.sleeps, [ds.RETRY_WAIT_S, ds.RETRY_WAIT_S])  # never after last try
+        self.assertTrue(hasattr(ctx.exception, "fallback_url"))  # ready-made URL attached
+        self.assertIn("https://x/p", ctx.exception.fallback_url)
+
+    def test_deterministic_4xx_fails_fast_no_sleep(self):
+        results = [_FakeHttpError(404)]
+        with mock.patch.object(ds, "RETRY_MAX", 3):
+            with self.assertRaises(ds.ImageError) as ctx:
+                ds.fetch_image("https://x/p", {}, urlopen=self._urlopen(results))
+        self.assertEqual(self.sleeps, [])  # no 15 s waits for deterministic 4xx
+        self.assertTrue(hasattr(ctx.exception, "fallback_url"))
+
+    def test_empty_body_is_retried(self):
+        results = [_FakeResponse(data=b""), _FakeResponse()]
+        with mock.patch.object(ds, "RETRY_MAX", 2):
+            body, _ = ds.fetch_image("https://x/p", {}, urlopen=self._urlopen(results))
+        self.assertEqual(body, b"fake-jpeg-bytes")
+        self.assertEqual(self.sleeps, [ds.RETRY_WAIT_S])
 
     def test_http_error_never_leaks_raw_body(self):
         results = [_FakeHttpError(500, body="SERVER SECRET TRACE")]
@@ -277,6 +294,15 @@ class RetryTest(_TmpTestCase):
             with self.assertRaises(ds.ImageError) as ctx:
                 ds.fetch_image("https://x/p", {}, urlopen=self._urlopen(results))
         self.assertNotIn("SERVER SECRET TRACE", str(ctx.exception))
+
+
+class PromptCapTest(_TmpTestCase):
+    def test_oversized_scene_rejected_before_fetch(self):
+        with mock.patch.object(ds, "fetch_image",
+                               side_effect=AssertionError("must not fetch")):
+            with self.assertRaises(ds.ImageError) as ctx:
+                ds.generate("x" * 5000, "some-campaign")
+        self.assertIn("too long", str(ctx.exception))
 
 
 class GenerateTest(_TmpTestCase):
@@ -373,6 +399,8 @@ class DrawCliTest(_TmpTestCase):
         p2 = mock.patch.object(ds.time, "sleep", side_effect=self.sleeps.append)
         p2.start()
         self.addCleanup(p2.stop)
+        # the unpatched fetch_image, for helpers that must call the real thing
+        self._real_fetch = ds.fetch_image
 
     def _ok(self, data=b"IMGDATA", ctype="image/jpeg"):
         return lambda req, timeout=None: _FakeResponse(data, ctype)
@@ -395,9 +423,21 @@ class DrawCliTest(_TmpTestCase):
         self.assertEqual(path.read_bytes(), b"IMGDATA")
         self.assertTrue(opener.called)
 
+    def _fetch_exhausted(self, url, params, **kw):
+        """Simulate fetch_image exhaustion through the REAL retry machinery, so
+        the raised ImageError carries a genuine fallback_url attribute. Calls
+        the UNPATCHED fetch_image (patching ds.fetch_image is what dispatches
+        here — calling it again would recurse)."""
+        return self._real_fetch(url, params, tries=1, wait_s=0,
+                                urlopen=self._fail(_FakeHttpError(429)))
+
+    def _fail(self, exc):
+        def _call(req, timeout=None):
+            raise exc
+        return _call
+
     def test_fallback_url_on_stdout_when_all_retries_fail(self):
-        with mock.patch.object(ds, "fetch_image",
-                               side_effect=ds.ImageError("rate limited after 3 tries")):
+        with mock.patch.object(ds, "fetch_image", side_effect=self._fetch_exhausted):
             code, stdout, stderr = run_main(["a pier", "--name", "pier"], stdin_text="")
         self.assertEqual(code, 1)
         self.assertTrue(stdout.strip().startswith("image fallback: https://image.pollinations.ai/prompt/"))
@@ -406,9 +446,7 @@ class DrawCliTest(_TmpTestCase):
         self.assertTrue(lines[0].startswith("image error:"))
 
     def test_fallback_url_encodes_scene_text_and_theme(self):
-        from urllib.parse import unquote
-        with mock.patch.object(ds, "fetch_image",
-                               side_effect=ds.ImageError("rate limited")):
+        with mock.patch.object(ds, "fetch_image", side_effect=self._fetch_exhausted):
             code, stdout, _ = run_main(["the pier & stairs"], stdin_text="")
         self.assertEqual(code, 1)
         url = stdout.strip().split("image fallback: ", 1)[1]
@@ -417,9 +455,31 @@ class DrawCliTest(_TmpTestCase):
         self.assertIn("nologo=true", url)
         self.assertTrue(url.startswith("https://image.pollinations.ai/prompt/"))
 
-    def test_decoy_env_secret_never_reaches_output(self):
+    def test_usage_error_prints_no_fallback_url(self):
+        code, stdout, stderr = run_main([], stdin_text="")
+        self.assertEqual(code, 1)
+        self.assertEqual(stdout, "")  # usage error: no dangling fallback URL
+        self.assertIn("usage:", stderr)
+
+    def test_fetch_error_without_fallback_url_prints_no_fallback(self):
         with mock.patch.object(ds, "fetch_image",
                                side_effect=ds.ImageError("boom")):
+            code, stdout, _ = run_main(["x"], stdin_text="")
+        self.assertEqual(code, 1)
+        self.assertEqual(stdout, "")
+
+    def test_seed_zero_is_a_real_pinned_seed(self):
+        seen = {}
+        def _capture(url, params, **kw):
+            seen["url"], seen["params"] = url, params
+            return (b"IMGDATA", "image/jpeg")
+        with mock.patch.object(ds, "fetch_image", side_effect=_capture):
+            code, _, _ = run_main(["a pier", "--seed", "0"], stdin_text="")
+        self.assertEqual(code, 0)
+        self.assertEqual(seen["params"].get("seed"), 0)
+
+    def test_decoy_env_secret_never_reaches_output(self):
+        with mock.patch.object(ds, "fetch_image", side_effect=self._fetch_exhausted):
             code, stdout, stderr = run_main(["x"], stdin_text="")
         self.assertNotIn("decoy-secret", stdout + stderr)
 
