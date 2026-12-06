@@ -35,12 +35,13 @@ playing or answering rules questions.**
 | `scripts/validate-character.py [sheet]` | validate sheet frontmatter mechanics vs SRD (ability scores, recorded stat method, spell shortlist resolution) |
 | `scripts/export-character-sheet.py <character-slug> [campaign]` | one-page player-facing PDF sheet → `ledger/campaigns/<campaign>/exports/<slug>.pdf` (DM notes never rendered; optional feature — needs fpdf2 in `.venv/`, bootstrap via /setup) |
 | `scripts/speak-narration.py "<text>"` | one TTS voice clip per narration/dialogue block → `ledger/campaigns/<campaign>/dm-media/<clip>.wav`, prints the path (playback manual; opt-in via the dm-voice skill; optional feature — needs gemini-api CLI + GEMINI_API_KEY, bootstrap via /setup) |
+| `scripts/draw-scene.py "<scene>"` | one scene image per request → `ledger/campaigns/<campaign>/dm-media/<scene>.jpg|png`, prints the path (viewing manual; on-demand via the dm-image skill; FREE — Pollinations Classic API, no key, no setup) |
 | `scripts/build-rules-index.py` | regenerate `rules/index/` after re-vendoring (maintenance only) |
 
 ## Skills (discover under `.agents/skills/<name>/SKILL.md`)
 
 `create-campaign` · `create-character` · `start-session` · `end-session` ·
-`feedback` · `ask-sage` · `dm-voice` · `setup`. Load the relevant SKILL.md before running
+`feedback` · `ask-sage` · `dm-voice` · `dm-image` · `setup`. Load the relevant SKILL.md before running
 any of these workflows; each is a stub that points into the persona docs for
 detail. (`setup` is self-contained: it bootstraps optional features from
 `docs/setup/requirements-registry.md`, always asking before installing or
