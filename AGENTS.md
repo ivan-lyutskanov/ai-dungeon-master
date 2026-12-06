@@ -33,7 +33,7 @@ playing or answering rules questions.**
 | `scripts/switch-campaign.py <slug>` | rewrite `active_campaign` in `ledger/LEDGER.md` |
 | `scripts/rules-lookup.py "<name>"` | SRD lookup for BOTH personas; resolves PHB spell aliases; searches 5.1 tree + 5.2.1 backfill |
 | `scripts/validate-character.py [sheet]` | validate sheet frontmatter mechanics vs SRD (ability scores, recorded stat method, spell shortlist resolution) |
-| `scripts/export-character-sheet.py <character-slug> [campaign]` | one-page player-facing PDF sheet → `ledger/campaigns/<campaign>/exports/<slug>.pdf` (DM notes never rendered; optional feature — needs fpdf2 in `.venv/`, bootstrap via /setup) |
+| `scripts/export-character-sheet.py <character-slug> [campaign]` | player-facing PDF sheet (multi-page when needed) → `ledger/campaigns/<campaign>/exports/<slug>.pdf`; spells/cantrips and features/abilities each get a dedicated detail section resolved at run time from the vendored SRD (DM notes never rendered; optional feature — needs fpdf2 in `.venv/`, bootstrap via /setup) |
 | `scripts/speak-narration.py "<text>"` | one TTS voice clip per narration/dialogue block → `ledger/campaigns/<campaign>/dm-media/<clip>.wav`, prints the path (playback manual; opt-in via the dm-voice skill; optional feature — needs gemini-api CLI + GEMINI_API_KEY, bootstrap via /setup) |
 | `scripts/draw-scene.py "<scene>"` | one scene image per request → `ledger/campaigns/<campaign>/dm-media/<scene>.jpg|png`, prints the path (viewing manual; on-demand via the dm-image skill; FREE — Pollinations Classic API, no key, no setup) |
 | `scripts/build-rules-index.py` | regenerate `rules/index/` after re-vendoring (maintenance only) |
