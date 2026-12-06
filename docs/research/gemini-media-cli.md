@@ -121,7 +121,10 @@ capture → research (**complete**) → grilling (**done**) → decision (**BUIL
 
 - [x] Full research text recovered and captured (2026-12-04)
 - [x] Folded into #15/#16 grilling; both shipped 2026-12-05 (#15 TTS via PR #21,
-  #16 images via PR #22 — Pollinations v1, provider-agnostic).
+  #16 images via PR #22 — Pollinations v1, provider-agnostic; superseded
+  2026-12-05 by #23: Pollinations removed, scene images now Cloudflare
+  Workers AI FLUX.1 [schnell] with prompt persistence — this doc stays as
+  background for a possible future paid-Gemini provider).
 - Deferred follow-ups this doc still references: per-NPC voice casting
   (`--multi-speaker`) and image-to-image evolution (`-i`, the paid-Gemini
   consistency path). Free-tier facts verified 2026-12-05: TTS works on the

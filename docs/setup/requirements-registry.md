@@ -36,13 +36,38 @@ host-specific paths in this file; no teardown (not in v1).
 
 ---
 
+### Feature: cloudflare-image
+
+```yaml
+name: Cloudflare scene images
+unlocks: "on-demand scene illustrations via scripts/draw-scene.py (ticket #23;
+  Cloudflare Workers AI FLUX.1 [schnell], free daily tier that resets 00:00
+  UTC; failures degrade to a copyable prompt file)"
+requirements:
+  - type: config
+    id: CLOUDFLARE_ACCOUNT_ID
+    check: grep -q '^CLOUDFLARE_ACCOUNT_ID=..' .env.local
+    install: "ask the host for their Cloudflare account ID (32-char hex, in the
+      dashboard URL), write CLOUDFLARE_ACCOUNT_ID=<id> to .env.local (never
+      echo the value)"
+  - type: config
+    id: CLOUDFLARE_API_TOKEN
+    check: grep -q '^CLOUDFLARE_API_TOKEN=..' .env.local
+    install: "ask the host for a Cloudflare API token with Workers AI Read+Run
+      permission, write CLOUDFLARE_API_TOKEN=<token> to .env.local (never echo
+      the value); the token is sent ONLY in the request Authorization header
+      and is never printed by the script"
+```
+
+---
+
 ### Feature: gemini-media
 
 ```yaml
 name: Gemini media generation
-unlocks: "scene illustrations and voice narration/NPC dialogue via the
-  gemini-api CLI (serves tickets #15 TTS and #16 scene images; CLI reference:
-  docs/research/gemini-media-cli.md)"
+unlocks: "voice narration/NPC dialogue via the gemini-api CLI (serves ticket
+  #15 TTS; CLI reference: docs/research/gemini-media-cli.md — the scene-image
+  half of this research shipped as Cloudflare Workers AI instead, ticket #23)"
 requirements:
   - type: tool
     id: gemini-api
@@ -54,8 +79,8 @@ requirements:
     install: "ask the host for their Gemini API key, write GEMINI_API_KEY=<key> to .env.local (never echo the value); when invoking gemini-api, load the key from .env.local into the command's environment"
 ```
 
-Shared prerequisite: both `#15` and `#16` need this feature — register their
-own feature blocks only if they add requirements beyond the CLI + key.
+Shared prerequisite: `#15` (DM voice) needs this feature — register additional
+feature blocks only if they add requirements beyond the CLI + key.
 
 ---
 

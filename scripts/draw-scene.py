@@ -1,63 +1,75 @@
 #!/usr/bin/env python3
-"""draw-scene.py — generate ONE scene image for a campaign (#16).
+"""draw-scene.py — generate ONE scene image for a campaign (#16, v2 in #23).
 
 Takes a scene description (argument or stdin), composes it with a style theme
-prefix, and fetches an image from an image-generation provider. Writes the
-file into the campaign's `dm-media/` dir (created on demand, shared convention
-with #15; gitignored) and prints ONLY the output path on stdout. Viewing is
-manual — a device concern; nothing auto-opens.
+prefix, and sends it to an image-generation provider. Writes the image into
+the campaign's `dm-media/` dir (created on demand, shared convention with #15;
+gitignored) and prints ONLY the output path on stdout. Viewing is manual — a
+device concern; nothing auto-opens.
 
-FREE provider, NO KEY: the v1 provider is Pollinations.ai's Classic API
-(anonymous, verified working 2026-12-05, issue #16). This script therefore
-never reads `.env.local` and needs no bootstrap — unlike `speak-narration.py`,
-nothing gates it. The anonymous tier throttles ~1 req/15 s and may carry a
-Pollinations watermark/attribution; credit "image.pollinations.ai" if the
-table asks. Usage:
+Provider (v2, issue #23): Cloudflare Workers AI, model
+`@cf/black-forest-labs/flux-1-schnell` (FLUX.1 [schnell], free daily tier —
+free neurons reset 00:00 UTC). Optional feature: needs `CLOUDFLARE_ACCOUNT_ID`
++ `CLOUDFLARE_API_TOKEN` in the gitignored `.env.local` (requirements-registry
+id `cloudflare-image`, bootstrap via the /setup skill). The token is used ONLY
+as the request `Authorization: Bearer` header and is NEVER printed — error
+paths report a status code or a category, never a response body or header.
+Usage:
 
     python3 scripts/draw-scene.py "The drowned pier in a lightning storm..." \
-        [--campaign slug] [--width N] [--height N] [--seed N] [--name scene] \
-        [--provider pollinations] [--stdin]
+        [--campaign slug] [--width N] [--height N] [--steps N] [--name scene] \
+        [--provider cloudflare] [--stdin]
 
-Defaults: campaign = active (`ledger/LEDGER.md`), size 768x432 (16:9, clamped
-to Pollinations' 768x768 area cap), one file per invocation, name = timestamped
-`scene-<ms>` (or --name, slugified). Scene text starting with `-` cannot be
-passed positionally — use --stdin.
+Prompt-before-call (binding decision, #23): the composed prompt is written to
+`dm-media/<slug>.prompt.txt` and its path is printed BEFORE the provider call.
+EVERY non-usage failure — including "haven't set up Cloudflare yet" — leaves
+that copyable prompt file behind and prints `image prompt: <path>` on stdout
+(the deliverable the DM hands to the host to paste into any other image tool),
+followed by one `image error: ...` line on stderr, exit 1. Pure usage errors
+(empty scene text, unknown flags, unknown provider, out-of-range steps) persist
+nothing.
 
-Theme (prompt-engineering style consistency — Pollinations has no
-image-to-image): full prompt = THEME + ", " + scene text. Theme resolution:
-1. per-campaign override: `image_theme:` frontmatter key in
-   `ledger/campaigns/<campaign>/preferences/campaign.md` (host-managed
-   preference; this script reads it, never writes it);
-2. fallback: DEFAULT_THEME below — the global default for every campaign.
-Seeds are unpinned by default (--seed available); style words carry the look.
+Defaults: campaign = active (`ledger/LEDGER.md`); size 1024x576 (16:9) kept as
+the clamped client-side default — NOTE: Cloudflare's FLUX schnell REST schema
+(verified 2026-12-05) accepts only `prompt` + `steps` and fixes the output
+size, so `--width/--height` are retained for the provider seam and clamped
+locally but are NOT sent to Cloudflare. `--steps` defaults to 4 (range 1-8,
+per the model schema). One prompt+image pair per invocation, name = timestamped
+`scene-<ms>` (or --name, slugified); image extension is always `.jpg` (FLUX
+schnell returns JPEG). Scene text starting with `-` cannot be passed
+positionally — use --stdin.
 
-Provider seam (keep it swappable — binding decision, issue #16): provider
+Theme (prompt-engineering style consistency): full prompt = THEME + ", " +
+scene text. Theme resolution: 1. per-campaign override: `image_theme:`
+frontmatter key in `ledger/campaigns/<campaign>/preferences/campaign.md`
+(host-managed preference; this script reads it, never writes it); 2. fallback:
+DEFAULT_THEME below — the global default for every campaign.
+
+Provider seam (keep it swappable — binding decisions #16/#23): provider
 knowledge lives ONLY in the `PROVIDERS` registry below. Each entry maps a
-provider id to a request builder (pure function: prompt/width/height/seed in,
-(url, params) out) — for Pollinations the URL-encoded prompt IS the request
-path, so `params` is the query dict. Future entries: Cloudflare Workers AI,
-paid Gemini (see docs/research/gemini-media-cli.md) — adding one is a dict
-entry plus builder; the generic `build_request`/`fetch_image` never mention a
-provider by name.
+provider id to a request builder (pure: prompt/width/height/steps/creds in,
+(url, body, headers) out), a response parser (raw response bytes in, image
+bytes out), the file extension it produces, and the `.env.local` keys it
+needs. Adding a provider later is one dict entry — no changes to env loading,
+prompt persistence, retry, or error handling. The generic `generate`/
+`fetch_image` code never mentions a provider by name.
 
-Failure discipline mirrors #15: any problem (rate limit, network, bad usage) →
-one clear `image error: ...` line on stderr, exit 1, never breaks play. Before
-that, transient fetch failures (throttling, 5xx, network/timeout, empty body)
-retry transparently (RETRY_MAX tries spaced RETRY_WAIT_S apart — the anonymous
-tier throttles ~1 req/15 s); deterministic 4xx client errors fail fast. When
-the fetch still fails, the script degrades gracefully: the ready-made
-Pollinations URL is the product, so it prints `image fallback: <url>` on STDOUT
-(the deliverable the DM hands to the host to open in a browser) followed by the
-`image error:` line on STDERR, and exits 1. Usage errors print no fallback URL.
+Failure discipline mirrors #15: any problem → one clear `image error: ...`
+line on stderr, exit 1, never breaks play. Transient failures (5xx status,
+network/timeout, empty body) get ONE quick retry; quota-exhaustion-style
+failures (HTTP 429, or "insufficient" quota in the error body) fail fast with
+a clear daily-quota message. Response bodies are NEVER echoed (they could
+carry anything); only the status code / short reason reaches the error line.
 
-Exit codes: 0 = image file written and path printed; 1 = error (fallback URL
-may have been printed).
+Exit codes: 0 = image file written and path printed; 1 = error (prompt path
+may have been printed on stdout).
 """
+import base64
+import json
 import re
 import sys
 import time
 import urllib.error
-import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Optional
@@ -66,19 +78,23 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _ledger  # noqa: E402
 
 ROOT = _ledger.ROOT
+ENV_FILE = ROOT / ".env.local"
 DEFAULT_THEME = (
     "dark fantasy oil painting, dramatic low-key lighting, muted earth tones, "
     "painterly concept art, no text, no watermark"
 )  # global default style prefix; per-campaign override in campaign preferences
-DEFAULT_PROVIDER = "pollinations"
-DEFAULT_WIDTH = 768   # 16:9 default size (decision #4)
-DEFAULT_HEIGHT = 432
-AREA_CAP = 768 * 768  # Pollinations caps the canvas at 768x768 area
+DEFAULT_PROVIDER = "cloudflare"
+DEFAULT_WIDTH = 1024  # 16:9 default size — client-side only, see module docstring
+DEFAULT_HEIGHT = 576
 MIN_WIDTH = MIN_HEIGHT = 64
-RETRY_WAIT_S = 15     # anonymous tier throttles ~1 req/15 s — space retries out
-RETRY_MAX = 3         # total attempts: 1 initial + 2 spaced retries
-FETCH_TIMEOUT_S = 120
-MAX_PROMPT_CHARS = 1800  # keeps the GET url sane; Pollinations 4xxs longer ones
+AREA_CAP = 1024 * 1024  # generic client-side sanity clamp, retained for the seam
+DEFAULT_STEPS = 4       # model schema default (max 8)
+STEPS_MIN, STEPS_MAX = 1, 8
+RETRY_WAIT_S = 2        # single QUICK retry (transient only — no long backoff)
+RETRY_MAX = 2           # total attempts: 1 initial + 1 retry (binding decision)
+FETCH_TIMEOUT_S = 180
+MAX_PROMPT_CHARS = 1800  # model cap is 2048; keep headroom for the theme prefix
+QUOTA_MESSAGE = "daily free quota used — resets 00:00 UTC"
 
 
 class ImageError(Exception):
@@ -87,54 +103,92 @@ class ImageError(Exception):
 
 # --------------------------------------------------------------- provider seam
 
-def pollinations_request(prompt: str, width: int, height: int,
-                         seed: Optional[int]) -> tuple:
-    """(url, params) for one Pollinations Classic API image request.
+def cloudflare_request(prompt: str, width: int, height: int, steps: int,
+                       creds: dict) -> tuple:
+    """(url, body, headers) for one Cloudflare Workers AI run request.
 
-    Anonymous, no key (issue #16). The URL-encoded prompt is the request path;
-    params is the query dict. `quote(..., safe="")` also escapes `/`, `?`, `&`
-    so no prompt text can alter the URL structure."""
-    quoted = urllib.parse.quote(prompt, safe="")
-    url = f"https://image.pollinations.ai/prompt/{quoted}"
-    params = {"width": width, "height": height, "nologo": "true"}
-    if seed is not None:
-        params["seed"] = seed
-    return url, params
+    FLUX.1 [schnell] REST schema (verified 2026-12-05, docs + schema-input.json)
+    accepts ONLY `prompt` and `steps` — `width`/`height` are accepted here for
+    seam compatibility and deliberately NOT sent (the schema has
+    additionalProperties: false; the model fixes its output size). The token
+    lives only in the Authorization header; `width`/`height` are unused."""
+    account = creds["CLOUDFLARE_ACCOUNT_ID"]
+    url = (f"https://api.cloudflare.com/client/v4/accounts/{account}"
+           f"/ai/run/@cf/black-forest-labs/flux-1-schnell")
+    body = json.dumps({"prompt": prompt, "steps": steps}).encode("utf-8")
+    headers = {"Authorization": f"Bearer {creds['CLOUDFLARE_API_TOKEN']}",
+               "Content-Type": "application/json"}
+    return url, body, headers
+
+
+def cloudflare_parse(payload: bytes) -> bytes:
+    """Image bytes from one Cloudflare REST response body.
+
+    Shape (verified 2026-12-05): {"success": bool, "errors": [...],
+    "result": {"image": "<base64 JPEG>"}}. The JSON is parsed but NEVER
+    echoed — only a bare category on failure."""
+    try:
+        data = json.loads(payload.decode("utf-8"))
+        image_b64 = data["result"]["image"]
+    except (ValueError, KeyError, TypeError, UnicodeDecodeError):
+        raise ImageError("provider returned no usable image "
+                         "(unexpected response shape)") from None
+    try:
+        return base64.b64decode(image_b64)
+    except (ValueError, TypeError):
+        raise ImageError("provider returned no usable image "
+                         "(undecodable image payload)") from None
 
 
 # Registry is the ONLY provider knowledge in this script (see module docstring).
 PROVIDERS = {
-    "pollinations": {"request": pollinations_request},
-    # future entries: "cloudflare": ..., "gemini-paid": ... (research: gemini-media-cli.md)
+    "cloudflare": {
+        "request": cloudflare_request,
+        "parse": cloudflare_parse,
+        "ext": ".jpg",  # FLUX schnell returns JPEG — no content sniffing
+        "env_keys": ["CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN"],
+    },
+    # future entries: paid Gemini (research: docs/research/gemini-media-cli.md)
 }
 
 
-def build_request(scene_text: str, theme: str, provider: str, width: int,
-                  height: int, seed: Optional[int]) -> tuple:
-    """(url, params) for the composed prompt via the chosen provider's builder.
-    Pure and generic: no provider names outside the PROVIDERS registry."""
-    spec = PROVIDERS.get(provider)
-    if spec is None:
-        raise ImageError(
-            f"unknown provider '{provider}' — known: {', '.join(sorted(PROVIDERS))}")
-    return spec["request"](compose_prompt(scene_text, theme), width, height, seed)
+# --------------------------------------------------------------- env loading
+
+def _clean_env_value(value: str) -> str:
+    """Strip surrounding quotes; a trailing ' # comment' applies only to
+    UNQUOTED values (a quoted value's comment after the closing quote is
+    also stripped)."""
+    value = value.strip()
+    if len(value) >= 2 and value[0] in "\"'":
+        end = value.find(value[0], 1)
+        if end != -1:
+            return value[1:end]  # inside the closing quote
+    if " #" in value:
+        value = value.split(" #", 1)[0].rstrip()
+    return value
+
+
+def load_env_file(path: Path) -> dict:
+    """Parse KEY=value lines into a dict. Missing file → {}. Values are never
+    printed by this script — only used for the provider request headers."""
+    if not path.is_file():
+        return {}
+    env = {}
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), _clean_env_value(value)
+        if key and not key.startswith("#"):
+            env[key] = value
+    return env
 
 
 def compose_prompt(scene_text: str, theme: Optional[str]) -> str:
     """Full prompt = theme prefix + ', ' + scene text. theme None → the global
-    DEFAULT_THEME; the theme words carry the visual style (decision #3)."""
+    DEFAULT_THEME; the theme words carry the visual style."""
     return f"{theme if theme is not None else DEFAULT_THEME}, {scene_text}"
-
-
-def _is_retryable_http(code: int) -> bool:
-    """Only throttling and server-side errors are worth a 15 s wait; 4xx client
-    errors are deterministic — fail fast into the fallback."""
-    return code == 429 or code >= 500
-
-
-def request_url(url: str, params: dict) -> str:
-    """Compose the final GET url: query params urlencoded after the path."""
-    return f"{url}?{urllib.parse.urlencode(params)}" if params else url
 
 
 # --------------------------------------------------------------- theme loading
@@ -155,8 +209,10 @@ def load_theme(campaign: str) -> str:
 # --------------------------------------------------------------- size helpers
 
 def clamp_size(width: int, height: int) -> tuple:
-    """Clamp to [MIN, AREA_CAP]: over-cap sizes scale down proportionally so
-    the 16:9-style aspect survives; non-positives collapse to the minimum."""
+    """Client-side sanity clamp to [MIN, AREA_CAP]: over-cap sizes scale down
+    proportionally so the 16:9-style aspect survives; non-positives collapse to
+    the minimum. Retained for the provider seam — the current provider gets no
+    dimensions at all."""
     width = max(width, MIN_WIDTH)
     height = max(height, MIN_HEIGHT)
     if width * height > AREA_CAP:
@@ -164,15 +220,6 @@ def clamp_size(width: int, height: int) -> tuple:
         width = max(int(width * scale), MIN_WIDTH)
         height = max(int(height * scale), MIN_HEIGHT)
     return width, height
-
-
-def ext_for_content_type(content_type: str) -> str:
-    """File extension from an HTTP Content-Type header; anything unknown →
-    .jpg (Pollinations' default). Strips parameters like '; charset=binary'."""
-    base = (content_type or "").split(";")[0].strip().lower()
-    known = {"image/jpeg": ".jpg", "image/png": ".png",
-             "image/webp": ".webp", "image/gif": ".gif"}
-    return known.get(base, ".jpg")
 
 
 # --------------------------------------------------------------- path helpers
@@ -188,23 +235,32 @@ def safe_name(name: str) -> str:
     return slug[:64] or "scene"
 
 
-def scene_path(campaign: str, name: Optional[str], ext: str) -> Path:
-    """One image per invocation: explicit --name or a timestamped default.
-    Creates the campaign's dm-media/ dir on demand."""
+def scene_pair(campaign: str, name: Optional[str]) -> tuple:
+    """One prompt+image pair per invocation: explicit --name or a timestamped
+    default. Same-slug side-by-side pairing (decision #7):
+    <base>.prompt.txt → <base><ext>. Creates the campaign's dm-media/ dir
+    on demand; returns (prompt_path, image_path)."""
     base = safe_name(name) if name else f"scene-{int(time.time() * 1000)}"
     d = media_dir(campaign)
     d.mkdir(parents=True, exist_ok=True)
-    return d / f"{base}{ext}"
+    return d / f"{base}.prompt.txt", d / base
 
 
 # --------------------------------------------------------------- fetching
+
+def _is_quota_failure(code: Optional[int], body: bytes) -> bool:
+    """Quota-exhaustion-style failures fail fast (no retry): HTTP 429, or an
+    'insufficient' quota marker in the error body. The body itself is NEVER
+    echoed — only its role is detected."""
+    if code == 429:
+        return True
+    return bool(body) and b"insufficient" in body.lower()
+
 
 def failure_category(exc: Exception) -> str:
     """Safe category string for a fetch failure. Response bodies are NEVER
     echoed (could carry anything); only the status code / short reason."""
     code = getattr(exc, "code", None)
-    if code == 429:
-        return "rate limited (HTTP 429) — anonymous tier throttles ~1 req/15 s"
     if code is not None:
         return f"HTTP {code}"
     reason = getattr(exc, "reason", None)
@@ -218,80 +274,117 @@ def _urlopen(request, timeout=None):
     return urllib.request.urlopen(request, timeout=timeout)
 
 
-def fetch_image(url: str, params: dict, *, tries: Optional[int] = None,
+def fetch_image(request, *, tries: Optional[int] = None,
                 wait_s: int = RETRY_WAIT_S, timeout_s: int = FETCH_TIMEOUT_S,
-                urlopen=None) -> tuple:
-    """GET the image; return (body_bytes, content_type). Transient failures
-    (throttling, 5xx, network/timeout, empty body) retry transparently, spaced
-    `wait_s` apart (never sleeping after the last try); deterministic 4xx
-    client errors fail fast. On exhaustion raise ImageError with a safe
-    category AND a `fallback_url` attribute (the ready-made URL the host can
-    open in a browser). `urlopen` is an injection seam for tests; defaults to
-    the real network boundary."""
+                urlopen=None) -> bytes:
+    """POST the prepared request; return the raw response body bytes. Transient
+    failures (5xx, network/timeout, empty body) get ONE quick retry; quota
+    failures (429 / 'insufficient' in the error body) and other deterministic
+    4xx fail fast. On exhaustion raise ImageError with a safe category. The
+    request (and its Authorization header) is never printed; `urlopen` is an
+    injection seam for tests, defaulting to the real network boundary."""
     tries = RETRY_MAX if tries is None else tries
     urlopen = _urlopen if urlopen is None else urlopen
-    request = urllib.request.Request(request_url(url, params))
     last_exc = None
     for attempt in range(1, tries + 1):
         try:
             with urlopen(request, timeout=timeout_s) as resp:
-                content_type = resp.headers.get_content_type()
-                body = resp.read()
-            if not body:
+                payload = resp.read()
+            if not payload:
                 raise urllib.error.URLError("empty response body")
-            return body, content_type
+            return payload
         except (urllib.error.HTTPError, urllib.error.URLError,
                 TimeoutError, OSError) as exc:
             last_exc = exc
             code = getattr(exc, "code", None)
-            if code is not None and not _is_retryable_http(code):
-                break  # deterministic failure — no point waiting 15 s twice
+            err_body = b""
+            if code is not None:
+                try:
+                    err_body = exc.read() or b""
+                except Exception:
+                    err_body = b""
+            if _is_quota_failure(code, err_body):
+                raise ImageError(QUOTA_MESSAGE) from None
+            if code is not None and code < 500:
+                break  # deterministic 4xx — no point retrying
             if attempt < tries:
                 print(f"image retry: attempt {attempt}/{tries} failed "
                       f"({failure_category(exc)}) — retrying in {wait_s}s",
                       file=sys.stderr)
                 time.sleep(wait_s)
-    err = ImageError(f"failed after {attempt} tries: "
+    raise ImageError(f"failed after {attempt} tries: "
                      f"{failure_category(last_exc)}")
-    err.fallback_url = request_url(url, params)  # the URL IS the deliverable
-    raise err
 
 
 # --------------------------------------------------------------- generation
 
 def generate(scene_text: str, campaign: str, *, theme: Optional[str] = None,
              provider: str = DEFAULT_PROVIDER, width: int = DEFAULT_WIDTH,
-             height: int = DEFAULT_HEIGHT, seed: Optional[int] = None,
-             name: Optional[str] = None, tries: Optional[int] = None,
+             height: int = DEFAULT_HEIGHT, steps: int = DEFAULT_STEPS,
+             name: Optional[str] = None, env_values: Optional[dict] = None,
              urlopen=None) -> Path:
     """Generate one scene image; write it into the campaign's dm-media/ dir
-    and return its path. Raises ImageError on ANY failure. No provider
-    knowledge outside the PROVIDERS registry; needs no key, reads no env."""
+    and return its path. Raises ImageError on ANY failure.
+
+    Prompt-before-call: the composed prompt file is written BEFORE any
+    provider/config work beyond pure usage validation — every later failure
+    still leaves the copyable prompt behind. Usage errors (empty text, unknown
+    provider, out-of-range steps, oversized prompt) persist nothing. No
+    provider knowledge outside the PROVIDERS registry; only the provider's
+    declared env keys are looked up and only those reach the request."""
     if not scene_text.strip():
         raise ImageError("empty scene description — nothing to draw")
+    if not STEPS_MIN <= steps <= STEPS_MAX:
+        raise ImageError(f"--steps must be {STEPS_MIN}-{STEPS_MAX}, "
+                         f"got {steps}")
+    spec = PROVIDERS.get(provider)
+    if spec is None:
+        raise ImageError(f"unknown provider '{provider}' — "
+                         f"known: {', '.join(sorted(PROVIDERS))}")
     prompt = compose_prompt(scene_text, theme)
     if len(prompt) > MAX_PROMPT_CHARS:
         raise ImageError(f"scene too long ({len(prompt)} chars — max {MAX_PROMPT_CHARS}); "
                          "trim the description")
     width, height = clamp_size(width, height)
-    url, params = build_request(scene_text, theme, provider, width, height, seed)
-    body, content_type = fetch_image(url, params, tries=tries, urlopen=urlopen)
-    path = scene_path(campaign, name, ext_for_content_type(content_type))
-    path.write_bytes(body)
-    return path
+
+    # prompt persisted FIRST — the deliverable survives every later failure
+    prompt_path, image_path = scene_pair(campaign, name)
+    prompt_path.write_text(prompt + "\n")
+
+    try:
+        if env_values is None:
+            env_values = load_env_file(ENV_FILE)
+        creds = {k: env_values.get(k, "") for k in spec["env_keys"]}
+        missing = [k for k in spec["env_keys"] if not creds[k]]
+        if missing:
+            raise ImageError(
+                f"{', '.join(missing)} not set in .env.local — scene images are "
+                "an optional feature; bootstrap it with the /setup skill")
+        url, body, headers = spec["request"](prompt, width, height, steps, creds)
+        request = urllib.request.Request(url, data=body, headers=headers,
+                                         method="POST")
+        payload = fetch_image(request, urlopen=urlopen)
+        image_path = image_path.with_suffix(spec["ext"])
+        image_path.write_bytes(spec["parse"](payload))
+    except (ImageError, OSError, ValueError) as exc:
+        # every failure past the prompt write degrades to prompt-only output:
+        # attach the prompt path so the CLI can print the copyable deliverable
+        exc.prompt_path = prompt_path
+        raise
+    return image_path
 
 
 # --------------------------------------------------------------- cli
 
-VALUE_FLAGS = {"--campaign", "--width", "--height", "--seed", "--name",
+VALUE_FLAGS = {"--campaign", "--width", "--height", "--steps", "--name",
                "--provider"}
-INT_FLAGS = {"--width", "--height", "--seed"}
+INT_FLAGS = {"--width", "--height", "--steps"}
 BARE_FLAGS = {"--stdin", "--help"}
 
 
 def parse_args(args: list) -> tuple:
     """Split argv into (positional list, {flag: value}). Unknown --flags are
-    rejected loudly; size/seed flags must be integers. Scene text starting
+    rejected loudly; size/steps flags must be integers. Scene text starting
     with '-' cannot be passed positionally — use --stdin for that."""
     positional, flags, i = [], {}, 0
     while i < len(args):
@@ -320,7 +413,7 @@ def parse_args(args: list) -> tuple:
 
 def _int_flag(flags: dict, flag: str, default: Optional[int]) -> Optional[int]:
     """Value of an integer flag (already validated by parse_args). None default
-    = flag unset (so --seed 0 stays a real pinned seed, not 'unpinned')."""
+    = flag unset."""
     return int(flags[flag]) if flag in flags else default
 
 
@@ -343,8 +436,8 @@ def main() -> int:
         scene_text = " ".join(positional)
     else:
         print("usage: python3 scripts/draw-scene.py \"<scene description>\" "
-              "[--campaign slug] [--width N] [--height N] [--seed N] "
-              "[--name scene] [--provider pollinations] [--stdin]",
+              "[--campaign slug] [--width N] [--height N] [--steps N] "
+              "[--name scene] [--provider cloudflare] [--stdin]",
               file=sys.stderr)
         return 1
 
@@ -361,23 +454,23 @@ def main() -> int:
     provider = flags.get("--provider") or DEFAULT_PROVIDER
     width = _int_flag(flags, "--width", DEFAULT_WIDTH)
     height = _int_flag(flags, "--height", DEFAULT_HEIGHT)
-    seed = _int_flag(flags, "--seed", None)
+    steps = _int_flag(flags, "--steps", DEFAULT_STEPS)
     name = flags.get("--name")
+    env_values = load_env_file(ENV_FILE)
     try:
         theme = load_theme(campaign)
         path = generate(scene_text, campaign, theme=theme, provider=provider,
-                        width=width, height=height, seed=seed, name=name)
-    except ImageError as exc:
-        # graceful degradation: when the FETCH itself failed, the ready-made
-        # URL IS the product — print it on stdout for the DM to hand over,
-        # plus the one-line error on stderr. Usage errors print no URL.
-        fallback_url = getattr(exc, "fallback_url", None)
-        if fallback_url:
-            print(f"image fallback: {fallback_url}")
-        print(f"image error: {exc}", file=sys.stderr)
-        return 1
-    except (OSError, ValueError) as exc:
-        # ledger reads / file writes must also fail as one line, never a traceback
+                        width=width, height=height, steps=steps, name=name,
+                        env_values=env_values)
+    except (ImageError, OSError, ValueError) as exc:
+        # graceful degradation: the persisted prompt IS the deliverable —
+        # print its path on stdout (the host pastes it into any other image
+        # tool), plus the one-line error on stderr. Usage errors print nothing.
+        # env/ledger reads and file writes must also fail as one line, never
+        # a traceback.
+        prompt_path = getattr(exc, "prompt_path", None)
+        if prompt_path:
+            print(f"image prompt: {prompt_path}")
         print(f"image error: {exc}", file=sys.stderr)
         return 1
     print(path)  # the ONLY success stdout: the image path (viewing is manual)
