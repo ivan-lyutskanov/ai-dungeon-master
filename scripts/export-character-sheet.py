@@ -34,6 +34,18 @@ request 2026-12-06:
   disappear. Accepts both sheet spell shapes: the `spells:` dict
   (dc/attack/slots/cantrips/spells...) and flat `cantrips:` /
   `spells_prepared:` keys.
+- **Precision — derived, never invented** — a sheet's `features:` list is
+  routinely sparser than what the character actually has, so the exporter
+  derives the rest from the vendored SRD at export time: class features from
+  the class table at the character's level, the chosen subclass's
+  (domain/archetype) features with their level gates, racial traits, and the
+  background feature. The spellcasting page derives slots / save DC / attack
+  bonus from the class table and ability scores when the sheet doesn't
+  record them, adds subclass always-prepared spells (e.g. domain spells) and
+  feature-granted cantrips to the spell tables, and knows every SRD caster
+  class. Recorded values always win over derived duplicates; what can't be
+  derived (a player's unrecorded spell choice) is printed as a warning on
+  stderr instead of silently missing from the sheet.
 
 SRD-cited text stays inside the generated PDF (a gitignored derived
 artifact) — this script copies nothing into the repo.
@@ -91,9 +103,15 @@ SKILLS = [  # (display name, ability key) — the full SRD skill list, official 
 ]
 SPELL_ABILITY_BY_CLASS = {"cleric": "Wis", "druid": "Wis", "wizard": "Int",
                           "sorcerer": "Cha", "bard": "Cha", "warlock": "Cha",
-                          "paladin": "Cha"}
+                          "paladin": "Cha", "ranger": "Wis"}
 # Sheet-word -> SRD-heading variants (e.g. sheet says "elven", SRD says "Elf").
 FEATURE_VARIANTS = {"elven weapon training": "elf weapon training"}
+ORDINAL_RE = re.compile(r"^(\d+)(?:st|nd|rd|th)$")
+LEVEL_MARKER_RE = re.compile(r"(\d+)(?:st|nd|rd|th)[ -]level", re.I)
+# Racial trait bullets that carry no new mechanic for the traits list: they
+# are already shown on page 1 (scores, speed, languages) or are pure flavor.
+DESCRIPTIVE_TRAITS = {"ability score increase", "age", "alignment", "size",
+                      "speed", "languages"}
 
 
 class RulesLookupError(Exception):
@@ -204,28 +222,31 @@ def _source_paths(meta: dict) -> list:
 
 
 def _section_body(text: str, heading_norm: str):
-    """Body of the first '###...'/'####...' heading whose normalized text
-    matches (exact first, then suffix), until the next '#' heading of any
-    level. Returns None when no heading matches."""
+    """Body of the first '#..#' heading whose normalized text matches (exact
+    first, then suffix), until the next heading of the same or higher level —
+    deeper subsections are included, so a feature renders its full rule text
+    (e.g. Spellcasting including its Cantrips/Prepare subsections). Background
+    '## Feature: X' headings match by X. Returns None when no heading matches."""
     lines = text.splitlines()
     target = _norm(heading_norm)
     exact = suffix = None
     for i, line in enumerate(lines):
-        m = re.match(r"^#{3,4}\s+(.+?)\s*$", line)
+        m = re.match(r"^(#{2,4})\s+(?:Feature:\s*)?(.+?)\s*$", line)
         if not m:
             continue
-        head = _norm(m.group(1))
-        if head == target:
-            exact = i
-            break
-        if suffix is None and (head.endswith(target) or target.endswith(head)):
-            suffix = i
+        depth = len(m.group(1))
+        head = _norm(m.group(2))
+        if head == target and exact is None:
+            exact = (i, depth)
+        elif suffix is None and (head.endswith(target) or target.endswith(head)):
+            suffix = (i, depth)
     start = exact if exact is not None else suffix
     if start is None:
         return None
     body = []
-    for line in lines[start + 1:]:
-        if re.match(r"^#{2,4}\s", line):
+    for line in lines[start[0] + 1:]:
+        m = re.match(r"^(#{2,6})\s", line)
+        if m and len(m.group(1)) <= start[1]:
             break
         if line.strip():
             body.append(line.strip())
@@ -284,6 +305,333 @@ def _format_spell(spell: dict) -> str:
     return "\n\n".join(parts)
 
 
+# --------------------------------------------------------------- srd derivation
+# The sheet's features/spells lists are hand-curated and routinely sparser
+# than what the character actually has; everything below derives the rest from
+# the vendored SRD at export time. Derived data is marked, recorded data wins,
+# and what cannot be derived is reported — never silently missing.
+
+def _table_cells(line: str) -> list:
+    return [c.strip() for c in line.strip().strip("|").split("|")]
+
+def parse_class_table(text: str):
+    """(header, rows) of the class progression table (the one with Level and
+    Features columns); rows are cell lists. ([], []) when not found."""
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith("|") and "Level" in line and "Features" in line:
+            rows = []
+            for raw in lines[i + 2:]:
+                if not raw.startswith("|"):
+                    break
+                rows.append(_table_cells(raw))
+            return _table_cells(line), rows
+    return [], []
+
+def _row_at_level(rows: list, level: int):
+    for cells in rows:
+        if cells and ORDINAL_RE.match(cells[0]) and int(ORDINAL_RE.match(cells[0]).group(1)) == level:
+            return cells
+    return None
+
+def class_progression(meta: dict):
+    """The class table row at the sheet's level: {'class', 'level', 'features',
+    'cantrips_known', 'slots'}. Handles every vendored table shape (monk/rogue
+    carry extra columns before Features; warlock keys its single pact-magic
+    slot column by the Slot Level column). None when the class file or table
+    is unreadable — callers degrade to recorded data only."""
+    klass = str(meta.get("class", "")).strip()
+    try:
+        level = int(meta.get("level"))
+    except (TypeError, ValueError):
+        return None
+    if not klass or not 1 <= level <= 20:
+        return None
+    path = RULES / "srd-5.1" / "Classes" / _capital(klass) / f"{_capital(klass)}.md"
+    if not path.is_file():
+        return None
+    header, rows = parse_class_table(path.read_text())
+    cells = _row_at_level(rows, level) if header else None
+    if cells is None:
+        return None
+    out = {"class": klass, "level": level, "features": [],
+           "cantrips_known": None, "slots": {}}
+    def col(pattern):
+        for i, h in enumerate(header):
+            if re.match(pattern, h, re.I):
+                return i
+        return None
+    # features accumulate over levels 1..level (deduped: later variants like
+    # 'Action Surge (two uses)' don't re-list the level-2 grant)
+    fi = col(r"Features\s*$")
+    if fi is not None:
+        seen = set()
+        for lvl in range(1, level + 1):
+            cells = _row_at_level(rows, lvl)
+            if cells is None or fi >= len(cells):
+                continue
+            for f in (x.strip() for x in cells[fi].split(",")):
+                if not f or f == "—":
+                    continue
+                core = _core_norms(f)
+                if core and not (core & seen):
+                    seen |= core
+                    out["features"].append(f)
+    cells = _row_at_level(rows, level)
+    ci = col(r"Cantrips Known\s*$")
+    if ci is not None and cells and ci < len(cells) and re.match(r"^\d+$", cells[ci]):
+        out["cantrips_known"] = int(cells[ci])
+    # spell-slot columns: 'Spell Slots — 1st' starts a run, bare '2nd'..'9th'
+    # headers continue it; a level-less 'Spell Slots' (warlock) is keyed by
+    # the separate 'Slot Level' column in the same row.
+    slot_cols, nxt = [], None
+    for i, h in enumerate(header):
+        if "spell slot" in h.lower():
+            m = re.search(r"(\d+)(?:st|nd|rd|th)", h)
+            nxt = int(m.group(1)) if m else None
+            slot_cols.append((i, nxt))
+        elif slot_cols and ORDINAL_RE.match(h):
+            nxt = (nxt or 0) + 1
+            slot_cols.append((i, nxt))
+    slot_level_col = col(r"Slot Level\s*$")
+    for i, lvl in slot_cols:
+        if i >= len(cells) or not re.match(r"^\d+$", cells[i]):
+            continue
+        if lvl is None and slot_level_col is not None and slot_level_col < len(cells):
+            m = ORDINAL_RE.match(cells[slot_level_col])
+            lvl = int(m.group(1)) if m else None
+        if lvl is not None:
+            out["slots"][lvl] = int(cells[i])
+    return out
+
+def find_subclass_section(text: str, sub: str):
+    """(heading, section_text) of the '### <subclass>' section — word-boundary
+    match so 'life' finds 'Life Domain', 'champion' finds 'Champion', 'land'
+    finds 'Circle of the Land'. (None, None) when not found."""
+    sub_norm = _norm(sub)
+    if not sub_norm:
+        return None, None
+    lines = text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^###\s+(.+?)\s*$", line)
+        if not m:
+            continue
+        head = _norm(m.group(1))
+        if head == sub_norm or head.endswith(" " + sub_norm) or head.startswith(sub_norm + " "):
+            body = []
+            for raw in lines[i + 1:]:
+                if re.match(r"^#{2,3}\s", raw):
+                    break
+                body.append(raw)
+            return m.group(1).strip(), "\n".join(body)
+    return None, None
+
+def _feature_level(body: str) -> int:
+    """The level a subclass feature is granted at, from its own SRD text
+    ('Starting at 7th level…'); 1 when the text names no level."""
+    m = LEVEL_MARKER_RE.search(body[:300])
+    return int(m.group(1)) if m else 1
+
+def subclass_feature_blocks(section_text: str) -> list:
+    """[{'name', 'level', 'body'}] for each '#### Feature' heading in a
+    subclass section, in file order."""
+    out, lines = [], section_text.splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^####\s+(.+?)\s*$", line)
+        if not m:
+            continue
+        body = []
+        for raw in lines[i + 1:]:
+            if re.match(r"^#{2,4}\s", raw):
+                break
+            body.append(raw)
+        b = "\n".join(body).strip()
+        out.append({"name": m.group(1).strip(), "level": _feature_level(b), "body": b})
+    return out
+
+def _bonus_spells(block: dict, char_level: int) -> list:
+    """Always-prepared spell names from a subclass '#### … Spells' table
+    (e.g. 'Life Domain Spells'), granted at or below the character's level."""
+    names = []
+    for line in block["body"].splitlines():
+        if not line.startswith("|"):
+            continue
+        cells = _table_cells(line)
+        if len(cells) < 2:
+            continue
+        m = ORDINAL_RE.match(cells[0])
+        if m and int(m.group(1)) <= char_level:
+            names += [re.sub(r"[*_]", "", nm).strip()
+                      for nm in cells[1].split(",") if nm.strip()]
+    return names
+
+def subclass_data(meta: dict, prog: dict = None) -> dict:
+    """Chosen-subclass features and always-prepared spells at the sheet's
+    level: {'heading', 'features': [(name, level, body)], 'spells': [names]}.
+    {} when no subclass is recorded or the section isn't in the vendored SRD."""
+    sub = str(meta.get("domain") or meta.get("archetype") or "").strip()
+    klass = str(meta.get("class", "")).strip()
+    if not (sub and klass):
+        return {}
+    path = RULES / "srd-5.1" / "Classes" / _capital(klass) / f"{_capital(klass)}.md"
+    if not path.is_file():
+        return {}
+    heading, section = find_subclass_section(path.read_text(), sub)
+    if section is None:
+        return {}
+    level = (prog or {}).get("level")
+    if level is None:
+        try:
+            level = int(meta.get("level"))
+        except (TypeError, ValueError):
+            level = 1
+    feats, spells = [], []
+    for blk in subclass_feature_blocks(section):
+        if blk["level"] > level:
+            continue
+        if _norm(blk["name"]).endswith(" spells"):
+            gained = _bonus_spells(blk, level)
+            spells += gained
+            body = "\n".join(l for l in blk["body"].splitlines()
+                              if not l.startswith("|")).strip()
+            if gained:
+                body = (body + "\n\n" if body else "") + \
+                    "You always have these spells prepared: " + ", ".join(gained)
+            blk = {**blk, "body": body or None}
+        feats.append((blk["name"], blk["level"], blk["body"]))
+    return {"heading": heading, "features": feats, "spells": spells}
+
+def race_trait_blocks(meta: dict):
+    """([(name, body, rel)], race) — mechanical racial traits for the sheet's
+    race and subrace from the vendored race file. Traits already shown on
+    page 1 (scores, speed, languages) or pure flavor (age, alignment, size)
+    are skipped. ([], race) when the race isn't vendored."""
+    race = str(meta.get("race", "")).strip()
+    words = [w for w in re.split(r"[\s-]+", race) if w]
+    path = None
+    for cand in [race, *reversed(words)]:
+        p = RULES / "srd-5.1" / "Races" / f"{_capital(cand)}.md"
+        if p.is_file():
+            path = p
+            break
+    if path is None:
+        return [], race
+    sections, title, buf = [], None, []
+    for line in path.read_text().splitlines():
+        m = re.match(r"^##\s+(.+?)\s*$", line)
+        if m:
+            if title is not None:
+                sections.append((title, buf))
+            title, buf = m.group(1).strip(), []
+        elif title is not None:
+            buf.append(line)
+    if title is not None:
+        sections.append((title, buf))
+    race_norm, out = _norm(race), []
+    for title, buf in sections:
+        tnorm = _norm(title)
+        # the base '<Race> Traits' section, or the subrace section whose
+        # heading names the sheet's race ('High Elf', 'Hill Dwarf', 'Lightfoot')
+        if not (tnorm.endswith(" traits") or tnorm == race_norm
+                or (tnorm and tnorm in race_norm)):
+            continue
+        for line in buf:
+            m = re.match(r"^_\*\*(.+?)\.\*\*_\s*(.*)$", line.strip())
+            if not m:
+                continue
+            name, body = m.group(1).strip(), m.group(2).strip()
+            if _norm(name) in DESCRIPTIVE_TRAITS:
+                continue
+            out.append((name, body, f"Races/{path.name}"))
+    return out, race
+
+def background_feature(meta: dict):
+    """(background, label, body, rel) for the sheet's background feature.
+    body is None when the background isn't in the vendored SRD — the gap is
+    rendered, never hidden. None when no background is recorded."""
+    bg = re.sub(r"\s*\(.*?\)\s*$", "", str(meta.get("background", "")).strip()).strip()
+    if not bg:
+        return None
+    path = RULES / "srd-5.1" / "Backgrounds" / f"{_capital(bg)}.md"
+    if not path.is_file():
+        return bg, f"Background feature: {bg}", None, None
+    lines = path.read_text().splitlines()
+    for i, line in enumerate(lines):
+        m = re.match(r"^##\s+Feature:\s*(.+?)\s*$", line)
+        if not m:
+            continue
+        body = []
+        for raw in lines[i + 1:]:
+            if re.match(r"^#{1,2}\s", raw):
+                break
+            if raw.strip():
+                body.append(raw.strip())
+        return bg, m.group(1).strip(), "\n\n".join(body) or None, f"Backgrounds/{path.name}"
+    return bg, f"Background feature: {bg}", None, None
+
+def _core_norms(feature: str) -> set:
+    """Dedupe key for one feature label: its most specific segment — table
+    notes stripped, then the LAST ':' segment ('fighting style: defense' ->
+    {defense}; 'channel divinity: preserve life' -> {preserve life}). The
+    generic parent stays separate on purpose, so a recorded *option* never
+    hides the base feature's other rules (e.g. Channel Divinity: Turn
+    Undead)."""
+    base = re.sub(r"\s*\(.*?\)\s*$", "", str(feature).strip())
+    core = _norm(base.split(":")[-1].strip())
+    return {core} if core else set()
+
+def collect_features(meta: dict, index: dict, prog: dict = None, sub: dict = None):
+    """The complete feature plan for the sheet: recorded features plus
+    everything derivable from the vendored SRD at the character's level
+    (class table, chosen subclass, race, background), grouped by origin.
+    Recorded features win — a derived feature whose core names overlap a
+    recorded one is dropped (the recorded label carries table specifics).
+    Returns [(group title, [(label, detail, source), ...])]."""
+    recorded = [str(f) for f in (meta.get("features") or [])]
+    recorded_cores = set()
+    for f in recorded:
+        recorded_cores |= _core_norms(f)
+    groups = []
+    if recorded:
+        groups.append(("Features recorded on the sheet",
+                       [feature_detail(f, meta, index) for f in recorded]))
+    klass = str(meta.get("class", "")).strip()
+    level = (prog or {}).get("level") or 1
+    sub_named = str(meta.get("domain") or meta.get("archetype") or "").strip()
+    # class-table features ('<Subclass> feature' placeholders stand in for the
+    # real names below — unless the subclass isn't resolvable, when the
+    # placeholder itself surfaces as the gap)
+    if prog and prog.get("features"):
+        blocks = []
+        for f in prog["features"]:
+            if re.match(r"^[\w ]+ feature$", f, re.I) and ((sub or {}).get("features") or not sub_named):
+                continue
+            if _core_norms(f) & recorded_cores:
+                continue
+            blocks.append(feature_detail(f, meta, index))
+        if blocks:
+            groups.append((f"Class features — {klass.title()} {level} (SRD class table)", blocks))
+    if sub and sub.get("features"):
+        rel = f"SRD: Classes/{_capital(klass)}/{_capital(klass)}.md"
+        blocks = [(name, body, rel) for name, lvl, body in sub["features"]
+                  if not (_core_norms(name) & recorded_cores)]
+        if blocks:
+            groups.append((f"{sub['heading']} features", blocks))
+    traits, race = race_trait_blocks(meta)
+    if traits:
+        blocks = [(name, body, f"SRD: {rel}") for name, body, rel in traits
+                  if not (_core_norms(name) & recorded_cores)]
+        if blocks:
+            groups.append((f"Racial traits — {race}", blocks))
+    bgf = background_feature(meta)
+    if bgf:
+        bg, label, body, rel = bgf
+        if not (_core_norms(label) & recorded_cores):
+            source = f"SRD: {rel}" if rel else "not in the vendored SRD — homebrew/table content"
+            groups.append((f"Background — {bg}", [(label, body, source)]))
+    return groups
+
+
 # --------------------------------------------------------------- text helpers
 
 def ability_mod(score: int) -> int:
@@ -327,15 +675,23 @@ def prose_sections(body: str) -> dict:
     return {t: latin(sections[t]) for t in PROSE_SECTIONS if sections.get(t)}
 
 
-def spell_list(meta: dict) -> dict:
-    """{'cantrips': [...], 'spells': [...], 'dc': ..., 'attack': ..., 'slots': {...}}
-    from either sheet shape (flat keys or the `spells:` dict)."""
-    out = {"cantrips": [], "spells": [], "dc": None, "attack": None, "slots": {}}
+def spell_list(meta: dict, index: dict = None, prog: dict = None, sub: dict = None) -> dict:
+    """Full spellcasting state from the sheet (either recorded shape) plus
+    what the vendored SRD derives: slots / save DC / attack bonus when
+    unrecorded, subclass always-prepared spells, cantrips granted by a
+    feature ('high elf cantrip: light'). Derived values are flagged in
+    out['derived'] and gaps are reported in out['warnings'] — a player's
+    unrecorded spell choice can't be derived, so it stays a warning instead
+    of silently missing from the sheet."""
+    index = index if index is not None else {}
+    out = {"cantrips": [], "spells": [], "dc": None, "attack": None, "slots": {},
+           "derived": {"slots": False, "dc": False, "attack": False},
+           "bonus_spells": [], "feature_cantrips": [], "warnings": []}
     spells = meta.get("spells")
     if isinstance(spells, dict):
         out["cantrips"] = [str(s) for s in spells.get("cantrips") or []]
-        out["spells"] = [str(s) for s in spells.get("spells") or []
-                         ] + [str(s) for s in spells.get("prepared") or []]
+        for key in ("spells", "prepared", "known", "spells_known"):
+            out["spells"] += [str(s) for s in spells.get(key) or []]
         out["dc"] = spells.get("dc")
         out["attack"] = spells.get("attack")
         out["slots"] = spells.get("slots") or {}
@@ -352,6 +708,22 @@ def spell_list(meta: dict) -> dict:
                     out["dc"] = int(dc.group(1))
                 if atk:
                     out["attack"] = int(atk.group(1))
+    # cantrips granted by a recorded feature ("high elf cantrip: light")
+    cantrip_norms = {_norm(s) for s in out["cantrips"]}
+    for f in meta.get("features") or []:
+        low = str(f).lower()
+        if "cantrip" in low and ":" in low:
+            nm = str(f).split(":", 1)[1].strip()
+            if nm and _norm(nm) not in cantrip_norms and resolve_spell(index, nm):
+                out["cantrips"].append(nm)
+                out["feature_cantrips"].append(nm)
+                cantrip_norms.add(_norm(nm))
+    # subclass always-prepared spells (e.g. domain spells) not already listed
+    spell_norms = {_norm(s) for s in out["spells"]}
+    for nm in (sub or {}).get("spells") or []:
+        if _norm(nm) not in spell_norms:
+            out["bonus_spells"].append(nm)
+            spell_norms.add(_norm(nm))
     # de-dup, preserve order
     for key in ("cantrips", "spells"):
         seen, uniq = set(), []
@@ -360,6 +732,38 @@ def spell_list(meta: dict) -> dict:
                 seen.add(s.lower())
                 uniq.append(s)
         out[key] = uniq
+    # derivations from the class table / ability scores
+    klass = str(meta.get("class", "")).strip().lower()
+    level = (prog or {}).get("level")
+    if not out["slots"] and prog and prog.get("slots"):
+        out["slots"] = dict(prog["slots"])
+        out["derived"]["slots"] = True
+    if out["dc"] is None or out["attack"] is None:
+        ability = SPELL_ABILITY_BY_CLASS.get(klass)
+        scores = meta.get("abilities") or {}
+        key = ability.lower() if ability else ""
+        try:
+            prof = int(meta.get("proficiency_bonus") or 0)
+        except (TypeError, ValueError):
+            prof = 0
+        if ability and key in scores and prof:
+            mod = ability_mod(int(scores[key]))
+            if out["dc"] is None:
+                out["dc"] = 8 + prof + mod
+                out["derived"]["dc"] = True
+            if out["attack"] is None:
+                out["attack"] = prof + mod
+                out["derived"]["attack"] = True
+    # gap warnings — surfaced, never hidden
+    known = (prog or {}).get("cantrips_known")
+    if isinstance(known, int) and len(out["cantrips"]) < known:
+        out["warnings"].append(
+            f"sheet records {len(out['cantrips'])} cantrips; the {klass} class "
+            f"table grants {known} known at level {level}")
+    if klass in SPELL_ABILITY_BY_CLASS and not (out["cantrips"] or out["spells"]
+                                                or out["bonus_spells"]):
+        out["warnings"].append(
+            f"{klass} is a spellcaster but no spells are recorded on the sheet")
     return out
 
 
@@ -636,18 +1040,17 @@ def combat_column(pdf, meta, y):
     return max(y2 + 2, y + est)
 
 
-def traits_column(pdf, meta, body_prose: dict, y):
-    """Right column: appearance, personality & bonds, features & traits list.
-    Returns final y."""
+def traits_column(pdf, meta, labels: list, body_prose: dict, y):
+    """Right column: appearance, personality & bonds, features & traits list
+    (recorded + derived). Returns final y."""
     y = prose_box(pdf, 2, y, "Appearance", body_prose.get("appearance", ""))
     y = prose_box(pdf, 2, y, "Personality & bonds", body_prose.get("personality & bonds", "")) \
         if body_prose.get("personality & bonds") else y
-    feats = [str(f) for f in (meta.get("features") or [])]
-    if feats:
-        est = 4.4 + len(feats) * 6.4 + 2
+    if labels:
+        est = 4.4 + len(labels) * 6.4 + 2
         y2 = titled_box(pdf, 2, y, "Features & traits (details inside)", est)
         pdf.set_font("Helvetica", "", SMALL)
-        for f in feats:
+        for f in labels:
             while pdf.get_string_width(f) > COL_W - 4:
                 f = f[:-4] + "..."
             pdf.set_xy(col_x(2) + 1.2, y2)
@@ -688,7 +1091,7 @@ def attack_notes(atk: dict) -> str:
     return " · ".join(parts)
 
 
-def render_page1(pdf, meta, body_prose):
+def render_page1(pdf, meta, labels, body_prose):
     pdf.add_page()
     pdf.set_auto_page_break(False)  # explicit 3-column layout; no auto breaks
     pdf.set_line_width(0.2)
@@ -696,7 +1099,7 @@ def render_page1(pdf, meta, body_prose):
     y = {0: y_start, 1: y_start, 2: y_start}
     y[0] = abilities_column(pdf, meta, y[0])
     y[1] = combat_column(pdf, meta, y[1])
-    y[2] = traits_column(pdf, meta, body_prose, y[2])
+    y[2] = traits_column(pdf, meta, labels, body_prose, y[2])
     overflow = [f"col{i}:{v:.0f}" for i, v in y.items() if v > BOTTOM]
     if overflow:
         print(f"warning: page 1 columns tight ({', '.join(overflow)}; "
@@ -706,11 +1109,17 @@ def render_page1(pdf, meta, body_prose):
 
 # --------------------------------------------------------------- spell page
 
-def render_spells(pdf, meta, index):
+def render_spells(pdf, meta, lists: dict, index: dict, sub: dict = None):
     """Official-style spellcasting page(s): stat boxes, slots, spell table
-    with a compact description under each entry. Returns pages used."""
-    lists = spell_list(meta)
-    if not (lists["cantrips"] or lists["spells"]):
+    with a compact description under each entry. Always rendered for a known
+    caster class — a caster with nothing recorded gets the stat boxes (slots
+    / DC / attack derived where possible) plus an explicit 'not recorded'
+    line, so the gap shows instead of the page silently missing. Returns
+    pages used."""
+    klass = str(meta.get("class", "")).strip().lower()
+    caster = klass in SPELL_ABILITY_BY_CLASS
+    if not (lists["cantrips"] or lists["spells"] or lists["bonus_spells"]
+            or lists["slots"] or caster):
         return 0
     pdf.add_page()
     pdf.set_auto_page_break(True, margin=MARGIN)
@@ -734,6 +1143,21 @@ def render_spells(pdf, meta, index):
                     value_size=9)
     y += 12.5
 
+    # derivation notes — every derived value says so on the sheet
+    notes = []
+    if lists["derived"]["slots"]:
+        notes.append("spell slots derived from the class table — none recorded on the sheet")
+    if lists["derived"]["dc"] or lists["derived"]["attack"]:
+        notes.append("save DC / attack bonus derived from ability scores and "
+                     "proficiency — not recorded on the sheet")
+    if lists["feature_cantrips"]:
+        notes.append("cantrip(s) granted by a feature: " + ", ".join(lists["feature_cantrips"]))
+    pdf.set_font("Helvetica", "I", SMALL)
+    for n in notes:
+        pdf.set_xy(MARGIN, y)
+        pdf.cell(0, 4, f"({n})", new_x="LMARGIN", new_y="NEXT")
+        y += 4.5
+
     if lists["slots"]:
         slot_items = sorted(lists["slots"].items(), key=lambda kv: int(kv[0]))
         w = (USABLE_W - (len(slot_items) - 1) * 1.5) / len(slot_items)
@@ -748,8 +1172,18 @@ def render_spells(pdf, meta, index):
         y += 5.5
 
     pdf.set_y(y)
-    spell_table(pdf, lists["cantrips"], "Cantrips", index)
-    spell_table(pdf, lists["spells"], "Spells", index)
+    if not (lists["cantrips"] or lists["spells"] or lists["bonus_spells"]):
+        pdf.set_font("Helvetica", "I", SMALL)
+        pdf.cell(0, 4, "— no spells recorded on this sheet —",
+                 new_x="LMARGIN", new_y="NEXT")
+    else:
+        spell_table(pdf, lists["cantrips"], "Cantrips", index)
+        spell_table(pdf, lists["spells"], "Spells", index)
+        if lists["bonus_spells"]:
+            heading = sub.get("heading") if sub else None
+            title = f"{heading} spells — always prepared" if heading \
+                else "Bonus spells — always prepared"
+            spell_table(pdf, lists["bonus_spells"], title, index)
     return pdf.pages_count
 
 
@@ -804,18 +1238,19 @@ def spell_table(pdf, names: list, title: str, index: dict):
 
 # --------------------------------------------------------------- details pages
 
-def render_details(pdf, meta, index):
-    """Feature/ability detail pages: every feature with its full SRD text."""
-    feats = [str(f) for f in (meta.get("features") or [])]
-    if not feats:
+def render_details(pdf, groups: list):
+    """Feature/ability detail pages: every feature grouped by origin (sheet /
+    class table / subclass / race / background) with its full SRD rule text."""
+    if not groups:
         return 0
     pdf.add_page()
     pdf.set_auto_page_break(True, margin=MARGIN)
     pdf.set_line_width(0.2)
     heading(pdf, "Features & abilities — details")
-    for f in feats:
-        label, detail, source = feature_detail(f, meta, index)
-        detail_block(pdf, latin(label), detail, source)
+    for title, blocks in groups:
+        heading(pdf, title)
+        for label, detail, source in blocks:
+            detail_block(pdf, latin(label), detail, source)
     return pdf.pages_count
 
 
@@ -830,11 +1265,20 @@ def render(meta, body, out_path: Path) -> int:
     pdf.set_draw_color(0, 0, 0)
     pdf.set_title(f"{meta.get('name', 'Character')} — character sheet")
 
+    prog = class_progression(meta)
+    sub = subclass_data(meta, prog)
+    groups = collect_features(meta, index, prog, sub)
+    labels = [block[0] for _, blocks in groups for block in blocks]
+    lists = spell_list(meta, index, prog, sub)
+
     body_prose = prose_sections(body)
-    render_page1(pdf, meta, body_prose)
+    render_page1(pdf, meta, labels, body_prose)
     pages = 1
-    pages = max(pages, render_spells(pdf, meta, index))
-    pages = max(pages, render_details(pdf, meta, index))
+    pages = max(pages, render_spells(pdf, meta, lists, index, sub))
+    pages = max(pages, render_details(pdf, groups))
+
+    for w in lists["warnings"]:
+        print(f"warning: {w}", file=sys.stderr)
 
     pdf.output(str(out_path))
     return pdf.pages_count
