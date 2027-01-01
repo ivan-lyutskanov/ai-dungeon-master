@@ -47,7 +47,7 @@ writing anything. Nothing installs silently, ever.
 
 | feature | what it unlocks | requirements |
 |---|---|---|
-| PDF character sheets | one-page player-facing PDF per character | `fpdf2` (pip, into a project `.venv/` the agent creates on your yes) |
+| PDF character sheets | one-page player-facing PDF per character | `weasyprint` (pip, into a project `.venv/` the agent creates on your yes; also needs the system Pango library) |
 | DM voice (TTS) | spoken narration & NPC dialogue via `scripts/speak-narration.py` | `gemini-api` CLI on PATH + your Gemini API key in `.env.local` |
 | Scene images | on-demand scene art via `scripts/draw-scene.py` | your Cloudflare account ID + API token in `.env.local` (Workers AI FLUX.1 [schnell]; free daily tier resets 00:00 UTC; failures degrade to a copyable prompt file) |
 

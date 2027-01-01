@@ -92,9 +92,11 @@ unlocks: "one-page player-facing PDF export per character, via
   scripts/export-character-sheet.py (ticket #19)"
 requirements:
   - type: package
-    id: fpdf2
-    check: "{python} -c 'import fpdf'"
+    id: weasyprint
+    check: "{python} -c 'import weasyprint'"
     install: "create .venv/ if missing, then <venv-python> -m pip install
-      fpdf2 into it (see skill step 5; pure-Python, cross-platform, no
-      compiler needed)"
+      weasyprint into it (see skill step 5; the pip package itself is
+      pure-Python but needs the system Pango library at run time —
+      Debian/Ubuntu: apt install libpango-1.0-0 libpangoft2-1.0-0; macOS:
+      brew install pango; Windows: ship the MSYS2 Pango packages)"
 ```
