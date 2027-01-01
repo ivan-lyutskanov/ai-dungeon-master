@@ -412,6 +412,7 @@ class RegistryTest(unittest.TestCase):
         self.assertNotIn("fpdf2", (REPO / "README.md").read_text())
         self.assertNotIn("fpdf2", (REPO / "AGENTS.md").read_text())
 
+    @unittest.skipUnless(HAVE_WEASY, "weasyprint not installed (optional feature — /setup)")
     def test_check_command_proves_import(self):
         block = self.REGISTRY.split("### Feature: pdf-character-sheets")[1].split("###")[0]
         m = re.search(r"check: \"?(.+?)\"?\n", block)

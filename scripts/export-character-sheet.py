@@ -47,10 +47,6 @@ request 2026-12-06:
   derived (a player's unrecorded spell choice) is printed as a warning on
   stderr instead of silently missing from the sheet.
 
-- **Precision — derived, never invented** — a sheet's `features:` list is
-  routinely sparser than what the character actually has, so the exporter
-  derives the rest from the vendored SRD at export time (this resolution and
-  derivation layer ships unchanged from the earlier precision fix).
 - **HTML + CSS rendering** — the sheet is authored as HTML with a
   classic-parchment stylesheet (the approved prototype direction: Cinzel
   display type, EB Garamond body, double-ruled panels, crimson values — both
@@ -1188,9 +1184,9 @@ def page1_html(meta: dict, prose: dict, labels: list) -> str:
 
 # --------------------------------------------------------------- spellcasting page
 
-def spell_table_html(names: list, index: dict) -> tuple:
+def spell_table_html(names: list, index: dict) -> str:
     """One spell group in the official columns, description line under each
-    entry. Returns (html, unresolved_names)."""
+    entry. Unresolved names are marked with * and footnoted inside."""
     rows, unresolved = [], []
     for name in names:
         hit = resolve_spell(index, name)
@@ -1212,7 +1208,7 @@ def spell_table_html(names: list, index: dict) -> tuple:
     if unresolved:
         table += ('<div class="sp-foot">* not resolved in the vendored SRD — '
                   "details on the sheet only</div>")
-    return table, unresolved
+    return table
 
 
 def spells_page_html(meta: dict, lists: dict, index: dict, sub: dict = None) -> str:
@@ -1256,16 +1252,16 @@ def spells_page_html(meta: dict, lists: dict, index: dict, sub: dict = None) -> 
 
     groups = []
     if lists["cantrips"]:
-        t, _ = spell_table_html(lists["cantrips"], index)
+        t = spell_table_html(lists["cantrips"], index)
         groups.append(f'<div class="sp-group"><div class="sp-h2">Cantrips</div>{t}</div>')
     if lists["spells"]:
-        t, _ = spell_table_html(lists["spells"], index)
+        t = spell_table_html(lists["spells"], index)
         groups.append('<div class="sp-group"><div class="sp-h2">Spells — prepared</div>' + t + "</div>")
     if lists["bonus_spells"]:
         heading = (sub or {}).get("heading")
         title = f"{heading} spells — always prepared" if heading \
             else "Bonus spells — always prepared"
-        t, _ = spell_table_html(lists["bonus_spells"], index)
+        t = spell_table_html(lists["bonus_spells"], index)
         groups.append(f'<div class="sp-group"><div class="sp-h2">{esc(title)}</div>{t}</div>')
     if not groups:
         groups = ['<div class="sp-none">— no spells recorded on this sheet —</div>']
@@ -1358,7 +1354,7 @@ def main() -> int:
         print("usage: .venv/bin/python scripts/export-character-sheet.py "
               "<character-slug> [campaign-slug]", file=sys.stderr)
         return 1
-    slug, camp = args[0], (args[1] if len(args) > 2 else _ledger.active_campaign())
+    slug, camp = args[0], (args[1] if len(args) > 1 else _ledger.active_campaign())
     known = {c for c, _ in _ledger.campaigns()}
     if camp not in known:
         print(f"error: no campaign '{camp}' — run scripts/list-campaigns.py", file=sys.stderr)
