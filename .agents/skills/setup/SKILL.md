@@ -52,7 +52,7 @@ needs, AND the registry schema (documented at the top of that file).
 
    | feature              | requirement       | status  |
    |----------------------|-------------------|---------|
-   | PDF character sheets | package: fpdf2    | missing |
+   | PDF character sheets | package: weasyprint | missing |
    ```
 
    Status is exactly one of: `present`, `missing`, `error` (check ran but
@@ -61,7 +61,8 @@ needs, AND the registry schema (documented at the top of that file).
    features yet.
 4. **Ask per feature.** For each feature with at least one non-`present`
    requirement, ask ONE yes/no: "Set up PDF character sheets? It needs:
-   fpdf2 installed into a project venv (.venv/, ~a few MB). Install?"
+   weasyprint installed into a project venv (.venv/, ~a few MB of pip
+   packages) plus the system Pango library. Install?"
    Include everything the yes covers — venv creation, packages, config
    values. Wait for the answer before doing anything. On no: skip the
    feature and note in the report that it remains unavailable.
